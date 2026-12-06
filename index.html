@@ -115,7 +115,9 @@ input, select { padding: 12px; border: 1px solid var(--border); border-radius: 1
 </section>
 
 <script>
-// ТВОЙ API УЖЕ ВСТАВЛЕН
+// =======================================================
+// ТВОИ КЛЮЧИ SUPABASE
+// =======================================================
 const SUPABASE_URL = 'https://fnvrsammgwwawer.supabase.co'; 
 const SUPABASE_KEY = 'sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA'; 
 
@@ -129,7 +131,7 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-// РЕГИСТРАЦИЯ
+// АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ
 async function initTelegramAuth() {
   const tgUser = tg.initDataUnsafe?.user;
   
@@ -157,12 +159,11 @@ async function initTelegramAuth() {
       loadTransactions();
       
     } catch (err) {
-      tg.showAlert('Ошибка: ' + err.message);
+      alert('Ошибка при входе: ' + err.message);
     }
   } else {
-    document.getElementById('user-name').textContent = 'Тест (браузер)';
-    currentUser = { id: '00000000-0000-0000-0000-000000000000', name: 'Тест', email: 'test@test.com' };
-    loadTransactions();
+    document.getElementById('user-name').textContent = 'Тест';
+    alert('Вы не в Телеграме, или Телеграм не передал данные. Открывайте через бота.');
   }
 }
 
@@ -172,6 +173,8 @@ async function loadTransactions() {
   if (!error) {
     tx = data || [];
     renderTx(); renderAnalytics();
+  } else {
+    alert('Ошибка загрузки данных: ' + error.message);
   }
 }
 
@@ -198,9 +201,16 @@ function renderAnalytics() {
   document.getElementById('a-tax').textContent = tax + ' ₽';
 }
 
+// СОХРАНЕНИЕ С ДИАГНОСТИКОЙ
 document.getElementById('tx-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (!currentUser) return;
+  
+  if (!currentUser) {
+    alert("ОШИБКА: Пользователь не авторизован (currentUser пустой)");
+    return;
+  }
+  
+  alert("Кнопка нажата! ID пользователя: " + currentUser.id);
 
   const newTx = {
     user_id: currentUser.id,
@@ -214,13 +224,12 @@ document.getElementById('tx-form').addEventListener('submit', async (e) => {
   const { data, error } = await supabaseClient.from('transactions').insert([newTx]).select();
   
   if (!error) {
-    tx.push(data[0]);
+    alert("УСПЕХ! Запись сохранена в базу.");
+    loadTransactions(); 
     e.target.reset();
     document.getElementById('f-date').value = today;
-    renderTx(); renderAnalytics();
-    if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
   } else {
-    tg.showAlert("Ошибка: " + error.message);
+    alert("ОШИБКА БАЗЫ ДАННЫХ: " + error.message + "\nКод: " + error.code);
   }
 });
 
@@ -232,8 +241,6 @@ document.querySelectorAll('.tab').forEach(t => {
     document.getElementById('tab-' + t.dataset.tab).classList.add('active');
   };
 });
-
-document.getElementById('buy-btn').addEventListener('click', () => tg.showAlert('Демо-режим'));
 
 initTelegramAuth();
 </script>
