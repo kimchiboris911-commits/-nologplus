@@ -115,7 +115,7 @@ input, select { padding: 12px; border: 1px solid var(--border); border-radius: 1
 </section>
 
 <script>
-// ТВОЙ ПУБЛИЧНЫЙ КЛЮЧ
+// ТВОЙ API УЖЕ ВСТАВЛЕН
 const SUPABASE_URL = 'https://fnvrsammgwwawer.supabase.co'; 
 const SUPABASE_KEY = 'sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA'; 
 
@@ -129,7 +129,7 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-// АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ (Исправлен домен на mail.com)
+// РЕГИСТРАЦИЯ
 async function initTelegramAuth() {
   const tgUser = tg.initDataUnsafe?.user;
   
@@ -157,11 +157,10 @@ async function initTelegramAuth() {
       loadTransactions();
       
     } catch (err) {
-      console.error("Детальная ошибка:", err);
       tg.showAlert('Ошибка: ' + err.message);
     }
   } else {
-    document.getElementById('user-name').textContent = 'Тест';
+    document.getElementById('user-name').textContent = 'Тест (браузер)';
     currentUser = { id: '00000000-0000-0000-0000-000000000000', name: 'Тест', email: 'test@test.com' };
     loadTransactions();
   }
@@ -199,13 +198,9 @@ function renderAnalytics() {
   document.getElementById('a-tax').textContent = tax + ' ₽';
 }
 
-// СОХРАНЕНИЕ ОПЕРАЦИИ
 document.getElementById('tx-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (!currentUser || !currentUser.id) return tg.showAlert('Сначала войдите');
-
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.textContent = 'Сохранение...';
+  if (!currentUser) return;
 
   const newTx = {
     user_id: currentUser.id,
@@ -222,15 +217,11 @@ document.getElementById('tx-form').addEventListener('submit', async (e) => {
     tx.push(data[0]);
     e.target.reset();
     document.getElementById('f-date').value = today;
-    renderTx(); 
-    renderAnalytics();
-    if(tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    renderTx(); renderAnalytics();
+    if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
   } else {
-    console.error("Ошибка сохранения:", error);
-    tg.showAlert("Ошибка базы: " + error.message);
+    tg.showAlert("Ошибка: " + error.message);
   }
-  
-  btn.textContent = 'Сохранить';
 });
 
 document.querySelectorAll('.tab').forEach(t => {
