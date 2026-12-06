@@ -1,71 +1,161 @@
-<script>
-const SUPABASE_URL = 'https://fnvrsammgwwawer.supabase.co'; 
-const SUPABASE_KEY = 'sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA'; 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Налог+</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root { --bg: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --blue: #3b82f6; --border: #e2e8f0; --green: #10b981; --red: #ef4444; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); line-height: 1.5; background-image: radial-gradient(circle at 50% 0%, #e0f2fe 0%, transparent 60%); padding-bottom: 40px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+.logo { font-weight: 700; font-size: 18px; }
+.user-badge { font-size: 13px; font-weight: 600; background: #fff; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); }
+.hero { text-align: center; padding: 20px; }
+.hero h1 { font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+.tabs { display: flex; gap: 4px; margin: 20px 16px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+.tab { flex: 1; padding: 10px 0; border-radius: 8px; border: none; background: transparent; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+.tab.active { background: #fff; color: var(--blue); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+section { display: none; padding: 0 16px; }
+section.active { display: block; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+h2 { font-size: 18px; margin-bottom: 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+input, select { padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; width: 100%; background: #f8fafc; }
+.btn { background: var(--blue); color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.stat .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+.stat .value { font-size: 18px; font-weight: 700; }
+.tx { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.tx-amount.inc { color: var(--green); }
+.tx-amount.exp { color: var(--red); }
+</style>
+</head>
+<body>
 
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<nav>
+  <div class="logo">Налог+</div>
+  <div class="user-badge" id="user-name">Загрузка...</div>
+</nav>
+
+<div class="hero">
+  <h1>Чистая прибыль.<br>Без паники.</h1>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="upload">Загрузить</button>
+  <button class="tab" data-tab="analytics">Аналитика</button>
+  <button class="tab" data-tab="subscribe">Подписка</button>
+</div>
+
+<section id="tab-upload" class="active">
+  <div class="card">
+    <h2>Добавить операцию</h2>
+    <form id="tx-form">
+      <div class="row">
+        <div class="field">
+          <label>Тип</label>
+          <select id="f-type">
+            <option value="income_person">Физлицо (4%)</option>
+            <option value="income_company">Компания (6%)</option>
+            <option value="expense">Расход</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Сумма, ₽</label>
+          <input type="number" id="f-amount" placeholder="0" required>
+        </div>
+      </div>
+      <div class="field">
+        <label>Описание</label>
+        <input type="text" id="f-desc" placeholder="Например: лендинг" required>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Источник</label>
+          <input type="text" id="f-source" placeholder="Kwork" required>
+        </div>
+        <div class="field">
+          <label>Дата</label>
+          <input type="date" id="f-date" required>
+        </div>
+      </div>
+      <button type="submit" class="btn">Сохранить</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Последние операции</h2>
+    <div id="tx-list"></div>
+  </div>
+</section>
+
+<section id="tab-analytics">
+  <div class="card">
+    <h2>Аналитика</h2>
+    <div class="stats">
+      <div class="stat"><div class="label">Доходы</div><div class="value" id="a-income">0 ₽</div></div>
+      <div class="stat"><div class="label">Расходы</div><div class="value" id="a-expense">0 ₽</div></div>
+      <div class="stat"><div class="label">Прибыль</div><div class="value" id="a-profit">0 ₽</div></div>
+      <div class="stat"><div class="label">Налог</div><div class="value" id="a-tax">0 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-subscribe">
+  <div class="card" style="text-align: center;">
+    <h2>Pro Тариф</h2>
+    <div style="font-size: 32px; font-weight: 700; margin: 10px 0;">560 ₽<span style="font-size: 14px;">/мес</span></div>
+    <button class="btn" id="buy-btn">Оформить</button>
+  </div>
+</section>
+
+<script>
+// ==========================================
+// РАБОТА БЕЗ БАЗЫ ДАННЫХ - ПРЯМО В ОБЛАКЕ ТЕЛЕГРАМА
+// ==========================================
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
 let currentUser = null; 
 let tx = [];
 const today = new Date().toISOString().slice(0, 10);
 document.getElementById('f-date').value = today;
 
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-
-// УЛУЧШЕННАЯ РЕГИСТРАЦИЯ
-async function initTelegramAuth() {
+// АВТОРИЗАЦИЯ
+function initTelegramAuth() {
   const tgUser = tg.initDataUnsafe?.user;
   
-  if (!tgUser) {
-    alert("ОШИБКА: Telegram не передал данные. Открывайте через бота.");
-    return;
-  }
-
-  const name = tgUser.first_name || 'Пользователь';
-  document.getElementById('user-name').textContent = name;
-  
-  const email = `tg_${tgUser.id}@mail.com`;
-  const password = `pass_${tgUser.id}_secret`;
-  
-  try {
-    // 1. Пробуем войти
-    let { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (tgUser) {
+    currentUser = { id: String(tgUser.id), name: tgUser.first_name || 'Пользователь' };
+    document.getElementById('user-name').textContent = currentUser.name;
     
-    // 2. Если не пускает, пробуем зарегистрировать
-    if (error) {
-      const { data: signUpData, error: signUpError } = await supabaseClient.auth.signUp({
-        email: email, password: password, options: { data: { name } }
-      });
-      
-      if (signUpError) throw signUpError;
-      
-      // Если сессии нет, значит включено подтверждение почты
-      if (!signUpData.session) {
-        alert("ВНИМАНИЕ! Включено подтверждение почты в Supabase. Выключите 'Confirm email' в Authentication -> Providers -> Email.");
-        return;
+    // Загружаем данные из облака Телеграма
+    tg.CloudStorage.getItem(`tx_${currentUser.id}`, (err, value) => {
+      if (!err && value) {
+        try { tx = JSON.parse(value); } catch(e) { tx = []; }
+      } else {
+        tx = [];
       }
-      data = signUpData;
-    }
+      renderTx(); 
+      renderAnalytics();
+    });
     
-    if (data && data.user) {
-      currentUser = { id: data.user.id, name, email };
-      loadTransactions();
-    } else {
-      alert("Не удалось получить данные пользователя.");
-    }
-    
-  } catch (err) {
-    alert('ОШИБКА ВХОДА: ' + err.message);
+  } else {
+    document.getElementById('user-name').textContent = 'Ошибка';
+    alert('Откройте приложение через Telegram-бота!');
   }
 }
 
-async function loadTransactions() {
-  if (!currentUser) return;
-  const { data, error } = await supabaseClient.from('transactions').select('*').order('date', { ascending: false });
-  if (!error) {
-    tx = data || [];
-    renderTx(); renderAnalytics();
-  }
+// СОХРАНЕНИЕ В ОБЛАКО ТЕЛЕГРАМА
+function saveToCloud() {
+  tg.CloudStorage.setItem(`tx_${currentUser.id}`, JSON.stringify(tx), (err) => {
+    if (err) alert('Ошибка сохранения в облако');
+  });
 }
 
 function renderTx() {
@@ -91,16 +181,12 @@ function renderAnalytics() {
   document.getElementById('a-tax').textContent = tax + ' ₽';
 }
 
-document.getElementById('tx-form').addEventListener('submit', async (e) => {
+document.getElementById('tx-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  
-  if (!currentUser) {
-    alert("ОШИБКА: Нет авторизации (currentUser пустой). Перезайдите в приложение.");
-    return;
-  }
+  if (!currentUser) return;
 
   const newTx = {
-    user_id: currentUser.id,
+    id: Date.now(),
     type: document.getElementById('f-type').value,
     amount: parseFloat(document.getElementById('f-amount').value),
     description: document.getElementById('f-desc').value,
@@ -108,16 +194,15 @@ document.getElementById('tx-form').addEventListener('submit', async (e) => {
     date: document.getElementById('f-date').value
   };
 
-  const { data, error } = await supabaseClient.from('transactions').insert([newTx]).select();
+  tx.push(newTx);
+  saveToCloud();
   
-  if (!error) {
-    alert("УСПЕХ! Запись сохранена.");
-    loadTransactions(); 
-    e.target.reset();
-    document.getElementById('f-date').value = today;
-  } else {
-    alert("ОШИБКА БАЗЫ: " + error.message);
-  }
+  e.target.reset();
+  document.getElementById('f-date').value = today;
+  renderTx(); 
+  renderAnalytics();
+  
+  if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
 });
 
 document.querySelectorAll('.tab').forEach(t => {
@@ -129,5 +214,9 @@ document.querySelectorAll('.tab').forEach(t => {
   };
 });
 
+document.getElementById('buy-btn').addEventListener('click', () => tg.showAlert('Демо-режим'));
+
 initTelegramAuth();
 </script>
+</body>
+</html>
