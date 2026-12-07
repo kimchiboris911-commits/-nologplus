@@ -1,12 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
 <title>Налог+</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Официальная библиотека Telegram -->
 <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 
 <style>
@@ -15,16 +19,22 @@
   --text-main: #0f172a;
   --text-muted: #64748b;
   --blue: #3b82f6;
+  --blue-light: #eff6ff;
   --border: #e2e8f0;
   --green: #10b981;
+  --green-light: #ecfdf5;
   --red: #ef4444;
+  --red-light: #fef2f2;
+  --purple: #8b5cf6;
 }
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   -webkit-tap-highlight-color: transparent;
 }
+
 body {
   font-family: 'Inter', sans-serif;
   background: var(--bg);
@@ -33,13 +43,19 @@ body {
   background-image: radial-gradient(circle at 50% 0%, #e0f2fe 0%, transparent 60%);
   padding-bottom: 40px;
 }
+
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
 }
-.logo { font-weight: 700; font-size: 18px; }
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+}
+
 .user-badge {
   font-size: 13px;
   font-weight: 600;
@@ -47,14 +63,29 @@ nav {
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.hero { text-align: center; padding: 20px; }
+
+.hero {
+  text-align: center;
+  padding: 20px;
+}
+
 .hero h1 {
   font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 12px;
 }
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
 .tabs {
   display: flex;
   gap: 4px;
@@ -63,9 +94,10 @@ nav {
   padding: 4px;
   border-radius: 12px;
 }
+
 .tab {
   flex: 1;
-  padding: 10px 0;
+  padding: 11px 4px;
   border-radius: 8px;
   border: none;
   background: transparent;
@@ -74,32 +106,59 @@ nav {
   color: var(--text-muted);
   cursor: pointer;
 }
+
 .tab.active {
   background: #fff;
   color: var(--blue);
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
-section { display: none; padding: 0 16px; }
-section.active { display: block; }
+
+section {
+  display: none;
+  padding: 0 16px;
+}
+
+section.active {
+  display: block;
+}
+
 .card {
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px;
   margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
 }
-h2 { font-size: 18px; margin-bottom: 12px; }
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
 .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 12px;
 }
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
 input, select {
   padding: 12px;
   border: 1px solid var(--border);
@@ -107,67 +166,347 @@ input, select {
   font-size: 16px;
   width: 100%;
   background: #f8fafc;
+  color: var(--text-main);
+  font-family: inherit;
+  min-width: 0;
 }
+
+input:focus, select:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: var(--blue);
+}
+
 .btn {
   background: var(--blue);
   color: #fff;
   border: none;
-  padding: 12px;
+  padding: 13px;
   border-radius: 10px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   width: 100%;
+  font-family: inherit;
 }
-.btn:disabled { opacity: 0.6; cursor: wait; }
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 4px;
 }
+
 .stat {
   background: #f8fafc;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px;
+  padding: 14px;
+  min-width: 0;
 }
+
 .stat .label {
   font-size: 11px;
   color: var(--text-muted);
   text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
-.stat .value { font-size: 18px; font-weight: 700; }
+
+.stat .value {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.stat.income .value {
+  color: var(--green);
+}
+
+.stat.expense .value {
+  color: var(--red);
+}
+
+.stat.tax .value {
+  color: var(--purple);
+}
+
 .tx {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--border);
 }
-.tx:last-child { border-bottom: none; }
+
+.tx:last-child {
+  border-bottom: none;
+}
+
 .tx-amount {
   white-space: nowrap;
   font-weight: 600;
+  font-size: 14px;
 }
-.tx-amount.inc { color: var(--green); }
-.tx-amount.exp { color: var(--red); }
+
+.tx-amount.inc {
+  color: var(--green);
+}
+
+.tx-amount.exp {
+  color: var(--red);
+}
+
 .status-message {
   text-align: center;
   color: var(--text-muted);
   font-size: 13px;
-  padding: 12px 0;
+  padding: 14px 0;
   overflow-wrap: anywhere;
 }
+
 .error-message {
   color: var(--red);
-  background: #fef2f2;
+  background: var(--red-light);
   border: 1px solid #fecaca;
   border-radius: 10px;
   padding: 12px;
   margin: 12px 16px;
   font-size: 13px;
   overflow-wrap: anywhere;
+}
+
+.success-message {
+  color: #047857;
+  background: var(--green-light);
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: -8px;
+  margin-bottom: 14px;
+}
+
+/* График */
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  height: 175px;
+  padding: 14px 2px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart-month {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 125px;
+  width: 100%;
+}
+
+.bar {
+  width: 13px;
+  max-width: 40%;
+  min-height: 2px;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.25s ease;
+}
+
+.bar.income {
+  background: var(--green);
+}
+
+.bar.expense {
+  background: #f87171;
+}
+
+.chart-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-dot.green {
+  background: var(--green);
+}
+
+.legend-dot.red {
+  background: #f87171;
+}
+
+/* Источники дохода */
+
+.source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.source-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.source-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.source-value {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.source-track {
+  height: 8px;
+  border-radius: 99px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.source-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 99px;
+}
+
+/* Налог */
+
+.tax-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.tax-row:last-child {
+  border-bottom: none;
+}
+
+.tax-row strong {
+  white-space: nowrap;
+}
+
+.info-box {
+  background: var(--blue-light);
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 12px;
+  color: #1e40af;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.warning-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 12px;
+  color: #92400e;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.tax-total {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+.tax-total .label {
+  color: #6d28d9;
+  font-size: 12px;
+}
+
+.tax-total .value {
+  font-size: 23px;
+  font-weight: 700;
+  color: #6d28d9;
+  margin-top: 4px;
+}
+
+.link {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 360px) {
+  .stat .value {
+    font-size: 16px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
@@ -181,25 +520,29 @@ input, select {
 
 <div class="hero">
   <h1>Чистая прибыль.<br>Без паники.</h1>
+  <p>Учитывай доходы, расходы и налоги в одном месте</p>
 </div>
 
 <div id="app-error" class="error-message" hidden></div>
 
 <div class="tabs">
-  <button class="tab active" data-tab="upload">Загрузить</button>
-  <button class="tab" data-tab="analytics">Аналитика</button>
-  <button class="tab" data-tab="subscribe">Подписка</button>
+  <button class="tab active" data-tab="upload" type="button">Операции</button>
+  <button class="tab" data-tab="analytics" type="button">Аналитика</button>
 </div>
 
+<!-- ОПЕРАЦИИ -->
+
 <section id="tab-upload" class="active">
+
   <div class="card">
     <h2>Добавить операцию</h2>
 
     <form id="tx-form">
+
       <div class="row">
         <div class="field">
-          <label for="f-type">Тип</label>
-          <select id="f-type">
+          <label for="f-type">Тип операции</label>
+          <select id="f-type" required>
             <option value="income_person">Физлицо (4%)</option>
             <option value="income_company">Компания (6%)</option>
             <option value="expense">Расход</option>
@@ -208,19 +551,38 @@ input, select {
 
         <div class="field">
           <label for="f-amount">Сумма, ₽</label>
-          <input type="number" id="f-amount" placeholder="0" min="0.01" step="0.01" required>
+          <input
+            type="number"
+            id="f-amount"
+            placeholder="0"
+            min="0.01"
+            step="0.01"
+            required
+          >
         </div>
       </div>
 
       <div class="field">
         <label for="f-desc">Описание</label>
-        <input type="text" id="f-desc" placeholder="Например: лендинг" maxlength="250" required>
+        <input
+          type="text"
+          id="f-desc"
+          placeholder="Например: разработка сайта"
+          maxlength="250"
+          required
+        >
       </div>
 
       <div class="row">
         <div class="field">
           <label for="f-source">Источник</label>
-          <input type="text" id="f-source" placeholder="Kwork" maxlength="150" required>
+          <input
+            type="text"
+            id="f-source"
+            placeholder="Например: Kwork"
+            maxlength="150"
+            required
+          >
         </div>
 
         <div class="field">
@@ -229,52 +591,145 @@ input, select {
         </div>
       </div>
 
-      <button type="submit" class="btn" id="save-btn">Сохранить</button>
+      <button type="submit" class="btn" id="save-btn">
+        Сохранить операцию
+      </button>
+
     </form>
+
+    <div id="save-success" class="success-message" hidden>
+      Операция успешно сохранена.
+    </div>
   </div>
 
   <div class="card">
     <h2>Последние операции</h2>
+
     <div id="tx-list">
       <div class="status-message">Загружаем операции...</div>
     </div>
   </div>
+
 </section>
 
+<!-- АНАЛИТИКА -->
+
 <section id="tab-analytics">
+
   <div class="card">
-    <h2>Аналитика</h2>
+    <h2>Общая статистика</h2>
 
     <div class="stats">
-      <div class="stat">
-        <div class="label">Доходы</div>
+
+      <div class="stat income">
+        <div class="label">Все доходы</div>
         <div class="value" id="a-income">0 ₽</div>
       </div>
-      <div class="stat">
-        <div class="label">Расходы</div>
+
+      <div class="stat expense">
+        <div class="label">Все расходы</div>
         <div class="value" id="a-expense">0 ₽</div>
       </div>
+
       <div class="stat">
         <div class="label">Прибыль</div>
         <div class="value" id="a-profit">0 ₽</div>
       </div>
-      <div class="stat">
-        <div class="label">Налог</div>
+
+      <div class="stat tax">
+        <div class="label">Расчётный налог</div>
         <div class="value" id="a-tax">0 ₽</div>
+      </div>
+
+    </div>
+
+    <p class="muted" style="margin-top:12px;">
+      Статистика рассчитана по всем операциям, сохранённым в приложении.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Доходы и расходы</h2>
+    <p class="section-subtitle">Динамика за последние 6 месяцев</p>
+
+    <div id="monthly-chart" class="chart">
+      <div class="status-message">Нет данных для графика</div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-dot green"></span>
+        Доходы
+      </div>
+
+      <div class="legend-item">
+        <span class="legend-dot red"></span>
+        Расходы
       </div>
     </div>
   </div>
-</section>
 
-<section id="tab-subscribe">
-  <div class="card" style="text-align:center;">
-    <h2>Pro Тариф</h2>
-    <div style="font-size:32px;font-weight:700;margin:10px 0;">
-      560 ₽<span style="font-size:14px;">/мес</span>
+  <div class="card">
+    <h2>Доходы по источникам</h2>
+    <p class="section-subtitle">Откуда поступают деньги</p>
+
+    <div id="source-chart" class="source-list">
+      <div class="status-message">Пока нет доходов</div>
     </div>
-    <button class="btn" id="buy-btn">Оформить</button>
-    <p class="status-message">Оплата пока не подключена.</p>
   </div>
+
+  <div class="card">
+    <h2>Расчёт налога</h2>
+    <p class="section-subtitle">Налог на профессиональный доход</p>
+
+    <div class="tax-row">
+      <span>Доход от физических лиц · 4%</span>
+      <strong id="tax-person">0 ₽</strong>
+    </div>
+
+    <div class="tax-row">
+      <span>Доход от компаний и ИП · 6%</span>
+      <strong id="tax-company">0 ₽</strong>
+    </div>
+
+    <div class="tax-total">
+      <div class="label">Расчётный налог до применения бонуса</div>
+      <div class="value" id="tax-total">0 ₽</div>
+    </div>
+
+    <div class="info-box">
+      <strong>Как считается налог?</strong><br>
+      • 4% — с доходов от физических лиц.<br>
+      • 6% — с доходов от организаций и индивидуальных предпринимателей.<br>
+      • Расходы не уменьшают налоговую базу НПД.
+    </div>
+
+    <div class="warning-box">
+      <strong>Важно про налоговый бонус.</strong><br>
+      Для самозанятых предусмотрен налоговый вычет до 10 000 ₽.
+      Он может уменьшать ставку на 1 процентный пункт для доходов
+      от физических лиц и на 2 процентных пункта для доходов
+      от организаций и ИП, пока вычет не исчерпан.
+      Приложение не знает остаток твоего вычета, поэтому показывает
+      расчёт до его применения. Фактическую сумму налога определяет ФНС.
+    </div>
+
+    <div class="info-box">
+      Обычно налог уплачивается не позднее 28-го числа месяца,
+      следующего за налоговым периодом. Проверяй сумму и срок
+      в официальном приложении «Мой налог».
+      <br><br>
+      <a
+        class="link"
+        href="https://npd.nalog.ru/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Официальный сайт ФНС
+      </a>
+    </div>
+  </div>
+
 </section>
 
 <script>
@@ -285,10 +740,16 @@ input, select {
 // ========================================
 
 const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
+
 const API_URL = SUPABASE_URL + "/functions/v1/quick-service";
 
-// Telegram SDK может быть недоступен вне Telegram.
+// ========================================
+// TELEGRAM
+// ========================================
+
 const tg = window.Telegram && window.Telegram.WebApp
   ? window.Telegram.WebApp
   : null;
@@ -307,19 +768,20 @@ if (tg) {
 }
 
 // ========================================
-// ДАТА ПО МЕСТНОМУ ВРЕМЕНИ
+// ДАТА
 // ========================================
 
 function getLocalDate() {
   const now = new Date();
+
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
+
   return `${year}-${month}-${day}`;
 }
 
-const today = getLocalDate();
-document.getElementById("f-date").value = today;
+document.getElementById("f-date").value = getLocalDate();
 
 // ========================================
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
@@ -338,7 +800,9 @@ function escapeHTML(value) {
 }
 
 function formatMoney(value) {
-  return Number(value || 0).toLocaleString("ru-RU", {
+  const number = Number(value || 0);
+
+  return number.toLocaleString("ru-RU", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2
   }) + " ₽";
@@ -346,14 +810,27 @@ function formatMoney(value) {
 
 function showError(message) {
   const element = document.getElementById("app-error");
+
   element.textContent = message;
   element.hidden = false;
 }
 
 function hideError() {
   const element = document.getElementById("app-error");
+
   element.textContent = "";
   element.hidden = true;
+}
+
+function showSuccess(message) {
+  const element = document.getElementById("save-success");
+
+  element.textContent = message;
+  element.hidden = false;
+
+  setTimeout(function() {
+    element.hidden = true;
+  }, 3000);
 }
 
 // ========================================
@@ -362,19 +839,25 @@ function hideError() {
 
 async function api(action, payload = {}) {
   if (!tg) {
-    throw new Error("Telegram WebApp SDK не загружен. Откройте приложение внутри Telegram.");
+    throw new Error(
+      "Telegram WebApp SDK не загружен. Откройте приложение внутри Telegram."
+    );
   }
 
   if (!tg.initData) {
-    throw new Error("Telegram не передал данные запуска. Закройте приложение и откройте его через кнопку бота.");
+    throw new Error(
+      "Telegram не передал данные запуска. Закройте приложение и откройте его через кнопку бота."
+    );
   }
 
   const response = await fetch(API_URL, {
     method: "POST",
+
     headers: {
       "Content-Type": "application/json",
       "apikey": SUPABASE_PUBLISHABLE_KEY
     },
+
     body: JSON.stringify({
       ...payload,
       action,
@@ -387,11 +870,15 @@ async function api(action, payload = {}) {
   try {
     result = await response.json();
   } catch {
-    throw new Error("Сервер вернул некорректный ответ. Проверьте Edge Function.");
+    throw new Error(
+      "Сервер вернул некорректный ответ. Проверьте Edge Function."
+    );
   }
 
   if (!response.ok) {
-    throw new Error(result.error || `Ошибка сервера (${response.status}).`);
+    throw new Error(
+      result.error || `Ошибка сервера (${response.status}).`
+    );
   }
 
   return result;
@@ -409,11 +896,15 @@ async function initTelegramAuth() {
     hideError();
 
     if (!tg) {
-      throw new Error("Не удалось загрузить Telegram SDK. Проверьте подключение к интернету и откройте Mini App в Telegram.");
+      throw new Error(
+        "Не удалось загрузить Telegram SDK. Проверьте подключение к интернету и откройте Mini App в Telegram."
+      );
     }
 
     if (!tg.initData) {
-      throw new Error("Нет данных запуска Telegram. Откройте Mini App через кнопку бота, а не по обычной ссылке.");
+      throw new Error(
+        "Нет данных запуска Telegram. Откройте Mini App через кнопку бота, а не по обычной ссылке."
+      );
     }
 
     nameElement.textContent = "Проверка...";
@@ -425,9 +916,13 @@ async function initTelegramAuth() {
     }
 
     currentUser = result.profile;
-    tx = Array.isArray(result.transactions) ? result.transactions : [];
 
-    nameElement.textContent = currentUser.first_name || "Пользователь";
+    tx = Array.isArray(result.transactions)
+      ? result.transactions
+      : [];
+
+    nameElement.textContent =
+      currentUser.first_name || "Пользователь";
 
     renderTx();
     renderAnalytics();
@@ -436,9 +931,13 @@ async function initTelegramAuth() {
     console.error("Ошибка авторизации:", error);
 
     nameElement.textContent = "Не подключено";
-    txList.innerHTML = '<div class="status-message">Операции пока недоступны.</div>';
 
-    showError(error.message || "Неизвестная ошибка авторизации.");
+    txList.innerHTML =
+      '<div class="status-message">Операции пока недоступны.</div>';
+
+    showError(
+      error.message || "Неизвестная ошибка авторизации."
+    );
   }
 }
 
@@ -450,12 +949,14 @@ function renderTx() {
   const element = document.getElementById("tx-list");
 
   if (!tx.length) {
-    element.innerHTML = '<div class="status-message">Пока нет операций</div>';
+    element.innerHTML =
+      '<div class="status-message">Пока нет операций</div>';
     return;
   }
 
   element.innerHTML = tx.map(function(t) {
     const isExpense = t.type === "expense";
+
     const sign = isExpense ? "−" : "+";
 
     return `
@@ -464,10 +965,12 @@ function renderTx() {
           <div style="font-weight:600;overflow-wrap:anywhere;">
             ${escapeHTML(t.description)}
           </div>
+
           <div style="font-size:12px;color:var(--text-muted);">
             ${escapeHTML(t.source)} · ${escapeHTML(t.date)}
           </div>
         </div>
+
         <div class="tx-amount ${isExpense ? "exp" : "inc"}">
           ${sign}${formatMoney(t.amount)}
         </div>
@@ -477,10 +980,10 @@ function renderTx() {
 }
 
 // ========================================
-// АНАЛИТИКА
+// РАСЧЁТ АНАЛИТИКИ
 // ========================================
 
-function renderAnalytics() {
+function calculateAnalytics() {
   const incomePerson = tx
     .filter(t => t.type === "income_person")
     .reduce((sum, t) => sum + Number(t.amount || 0), 0);
@@ -495,88 +998,345 @@ function renderAnalytics() {
     .filter(t => t.type === "expense")
     .reduce((sum, t) => sum + Number(t.amount || 0), 0);
 
-  const tax = incomePerson * 0.04 + incomeCompany * 0.06;
+  const taxPerson = incomePerson * 0.04;
+  const taxCompany = incomeCompany * 0.06;
+
+  const tax = taxPerson + taxCompany;
+
   const profit = income - expenses;
 
-  document.getElementById("a-income").textContent = formatMoney(income);
-  document.getElementById("a-expense").textContent = formatMoney(expenses);
-  document.getElementById("a-profit").textContent = formatMoney(profit);
-  document.getElementById("a-tax").textContent = formatMoney(tax);
+  return {
+    incomePerson,
+    incomeCompany,
+    income,
+    expenses,
+    taxPerson,
+    taxCompany,
+    tax,
+    profit
+  };
+}
+
+// ========================================
+// ГРАФИК ЗА 6 МЕСЯЦЕВ
+// ========================================
+
+function getLastSixMonths() {
+  const result = [];
+  const now = new Date();
+
+  for (let i = 5; i >= 0; i--) {
+    const date = new Date(
+      now.getFullYear(),
+      now.getMonth() - i,
+      1
+    );
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    result.push({
+      key: `${year}-${month}`,
+      label: date.toLocaleDateString("ru-RU", {
+        month: "short"
+      }).replace(".", "")
+    });
+  }
+
+  return result;
+}
+
+function renderMonthlyChart() {
+  const element = document.getElementById("monthly-chart");
+
+  const months = getLastSixMonths();
+
+  const data = months.map(function(month) {
+    let income = 0;
+    let expenses = 0;
+
+    tx.forEach(function(t) {
+      if (!t.date || String(t.date).slice(0, 7) !== month.key) {
+        return;
+      }
+
+      const amount = Number(t.amount || 0);
+
+      if (t.type === "expense") {
+        expenses += amount;
+      } else if (
+        t.type === "income_person" ||
+        t.type === "income_company"
+      ) {
+        income += amount;
+      }
+    });
+
+    return {
+      ...month,
+      income,
+      expenses
+    };
+  });
+
+  const maxValue = Math.max(
+    1,
+    ...data.map(item => Math.max(item.income, item.expenses))
+  );
+
+  element.innerHTML = data.map(function(item) {
+    const incomeHeight = item.income > 0
+      ? Math.max(3, item.income / maxValue * 120)
+      : 2;
+
+    const expenseHeight = item.expenses > 0
+      ? Math.max(3, item.expenses / maxValue * 120)
+      : 2;
+
+    return `
+      <div class="chart-month">
+        <div class="chart-bars">
+
+          <div
+            class="bar income"
+            style="height:${incomeHeight}px;"
+            title="Доходы: ${escapeHTML(formatMoney(item.income))}"
+          ></div>
+
+          <div
+            class="bar expense"
+            style="height:${expenseHeight}px;"
+            title="Расходы: ${escapeHTML(formatMoney(item.expenses))}"
+          ></div>
+
+        </div>
+
+        <div class="chart-label">
+          ${escapeHTML(item.label)}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ========================================
+// ДОХОДЫ ПО ИСТОЧНИКАМ
+// ========================================
+
+function renderSourceChart() {
+  const element = document.getElementById("source-chart");
+
+  const sources = {};
+
+  tx.forEach(function(t) {
+    if (
+      t.type !== "income_person" &&
+      t.type !== "income_company"
+    ) {
+      return;
+    }
+
+    const source = String(t.source || "Без названия").trim()
+      || "Без названия";
+
+    sources[source] = (sources[source] || 0) +
+      Number(t.amount || 0);
+  });
+
+  const entries = Object.entries(sources)
+    .sort((a, b) => b[1] - a[1]);
+
+  if (!entries.length) {
+    element.innerHTML =
+      '<div class="status-message">Пока нет доходов для анализа</div>';
+    return;
+  }
+
+  const maxValue = Math.max(...entries.map(item => item[1]));
+
+  element.innerHTML = entries.slice(0, 10).map(function(item) {
+    const name = item[0];
+    const amount = item[1];
+
+    const percent = maxValue > 0
+      ? amount / maxValue * 100
+      : 0;
+
+    return `
+      <div class="source-item">
+
+        <div class="source-top">
+          <span class="source-name">
+            ${escapeHTML(name)}
+          </span>
+
+          <span class="source-value">
+            ${formatMoney(amount)}
+          </span>
+        </div>
+
+        <div class="source-track">
+          <div
+            class="source-fill"
+            style="width:${percent}%;"
+          ></div>
+        </div>
+
+      </div>
+    `;
+  }).join("");
+}
+
+// ========================================
+// ОСНОВНАЯ АНАЛИТИКА
+// ========================================
+
+function renderAnalytics() {
+  const stats = calculateAnalytics();
+
+  document.getElementById("a-income").textContent =
+    formatMoney(stats.income);
+
+  document.getElementById("a-expense").textContent =
+    formatMoney(stats.expenses);
+
+  document.getElementById("a-profit").textContent =
+    formatMoney(stats.profit);
+
+  document.getElementById("a-tax").textContent =
+    formatMoney(stats.tax);
+
+  document.getElementById("tax-person").textContent =
+    formatMoney(stats.taxPerson);
+
+  document.getElementById("tax-company").textContent =
+    formatMoney(stats.taxCompany);
+
+  document.getElementById("tax-total").textContent =
+    formatMoney(stats.tax);
+
+  renderMonthlyChart();
+  renderSourceChart();
 }
 
 // ========================================
 // ДОБАВЛЕНИЕ ОПЕРАЦИИ
 // ========================================
 
-document.getElementById("tx-form").addEventListener("submit", async function(event) {
-  event.preventDefault();
+document.getElementById("tx-form").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
 
-  if (!currentUser) {
-    showError("Сначала дождитесь загрузки профиля пользователя.");
-    return;
-  }
-
-  if (busy) return;
-
-  const form = event.target;
-  const button = document.getElementById("save-btn");
-
-  const transaction = {
-    type: document.getElementById("f-type").value,
-    amount: Number(document.getElementById("f-amount").value),
-    description: document.getElementById("f-desc").value.trim(),
-    source: document.getElementById("f-source").value.trim(),
-    date: document.getElementById("f-date").value
-  };
-
-  if (!Number.isFinite(transaction.amount) || transaction.amount <= 0) {
-    showError("Введите сумму больше нуля.");
-    return;
-  }
-
-  if (!transaction.description || !transaction.source || !transaction.date) {
-    showError("Заполните все поля операции.");
-    return;
-  }
-
-  busy = true;
-  button.disabled = true;
-  button.textContent = "Сохраняем...";
-  hideError();
-
-  try {
-    const result = await api("add_transaction", {
-      transaction
-    });
-
-    if (!result.transaction || !result.transaction.id) {
-      throw new Error("Сервер не подтвердил сохранение операции.");
+    if (!currentUser) {
+      showError(
+        "Сначала дождитесь загрузки профиля пользователя."
+      );
+      return;
     }
 
-    tx.unshift(result.transaction);
-
-    renderTx();
-    renderAnalytics();
-
-    form.reset();
-    document.getElementById("f-date").value = getLocalDate();
-
-    if (tg && tg.HapticFeedback) {
-      try {
-        tg.HapticFeedback.notificationOccurred("success");
-      } catch (_) {}
+    if (busy) {
+      return;
     }
 
-  } catch (error) {
-    console.error("Ошибка сохранения:", error);
-    showError("Не удалось сохранить операцию: " + error.message);
+    const form = event.target;
 
-  } finally {
-    busy = false;
-    button.disabled = false;
-    button.textContent = "Сохранить";
+    const button = document.getElementById("save-btn");
+
+    const transaction = {
+      type: document.getElementById("f-type").value,
+
+      amount: Number(
+        document.getElementById("f-amount").value
+      ),
+
+      description: document.getElementById("f-desc").value.trim(),
+
+      source: document.getElementById("f-source").value.trim(),
+
+      date: document.getElementById("f-date").value
+    };
+
+    if (
+      !Number.isFinite(transaction.amount) ||
+      transaction.amount <= 0
+    ) {
+      showError("Введите сумму больше нуля.");
+      return;
+    }
+
+    if (
+      !transaction.description ||
+      !transaction.source ||
+      !transaction.date
+    ) {
+      showError("Заполните все поля операции.");
+      return;
+    }
+
+    if (transaction.description.length > 250) {
+      showError("Описание не должно превышать 250 символов.");
+      return;
+    }
+
+    if (transaction.source.length > 150) {
+      showError("Источник не должен превышать 150 символов.");
+      return;
+    }
+
+    busy = true;
+
+    button.disabled = true;
+    button.textContent = "Сохраняем...";
+
+    hideError();
+
+    document.getElementById("save-success").hidden = true;
+
+    try {
+      const result = await api("add_transaction", {
+        transaction
+      });
+
+      if (!result.transaction || !result.transaction.id) {
+        throw new Error(
+          "Сервер не подтвердил сохранение операции."
+        );
+      }
+
+      tx.unshift(result.transaction);
+
+      renderTx();
+      renderAnalytics();
+
+      form.reset();
+
+      document.getElementById("f-date").value =
+        getLocalDate();
+
+      showSuccess("Операция успешно сохранена.");
+
+      if (tg && tg.HapticFeedback) {
+        try {
+          tg.HapticFeedback.notificationOccurred("success");
+        } catch (_) {}
+      }
+
+    } catch (error) {
+      console.error("Ошибка сохранения:", error);
+
+      showError(
+        "Не удалось сохранить операцию: " + error.message
+      );
+
+    } finally {
+      busy = false;
+
+      button.disabled = false;
+      button.textContent = "Сохранить операцию";
+    }
   }
-});
+);
 
 // ========================================
 // ВКЛАДКИ
@@ -594,23 +1354,18 @@ document.querySelectorAll(".tab").forEach(function(tab) {
 
     tab.classList.add("active");
 
-    const target = document.getElementById("tab-" + tab.dataset.tab);
-    if (target) target.classList.add("active");
+    const target = document.getElementById(
+      "tab-" + tab.dataset.tab
+    );
+
+    if (target) {
+      target.classList.add("active");
+    }
+
+    if (tab.dataset.tab === "analytics") {
+      renderAnalytics();
+    }
   });
-});
-
-// ========================================
-// ПОДПИСКА
-// ========================================
-
-document.getElementById("buy-btn").addEventListener("click", function() {
-  const message = "Оплата Pro пока не подключена. Кнопка станет активной после интеграции платёжной системы.";
-
-  if (tg && typeof tg.showAlert === "function") {
-    tg.showAlert(message);
-  } else {
-    alert(message);
-  }
 });
 
 // ========================================
@@ -618,6 +1373,7 @@ document.getElementById("buy-btn").addEventListener("click", function() {
 // ========================================
 
 initTelegramAuth();
+
 </script>
 
 </body>
