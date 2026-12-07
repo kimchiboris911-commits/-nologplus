@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,558 +6,511 @@
 <title>Налог+</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-:root {
-  --bg: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --blue: #3b82f6;
-  --border: #e2e8f0;
-  --green: #10b981;
-  --red: #ef4444;
-}
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--bg);
-  color: var(--text-main);
-  line-height: 1.5;
-  background-image: radial-gradient(circle at 50% 0%, #e0f2fe 0%, transparent 60%);
-  padding-bottom: 40px;
-}
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 20px;
-}
+:root { --bg: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --blue: #3b82f6; --border: #e2e8f0; --green: #10b981; --red: #ef4444; --shadow: 0 4px 12px rgba(0,0,0,0.05); }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); line-height: 1.5; background-image: radial-gradient(circle at 50% 0%, #e0f2fe 0%, transparent 60%); background-repeat: no-repeat; background-size: 100% 400px; padding-bottom: 40px; overflow-x: hidden; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
 .logo { font-weight: 700; font-size: 18px; }
-.user-badge {
-  font-size: 13px;
-  font-weight: 600;
-  background: #fff;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-}
+.user-badge { font-size: 13px; font-weight: 600; background: #fff; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); }
 .hero { text-align: center; padding: 20px; }
-.hero h1 {
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 12px;
-}
-.tabs {
-  display: flex;
-  gap: 4px;
-  margin: 20px 16px;
-  background: #f1f5f9;
-  padding: 4px;
-  border-radius: 12px;
-}
-.tab {
-  flex: 1;
-  padding: 10px 0;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-.tab.active {
-  background: #fff;
-  color: var(--blue);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-section { display: none; padding: 0 16px; }
+.hero h1 { font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+.tabs { display: flex; gap: 4px; margin: 20px 16px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+.tab { flex: 1; padding: 10px 0; border-radius: 8px; border: none; background: transparent; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
+.tab.active { background: #fff; color: var(--blue); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+section { display: none; padding: 0 16px; animation: fadeIn 0.3s; }
 section.active { display: block; }
-.card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 16px;
-}
-h2 { font-size: 18px; margin-bottom: 12px; }
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-input, select {
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 16px;
-  width: 100%;
-  background: #f8fafc;
-}
-.btn {
-  background: var(--blue);
-  color: #fff;
-  border: none;
-  padding: 12px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  width: 100%;
-}
-.btn:disabled { opacity: 0.6; cursor: wait; }
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-.stat {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-}
-.stat .label {
-  font-size: 11px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+h2 { font-size: 18px; margin-bottom: 16px; font-weight: 600; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+input, select { padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; width: 100%; background: #f8fafc; font-family: inherit; }
+input:focus, select:focus { outline: none; border-color: var(--blue); background: #fff; }
+.btn { background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.2s; }
+.btn:active { transform: scale(0.98); }
+.btn-outline { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: 0.2s; }
+.stat:hover { border-color: var(--blue); }
+.stat.tax-card { background: #eff6ff; border-color: #bfdbfe; }
+.stat.tax-card .value { color: var(--blue); }
+.stat .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
 .stat .value { font-size: 18px; font-weight: 700; }
-.tx {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-}
+.tx { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .tx:last-child { border-bottom: none; }
-.tx-amount {
-  white-space: nowrap;
-  font-weight: 600;
-}
-.tx-amount.inc { color: var(--green); }
-.tx-amount.exp { color: var(--red); }
-.status-message {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 12px 0;
-}
+.tx-desc { font-weight: 600; font-size: 14px; }
+.tx-meta { font-size: 12px; color: var(--text-muted); }
+.tx-amount.inc { color: var(--green); font-weight: 700; }
+.tx-amount.exp { color: var(--red); font-weight: 700; }
+.pricing-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px 20px; text-align: center; }
+.pricing-price { font-size: 36px; font-weight: 700; margin: 16px 0; }
+
+/* ОНБОРДИНГ */
+#onboarding { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; padding: 20px; overflow-y: auto; }
+#onboarding h2 { font-size: 24px; text-align: center; margin-top: 40px; margin-bottom: 8px; }
+#onboarding p { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+.status-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.status-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: 0.2s; }
+.status-card.selected { border-color: var(--blue); background: #eff6ff; box-shadow: 0 4px 12px rgba(59,130,246,0.15); }
+.status-icon { width: 40px; height: 40px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: var(--blue); }
+.status-card.selected .status-icon { background: var(--blue); color: #fff; }
+.status-info h3 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.status-info p { text-align: left; margin-bottom: 0; font-size: 12px; }
+
+/* МОДАЛЬНОЕ ОКНО НАЛОГОВ */
+#tax-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
+#tax-modal.active { display: flex; }
+.modal-content { background: #fff; width: 100%; max-width: 500px; border-radius: 24px 24px 0 0; padding: 24px; animation: slideUp 0.3s ease; max-height: 85vh; overflow-y: auto; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.modal-title { font-size: 20px; font-weight: 700; }
+.close-btn { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted); }
+.tax-breakdown { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.tax-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+.tax-row:last-child { margin-bottom: 0; padding-top: 8px; border-top: 1px dashed var(--border); font-weight: 700; font-size: 16px; color: var(--blue); }
+.tax-info { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.tax-info strong { color: var(--text-main); }
 </style>
 </head>
-
 <body>
 
-<nav>
-  <div class="logo">Налог+</div>
-  <div class="user-badge" id="user-name">Загрузка...</div>
-</nav>
-
-<div class="hero">
-  <h1>Чистая прибыль.<br>Без паники.</h1>
+<!-- ЭКРАН ОНБОРДИНГА -->
+<div id="onboarding" style="display: none;">
+  <h2>Кто вы по статусу?</h2>
+  <p>Это поможет настроить учет налогов и документов по законам РФ</p>
+  
+  <div class="status-grid" id="status-grid">
+    <div class="status-card" data-status="self_employed">
+      <div class="status-icon">С</div>
+      <div class="status-info">
+        <h3>Самозанятый (НПД)</h3>
+        <p>Налог 4% и 6%. Без деклараций.</p>
+      </div>
+    </div>
+    <div class="status-card" data-status="ip">
+      <div class="status-icon">И</div>
+      <div class="status-info">
+        <h3>Индивидуальный предприниматель</h3>
+        <p>УСН, патент. Страховые взносы.</p>
+      </div>
+    </div>
+    <div class="status-card" data-status="ooo">
+      <div class="status-icon">О</div>
+      <div class="status-info">
+        <h3>ООО / Малый бизнес</h3>
+        <p>Налог на прибыль, НДФЛ сотрудников.</p>
+      </div>
+    </div>
+    <div class="status-card" data-status="corp">
+      <div class="status-icon">К</div>
+      <div class="status-info">
+        <h3>Крупный бизнес</h3>
+        <p>Консолидация, мультикомпании.</p>
+      </div>
+    </div>
+  </div>
+  <button id="save-status-btn" class="btn" disabled>Продолжить</button>
 </div>
 
-<div class="tabs">
-  <button class="tab active" data-tab="upload">Загрузить</button>
-  <button class="tab" data-tab="analytics">Аналитика</button>
-  <button class="tab" data-tab="subscribe">Подписка</button>
+<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+<div id="app" style="display: none;">
+  <nav>
+    <div class="logo">Налог+</div>
+    <div class="user-badge" id="user-name">Загрузка...</div>
+  </nav>
+
+  <div class="hero">
+    <h1>Чистая прибыль.<br>Без паники.</h1>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="upload">Загрузить</button>
+    <button class="tab" data-tab="analytics">Аналитика</button>
+    <button class="tab" data-tab="subscribe">Подписка</button>
+  </div>
+
+  <!-- ВКЛАДКА: ЗАГРУЗИТЬ -->
+  <section id="tab-upload" class="active">
+    <div class="card">
+      <h2>Добавить операцию</h2>
+      <form id="tx-form">
+        <div class="row">
+          <div class="field">
+            <label>Тип</label>
+            <select id="f-type">
+              <option value="income_person">Доход (Физлицо)</option>
+              <option value="income_company">Доход (Компания)</option>
+              <option value="expense">Расход</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Сумма, ₽</label>
+            <input type="number" id="f-amount" placeholder="0" required>
+          </div>
+        </div>
+        
+        <!-- Динамические поля -->
+        <div id="dynamic-fields"></div>
+
+        <div class="field">
+          <label>Описание</label>
+          <input type="text" id="f-desc" placeholder="Например: лендинг" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Источник</label>
+            <input type="text" id="f-source" placeholder="Kwork, клиент" required>
+          </div>
+          <div class="field">
+            <label>Дата</label>
+            <input type="date" id="f-date" required>
+          </div>
+        </div>
+        <button type="submit" class="btn">Сохранить</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Последние операции</h2>
+      <div id="tx-list"></div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА: АНАЛИТИКА -->
+  <section id="tab-analytics">
+    <div class="card">
+      <h2>Аналитика</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Доходы</div>
+          <div class="value" id="a-income">0 ₽</div>
+        </div>
+        <div class="stat">
+          <div class="label">Расходы</div>
+          <div class="value" id="a-expense">0 ₽</div>
+        </div>
+        <div class="stat">
+          <div class="label">Прибыль</div>
+          <div class="value" id="a-profit">0 ₽</div>
+        </div>
+        <!-- Карточка налога кликабельна -->
+        <div class="stat tax-card" id="tax-card-btn">
+          <div class="label">Налог (нажмите) ⓘ</div>
+          <div class="value" id="a-tax">0 ₽</div>
+        </div>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); text-align: center;">Нажмите на блок «Налог», чтобы увидеть детали и сроки уплаты</p>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА: ПОДПИСКА -->
+  <section id="tab-subscribe">
+    <div class="pricing-card">
+      <h2>Pro Тариф</h2>
+      <div class="pricing-price">560 ₽<span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/мес</span></div>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Безлимит операций, экспорт, напоминания</p>
+      <button class="btn" id="buy-btn">Оформить</button>
+    </div>
+  </section>
 </div>
 
-<section id="tab-upload" class="active">
-  <div class="card">
-    <h2>Добавить операцию</h2>
-
-    <form id="tx-form">
-      <div class="row">
-        <div class="field">
-          <label for="f-type">Тип</label>
-          <select id="f-type">
-            <option value="income_person">Физлицо (4%)</option>
-            <option value="income_company">Компания (6%)</option>
-            <option value="expense">Расход</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="f-amount">Сумма, ₽</label>
-          <input type="number" id="f-amount" placeholder="0" min="0.01" step="0.01" required>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="f-desc">Описание</label>
-        <input type="text" id="f-desc" placeholder="Например: лендинг" maxlength="250" required>
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label for="f-source">Источник</label>
-          <input type="text" id="f-source" placeholder="Kwork" maxlength="150" required>
-        </div>
-
-        <div class="field">
-          <label for="f-date">Дата</label>
-          <input type="date" id="f-date" required>
-        </div>
-      </div>
-
-      <button type="submit" class="btn" id="save-btn">Сохранить</button>
-    </form>
-  </div>
-
-  <div class="card">
-    <h2>Последние операции</h2>
-    <div id="tx-list">
-      <div class="status-message">Загружаем операции...</div>
+<!-- МОДАЛЬНОЕ ОКНО: ДЕТАЛИ НАЛОГА -->
+<div id="tax-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title">Детали налога</div>
+      <button class="close-btn" id="close-modal">&times;</button>
+    </div>
+    <div id="tax-details-content">
+      <!-- Сюда динамически вставляется текст -->
     </div>
   </div>
-</section>
-
-<section id="tab-analytics">
-  <div class="card">
-    <h2>Аналитика</h2>
-
-    <div class="stats">
-      <div class="stat">
-        <div class="label">Доходы</div>
-        <div class="value" id="a-income">0 ₽</div>
-      </div>
-
-      <div class="stat">
-        <div class="label">Расходы</div>
-        <div class="value" id="a-expense">0 ₽</div>
-      </div>
-
-      <div class="stat">
-        <div class="label">Прибыль</div>
-        <div class="value" id="a-profit">0 ₽</div>
-      </div>
-
-      <div class="stat">
-        <div class="label">Налог</div>
-        <div class="value" id="a-tax">0 ₽</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="tab-subscribe">
-  <div class="card" style="text-align: center;">
-    <h2>Pro Тариф</h2>
-    <div style="font-size: 32px; font-weight: 700; margin: 10px 0;">
-      560 ₽<span style="font-size: 14px;">/мес</span>
-    </div>
-    <button class="btn" id="buy-btn">Оформить</button>
-  </div>
-</section>
+</div>
 
 <script>
-"use strict";
-
-// ========================================
-// НАСТРОЙКИ SUPABASE
-// ========================================
-
+// ==========================================
+// БАЗОВАЯ ЛОГИКА (TELEGRAM CLOUD STORAGE)
+// ==========================================
 const tg = window.Telegram.WebApp;
-
 tg.ready();
 tg.expand();
 
-const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
-
-// ИЗМЕНЁН АДРЕС ФУНКЦИИ:
-const API_URL = SUPABASE_URL + "/functions/v1/quick-service";
-
-let currentUser = null;
+let currentUser = null; 
+let userStatus = null;
 let tx = [];
-let busy = false;
-
 const today = new Date().toISOString().slice(0, 10);
-document.getElementById("f-date").value = today;
+document.getElementById('f-date').value = today;
 
-// ========================================
-// ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-// ========================================
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char];
-  });
+function initApp() {
+  const tgUser = tg.initDataUnsafe?.user;
+  
+  if (tgUser) {
+    currentUser = { id: String(tgUser.id), name: tgUser.first_name || 'Пользователь' };
+    document.getElementById('user-name').textContent = currentUser.name;
+    
+    // Загружаем статус пользователя
+    tg.CloudStorage.getItem(`status_${currentUser.id}`, (err, status) => {
+      if (!err && status) {
+        userStatus = status;
+        startMainApp();
+      } else {
+        // Если статуса нет, показываем онбординг
+        document.getElementById('onboarding').style.display = 'flex';
+      }
+    });
+  } else {
+    document.getElementById('user-name').textContent = 'Ошибка';
+    tg.showAlert('Пожалуйста, откройте приложение через бота Telegram.');
+  }
 }
 
-function formatMoney(value) {
-  return Number(value || 0).toLocaleString("ru-RU", {
-    maximumFractionDigits: 2
-  }) + " ₽";
-}
-
-// ========================================
-// ОБРАЩЕНИЕ К СЕРВЕРУ
-// ========================================
-
-async function api(action, payload = {}) {
-  if (!tg.initData) {
-    throw new Error("Нет данных Telegram. Откройте приложение через Telegram-бота.");
-  }
-
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_PUBLISHABLE_KEY
-    },
-    body: JSON.stringify({
-      action: action,
-      initData: tg.initData,
-      ...payload
-    })
-  });
-
-  let result;
-
-  try {
-    result = await response.json();
-  } catch {
-    throw new Error("Сервер вернул некорректный ответ.");
-  }
-
-  if (!response.ok) {
-    throw new Error(result.error || "Ошибка сервера: " + response.status);
-  }
-
-  return result;
-}
-
-// ========================================
-// ЗАГРУЗКА И РЕГИСТРАЦИЯ ПОЛЬЗОВАТЕЛЯ
-// ========================================
-
-async function initTelegramAuth() {
-  const nameElement = document.getElementById("user-name");
-
-  try {
-    if (!tg.initData) {
-      throw new Error("Откройте приложение через Telegram-бота.");
+function startMainApp() {
+  document.getElementById('onboarding').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  
+  renderDynamicFields();
+  
+  // Загружаем транзакции
+  tg.CloudStorage.getItem(`tx_${currentUser.id}`, (err, value) => {
+    if (!err && value) {
+      try { tx = JSON.parse(value); } catch(e) { tx = []; }
+    } else {
+      tx = [];
     }
-
-    nameElement.textContent = "Загрузка...";
-
-    const result = await api("init");
-
-    currentUser = result.profile;
-    tx = Array.isArray(result.transactions) ? result.transactions : [];
-
-    nameElement.textContent = currentUser.first_name || "Пользователь";
-
-    renderTx();
+    renderTx(); 
     renderAnalytics();
-
-  } catch (error) {
-    console.error("Ошибка авторизации:", error);
-
-    nameElement.textContent = "Ошибка";
-
-    document.getElementById("tx-list").innerHTML =
-      '<div class="status-message">Не удалось загрузить данные. ' +
-      escapeHTML(error.message) + '</div>';
-
-    alert(error.message);
-  }
+  });
 }
 
-// ========================================
-// ОТОБРАЖЕНИЕ ОПЕРАЦИЙ
-// ========================================
+// ==========================================
+// ОНБОРДИНГ (ВЫБОР СТАТУСА)
+// ==========================================
+let selectedStatus = null;
+document.querySelectorAll('.status-card').forEach(card => {
+  card.onclick = () => {
+    document.querySelectorAll('.status-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedStatus = card.dataset.status;
+    document.getElementById('save-status-btn').disabled = false;
+  };
+});
 
-function renderTx() {
-  const element = document.getElementById("tx-list");
+document.getElementById('save-status-btn').onclick = () => {
+  if (!selectedStatus || !currentUser) return;
+  userStatus = selectedStatus;
+  
+  // Сохраняем статус в облако
+  tg.CloudStorage.setItem(`status_${currentUser.id}`, userStatus, (err) => {
+    if (!err) startMainApp();
+  });
+};
 
-  if (!tx.length) {
-    element.innerHTML =
-      '<div class="status-message">Пока нет операций</div>';
-    return;
-  }
-
-  element.innerHTML = tx.map(function(t) {
-    const isExpense = t.type === "expense";
-    const sign = isExpense ? "−" : "+";
-    const amount = formatMoney(t.amount);
-
-    return `
-      <div class="tx">
-        <div style="min-width:0;">
-          <div style="font-weight:600; overflow-wrap:anywhere;">
-            ${escapeHTML(t.description)}
-          </div>
-          <div style="font-size:12px; color:var(--text-muted);">
-            ${escapeHTML(t.source)} · ${escapeHTML(t.date)}
-          </div>
+// ==========================================
+// АДАПТАЦИЯ ИНТЕРФЕЙСА ПОД СТАТУС
+// ==========================================
+function renderDynamicFields() {
+  const container = document.getElementById('dynamic-fields');
+  
+  if (userStatus === 'ip') {
+    container.innerHTML = `
+      <div class="field">
+        <label>Тип документа</label>
+        <select id="f-doc-type">
+          <option value="check">Чек</option>
+          <option value="akt">Акт</option>
+          <option value="upd">УПД</option>
+        </select>
+      </div>
+    `;
+  } else if (userStatus === 'ooo' || userStatus === 'corp') {
+    container.innerHTML = `
+      <div class="row">
+        <div class="field">
+          <label>Тип документа</label>
+          <select id="f-doc-type">
+            <option value="upd">УПД</option>
+            <option value="akt">Акт</option>
+            <option value="torg12">ТОРГ-12</option>
+          </select>
         </div>
-
-        <div class="tx-amount ${isExpense ? "exp" : "inc"}">
-          ${sign}${amount}
+        <div class="field">
+          <label>ИНН контрагента</label>
+          <input type="text" id="f-inn" placeholder="10 или 12 цифр">
         </div>
       </div>
     `;
-  }).join("");
-}
-
-// ========================================
-// АНАЛИТИКА
-// ========================================
-
-function renderAnalytics() {
-  const incomePerson = tx
-    .filter(t => t.type === "income_person")
-    .reduce((sum, t) => sum + Number(t.amount), 0);
-
-  const incomeCompany = tx
-    .filter(t => t.type === "income_company")
-    .reduce((sum, t) => sum + Number(t.amount), 0);
-
-  const income = incomePerson + incomeCompany;
-
-  const expenses = tx
-    .filter(t => t.type === "expense")
-    .reduce((sum, t) => sum + Number(t.amount), 0);
-
-  const tax = incomePerson * 0.04 + incomeCompany * 0.06;
-  const profit = income - expenses;
-
-  document.getElementById("a-income").textContent = formatMoney(income);
-  document.getElementById("a-expense").textContent = formatMoney(expenses);
-  document.getElementById("a-profit").textContent = formatMoney(profit);
-  document.getElementById("a-tax").textContent = formatMoney(tax);
-}
-
-// ========================================
-// СОХРАНЕНИЕ ОПЕРАЦИИ В SUPABASE
-// ========================================
-
-document.getElementById("tx-form").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  if (!currentUser) {
-    alert("Пользователь ещё не загружен. Попробуйте обновить приложение.");
-    return;
+  } else {
+    container.innerHTML = ''; // Для самозанятых дополнительных полей нет
   }
+}
 
-  if (busy) return;
+// ==========================================
+// ДОБАВЛЕНИЕ ОПЕРАЦИИ
+// ==========================================
+document.getElementById('tx-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!currentUser) return;
 
-  const form = event.target;
-  const button = document.getElementById("save-btn");
-
-  const transaction = {
-    type: document.getElementById("f-type").value,
-    amount: Number(document.getElementById("f-amount").value),
-    description: document.getElementById("f-desc").value.trim(),
-    source: document.getElementById("f-source").value.trim(),
-    date: document.getElementById("f-date").value
+  const newTx = {
+    id: Date.now(),
+    type: document.getElementById('f-type').value,
+    amount: parseFloat(document.getElementById('f-amount').value),
+    description: document.getElementById('f-desc').value,
+    source: document.getElementById('f-source').value,
+    date: document.getElementById('f-date').value,
+    docType: document.getElementById('f-doc-type')?.value || null,
+    inn: document.getElementById('f-inn')?.value || null
   };
 
-  if (!Number.isFinite(transaction.amount) || transaction.amount <= 0) {
-    alert("Введите корректную сумму.");
-    return;
-  }
-
-  if (!transaction.description || !transaction.source || !transaction.date) {
-    alert("Заполните все поля.");
-    return;
-  }
-
-  busy = true;
-  button.disabled = true;
-  button.textContent = "Сохраняем...";
-
-  try {
-    const result = await api("add_transaction", {
-      transaction: transaction
-    });
-
-    if (!result.transaction) {
-      throw new Error("Сервер не вернул сохранённую операцию.");
-    }
-
-    tx.unshift(result.transaction);
-
-    renderTx();
-    renderAnalytics();
-
-    form.reset();
-    document.getElementById("f-date").value = today;
-
-    if (tg.HapticFeedback) {
-      tg.HapticFeedback.notificationOccurred("success");
-    }
-
-  } catch (error) {
-    console.error("Ошибка сохранения:", error);
-    alert("Не удалось сохранить операцию: " + error.message);
-
-  } finally {
-    busy = false;
-    button.disabled = false;
-    button.textContent = "Сохранить";
-  }
-});
-
-// ========================================
-// ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
-// ========================================
-
-document.querySelectorAll(".tab").forEach(function(tab) {
-  tab.addEventListener("click", function() {
-    document.querySelectorAll(".tab").forEach(function(item) {
-      item.classList.remove("active");
-    });
-
-    document.querySelectorAll("section").forEach(function(section) {
-      section.classList.remove("active");
-    });
-
-    tab.classList.add("active");
-
-    document.getElementById("tab-" + tab.dataset.tab)
-      .classList.add("active");
+  tx.push(newTx);
+  
+  tg.CloudStorage.setItem(`tx_${currentUser.id}`, JSON.stringify(tx), (err) => {
+    if (err) tg.showAlert('Ошибка сохранения');
   });
+  
+  e.target.reset();
+  document.getElementById('f-date').value = today;
+  renderTx(); 
+  renderAnalytics();
+  
+  tg.HapticFeedback.notificationOccurred('success');
 });
 
-// ========================================
-// ПОДПИСКА
-// ========================================
+// ==========================================
+// ОТОБРАЖЕНИЕ И АНАЛИТИКА
+// ==========================================
+function renderTx() {
+  const el = document.getElementById('tx-list');
+  if (!tx.length) { el.innerHTML = '<div style="text-align:center; color:var(--text-muted);">Пока нет операций</div>'; return; }
+  el.innerHTML = tx.map(t => {
+    const isExp = t.type === 'expense';
+    let extra = '';
+    if (t.docType) extra += ` • ${t.docType.toUpperCase()}`;
+    if (t.inn) extra += ` • ИНН: ${t.inn}`;
+    
+    return `<div class="tx">
+      <div><div class="tx-desc">${t.description}</div><div class="tx-meta">${t.source} · ${t.date}${extra}</div></div>
+      <div class="tx-amount ${isExp ? 'exp' : 'inc'}">${isExp ? '−' : '+'}${t.amount} ₽</div>
+    </div>`;
+  }).join('');
+}
 
-document.getElementById("buy-btn").addEventListener("click", function() {
-  tg.showAlert("Демо-режим");
+function calculateTaxes() {
+  const incPerson = tx.filter(t => t.type === 'income_person').reduce((s, t) => s + Number(t.amount), 0);
+  const incCompany = tx.filter(t => t.type === 'income_company').reduce((s, t) => s + Number(t.amount), 0);
+  const totalIncome = incPerson + incCompany;
+  const totalExpense = tx.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+  const profit = totalIncome - totalExpense;
+
+  let tax = 0;
+  let taxBreakdown = {};
+
+  if (userStatus === 'self_employed') {
+    const taxPerson = incPerson * 0.04;
+    const taxCompany = incCompany * 0.06;
+    tax = taxPerson + taxCompany;
+    taxBreakdown = { taxPerson, taxCompany };
+  } else if (userStatus === 'ip') {
+    // УСН 6% (упрощенно)
+    tax = totalIncome * 0.06;
+    taxBreakdown = { usn: tax };
+  } else if (userStatus === 'ooo' || userStatus === 'corp') {
+    // Налог на прибыль 25%
+    tax = profit > 0 ? profit * 0.25 : 0;
+    taxBreakdown = { profitTax: tax };
+  }
+
+  return { totalIncome, totalExpense, profit, tax, taxBreakdown, incPerson, incCompany };
+}
+
+function renderAnalytics() {
+  const { totalIncome, totalExpense, profit, tax } = calculateTaxes();
+  
+  document.getElementById('a-income').textContent = totalIncome + ' ₽';
+  document.getElementById('a-expense').textContent = totalExpense + ' ₽';
+  document.getElementById('a-profit').textContent = profit + ' ₽';
+  document.getElementById('a-tax').textContent = Math.round(tax) + ' ₽';
+}
+
+// ==========================================
+// МОДАЛЬНОЕ ОКНО С ДЕТАЛЯМИ НАЛОГА (ПО ЗАКОНУ РФ)
+// ==========================================
+document.getElementById('tax-card-btn').onclick = () => {
+  const { tax, taxBreakdown, incPerson, incCompany } = calculateTaxes();
+  const content = document.getElementById('tax-details-content');
+  let html = '';
+
+  if (userStatus === 'self_employed') {
+    html = `
+      <div class="tax-breakdown">
+        <div class="tax-row"><span>С доходов от физлиц (4%)</span><span>${Math.round(taxBreakdown.taxPerson)} ₽</span></div>
+        <div class="tax-row"><span>С доходов от компаний (6%)</span><span>${Math.round(taxBreakdown.taxCompany)} ₽</span></div>
+        <div class="tax-row"><span>Итого налог</span><span>${Math.round(tax)} ₽</span></div>
+      </div>
+      <div class="tax-info">
+        <p><strong>Кому платить:</strong> ФНС России (через приложение «Мой налог»)</p>
+        <p><strong>Срок уплаты:</strong> до 28 числа месяца, следующего за отчетным.</p>
+        <p><em>Декларации не требуются.</em></p>
+      </div>
+    `;
+  } else if (userStatus === 'ip') {
+    html = `
+      <div class="tax-breakdown">
+        <div class="tax-row"><span>УСН 6% с доходов</span><span>${Math.round(taxBreakdown.usn)} ₽</span></div>
+        <div class="tax-row"><span>Итого налог</span><span>${Math.round(tax)} ₽</span></div>
+      </div>
+      <div class="tax-breakdown" style="background:#eff6ff; border-color:#bfdbfe;">
+        <div class="tax-row" style="border:none; padding:0;"><span>Фиксированные взносы за себя</span><span>57 390 ₽</span></div>
+      </div>
+      <div class="tax-info">
+        <p><strong>Кому платить:</strong> ФНС России (Единый налоговый счет)</p>
+        <p><strong>Сроки:</strong></p>
+        <ul style="margin-left: 16px; margin-bottom: 8px;">
+          <li>Аванс по УСН: до 28 числа после квартала.</li>
+          <li>Взносы ИП: до 28 декабря текущего года.</li>
+          <li>Декларация УСН: до 25 апреля.</li>
+        </ul>
+      </div>
+    `;
+  } else {
+    html = `
+      <div class="tax-breakdown">
+        <div class="tax-row"><span>Налог на прибыль (25%)</span><span>${Math.round(tax)} ₽</span></div>
+      </div>
+      <div class="tax-info">
+        <p><strong>Кому платить:</strong> ФНС России (8% в федеральный, 17% в региональный бюджет).</p>
+        <p><strong>Срок уплаты:</strong> до 28 марта следующего года.</p>
+        <p><em>Также не забудьте про НДФЛ с зарплат сотрудников (13% / 15%) и страховые взносы (30%).</em></p>
+      </div>
+    `;
+  }
+
+  content.innerHTML = html;
+  document.getElementById('tax-modal').classList.add('active');
+  tg.HapticFeedback.impactOccurred('light');
+};
+
+document.getElementById('close-modal').onclick = () => {
+  document.getElementById('tax-modal').classList.remove('active');
+};
+
+// ==========================================
+// ВКЛАДКИ И КНОПКИ
+// ==========================================
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('section').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+  };
 });
 
-// ========================================
-// ЗАПУСК ПРИЛОЖЕНИЯ
-// ========================================
+document.getElementById('buy-btn').addEventListener('click', () => tg.showAlert('Демо-режим: оплата не подключена.'));
 
-initTelegramAuth();
-
+// ЗАПУСК
+initApp();
 </script>
-
 </body>
 </html>
-```
