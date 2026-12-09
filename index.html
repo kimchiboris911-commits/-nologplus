@@ -1,655 +1,954 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>TRACE</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#090812">
+  <title>TRACE — Найди информацию в интернете</title>
 
-<style>
-:root {
-  color-scheme: dark;
-  --bg:#0b0a12;
-  --panel:#151321;
-  --panel2:#1d192b;
-  --border:#302940;
-  --text:#f7f4ff;
-  --muted:#a9a2bb;
-  --accent:#a78bfa;
-  --accent2:#c4b5fd;
-  --danger:#ff8585;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  padding:18px 14px 45px;
-  background:
-    radial-gradient(ellipse at 50% -20%,#38265e 0%,transparent 55%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-.app {max-width:560px;margin:auto}
-header {padding:15px 5px 22px}
-.logo {
-  font-size:31px;
-  font-weight:950;
-  letter-spacing:5px;
-  background:linear-gradient(90deg,#fff,#bda7ff);
-  -webkit-background-clip:text;
-  color:transparent;
-}
-.subtitle {color:var(--muted);font-size:13px;margin-top:5px}
-.tabs {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
-button {
-  border:0;border-radius:13px;padding:13px 12px;
-  font-size:14px;font-weight:750;cursor:pointer;
-}
-.tab {
-  color:var(--muted);background:#171421;
-  border:1px solid var(--border);
-}
-.tab.active {
-  color:white;background:#29213c;border-color:#9474df;
-}
-.panel,.report,.profile-card {
-  background:linear-gradient(145deg,#191625,#12101b);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:18px;
-  margin-bottom:14px;
-  box-shadow:0 12px 35px #0003;
-}
-h2 {font-size:20px;margin:0 0 7px}
-.description {
-  color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 17px;
-}
-label {display:block;color:var(--muted);font-size:13px;margin:14px 0 7px}
-input,textarea {
-  width:100%;padding:14px;border-radius:12px;
-  border:1px solid var(--border);background:#0e0c16;
-  color:var(--text);font-size:15px;outline:none;
-}
-input:focus,textarea:focus {border-color:var(--accent)}
-input[type=file] {font-size:12px;padding:11px}
-textarea {min-height:100px;resize:vertical;line-height:1.5}
-.primary {
-  width:100%;margin-top:17px;
-  color:#171024;background:linear-gradient(100deg,#c4b5fd,#9875e9);
-}
-.secondary {
-  color:var(--text);background:var(--panel2);
-  border:1px solid var(--border);
-}
-button:disabled {opacity:.55;cursor:wait}
-.hidden {display:none!important}
-.message {
-  color:var(--muted);font-size:13px;line-height:1.5;
-  margin-top:12px;white-space:pre-wrap;
-}
-.message.error {color:var(--danger)}
-.small {font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
-.preview {
-  display:block;width:100%;max-height:250px;object-fit:cover;
-  border-radius:14px;margin-top:10px;background:var(--panel2);
-}
-.report-header {display:flex;gap:15px;align-items:center}
-.report-photo {
-  width:112px;height:112px;object-fit:cover;
-  border-radius:17px;background:#282238;flex-shrink:0;
-}
-.report-name {font-size:21px;font-weight:850;overflow-wrap:anywhere}
-.report-city {color:var(--muted);font-size:13px;margin-top:7px}
-.pill {
-  display:inline-block;margin-top:9px;padding:5px 9px;
-  border-radius:30px;background:#29213d;color:#d9ccff;font-size:11px;
-}
-.section {border-top:1px solid var(--border);margin-top:17px;padding-top:15px}
-.section-title {font-size:14px;font-weight:800;margin-bottom:10px}
-.result-item {
-  background:#100e18;border:1px solid #2b2538;
-  border-radius:13px;padding:13px;margin-top:9px;
-}
-.result-title {font-size:14px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
-.result-text {font-size:13px;color:#c5bed2;line-height:1.55;margin-top:7px}
-a {color:#c4b5fd;text-decoration:none;font-size:13px}
-a.source-link {display:inline-block;margin-top:10px}
-.notice {
-  background:#211b30;border:1px solid #3b3151;
-  border-radius:13px;padding:12px;color:#c8bfdc;
-  font-size:12px;line-height:1.55;margin-top:15px;
-}
-.profile-photo {
-  width:116px;height:116px;border-radius:19px;
-  object-fit:cover;background:#292238;margin-bottom:14px;
-}
-.profile-name {font-size:23px;font-weight:850}
-.profile-city {font-size:13px;color:var(--muted);margin-top:5px}
-.profile-bio {font-size:14px;line-height:1.6;white-space:pre-wrap;margin-top:15px}
-.social {
-  display:block;padding:12px 0;border-bottom:1px solid var(--border);
-}
-.check-row {
-  display:flex;align-items:flex-start;gap:10px;
-  color:var(--muted);font-size:13px;line-height:1.5;margin-top:14px;
-}
-.check-row input {width:auto;margin-top:3px}
-.button-row {display:flex;gap:9px;margin-top:14px}
-.button-row button {flex:1}
-.empty {text-align:center;padding:20px 5px;color:var(--muted);font-size:13px}
-</style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #090812;
+      --panel: #151321;
+      --panel2: #1c192b;
+      --purple: #9875ff;
+      --purple2: #7651e8;
+      --white: #f8f6ff;
+      --muted: #a7a1b8;
+      --border: rgba(255,255,255,.09);
+      --green: #70e0ae;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(116,76,219,.25), transparent 50%),
+        var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100vh;
+      margin: auto;
+      padding: 20px 19px 45px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .logo {
+      font-family: Manrope, sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 5px;
+    }
+
+    .logo span {
+      color: var(--purple);
+    }
+
+    .top-label {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 22px 0 35px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(152,117,255,.3);
+      border-radius: 30px;
+      background: rgba(152,117,255,.09);
+      color: #c7b5ff;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    h1 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(39px, 10vw, 57px);
+      line-height: 1.07;
+      letter-spacing: -2.5px;
+      font-weight: 800;
+    }
+
+    h1 span {
+      color: var(--purple);
+    }
+
+    .hero-text {
+      max-width: 390px;
+      margin: 21px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .hero-visual {
+      position: relative;
+      margin: 36px auto 35px;
+      height: 190px;
+      max-width: 390px;
+      border: 1px solid rgba(152,117,255,.19);
+      border-radius: 23px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(145,103,255,.26), transparent 45%),
+        linear-gradient(140deg, #21183c, #11101e 65%, #211737);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scan-circle {
+      width: 125px;
+      height: 125px;
+      border: 1px solid rgba(183,156,255,.65);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 50px rgba(145,103,255,.18);
+    }
+
+    .scan-circle::before,
+    .scan-circle::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(183,156,255,.2);
+      border-radius: 50%;
+    }
+
+    .scan-circle::before {
+      inset: -19px;
+    }
+
+    .scan-circle::after {
+      inset: -38px;
+    }
+
+    .scan-icon {
+      font-size: 48px;
+      color: #c6b3ff;
+    }
+
+    .visual-tag {
+      position: absolute;
+      font-size: 10px;
+      color: #d3c7f7;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 8px 11px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .tag-one { top: 24px; left: 18px; }
+    .tag-two { bottom: 23px; right: 18px; }
+    .tag-three { bottom: 23px; left: 22px; }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 59px;
+      border: 0;
+      border-radius: 15px;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      background: linear-gradient(110deg, #a486ff, #704be0);
+      box-shadow: 0 9px 35px rgba(125,82,232,.28);
+      transition: transform .2s, opacity .2s;
+    }
+
+    .primary-btn:active {
+      transform: scale(.98);
+    }
+
+    .primary-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .free-note {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .section {
+      margin-top: 60px;
+    }
+
+    .section-title {
+      font-family: Manrope, sans-serif;
+      font-size: 26px;
+      line-height: 1.2;
+      margin-bottom: 19px;
+      letter-spacing: -.8px;
+    }
+
+    .feature {
+      padding: 19px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      border-radius: 17px;
+      margin-bottom: 11px;
+    }
+
+    .feature-icon {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .steps {
+      border-left: 1px solid rgba(152,117,255,.4);
+      margin-left: 10px;
+      padding-left: 22px;
+    }
+
+    .step {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--purple);
+      left: -27px;
+      top: 4px;
+      box-shadow: 0 0 13px var(--purple);
+    }
+
+    .step h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      color: #716b80;
+      font-size: 11px;
+      margin-top: 50px;
+      line-height: 1.7;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .page-title {
+      font-family: Manrope, sans-serif;
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .trial-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid rgba(112,224,174,.2);
+      background: rgba(112,224,174,.07);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 25px;
+    }
+
+    .trial-box span {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .trial-box small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      color: #ddd8ed;
+    }
+
+    .field input {
+      width: 100%;
+      height: 54px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 13px;
+      padding: 0 15px;
+      color: white;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .field input:focus {
+      border-color: var(--purple);
+    }
+
+    .field input::placeholder {
+      color: #716c7e;
+    }
+
+    .upload {
+      width: 100%;
+      min-height: 110px;
+      border: 1px dashed rgba(152,117,255,.45);
+      border-radius: 15px;
+      background: rgba(152,117,255,.055);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: #c9b9ff;
+      font-size: 13px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 25px;
+    }
+
+    .upload img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+    }
+
+    .upload small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .search-btn {
+      margin-top: 7px;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+
+    .result-card {
+      margin-top: 25px;
+      padding: 19px;
+      background: linear-gradient(145deg, #1d1930, #13111e);
+      border: 1px solid rgba(152,117,255,.25);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .result-heading {
+      color: #bca8ff;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      margin-bottom: 15px;
+    }
+
+    .person-photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 13px;
+      background: #292438;
+      margin-bottom: 17px;
+    }
+
+    .person-name {
+      font-family: Manrope, sans-serif;
+      font-size: 23px;
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .person-city {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 17px;
+    }
+
+    .result-count {
+      color: var(--green);
+      font-size: 11px;
+      margin-bottom: 17px;
+    }
+
+    .source {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .source a {
+      color: #c1aaff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .source p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    .notice {
+      color: #aaa1ba;
+      font-size: 10px;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 25px 10px;
+    }
+
+    .back-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--white);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .app {
+        padding-top: 30px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 <div class="app">
-  <header>
-    <div class="logo">TRACE</div>
-    <div class="subtitle">Public information · Personal profile</div>
+
+  <header class="topbar">
+    <div class="logo">TRA<span>CE</span></div>
+    <div class="top-label">INTERNET SEARCH</div>
   </header>
 
-  <nav class="tabs">
-    <button class="tab active" id="searchTab">Поиск в интернете</button>
-    <button class="tab" id="profileTab">Мой профиль</button>
-  </nav>
+  <!-- LANDING PAGE -->
+  <main id="landing">
 
-  <main id="searchView">
-    <section class="panel">
-      <h2>Поиск в интернете</h2>
-      <p class="description">
-        Укажи имя и фамилию, а при необходимости — город.
-        TRACE соберёт найденные публичные упоминания в одну карточку.
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        ПОИСК ПО ОТКРЫТЫМ ИСТОЧНИКАМ
+      </div>
+
+      <h1>
+        Информация<br>
+        ближе, чем<br>
+        <span>кажется.</span>
+      </h1>
+
+      <p class="hero-text">
+        Ищите публичные упоминания человека в интернете
+        по имени и городу. Все найденные источники
+        собраны в одном удобном отчёте.
       </p>
 
-      <label for="fullName">Имя и фамилия *</label>
-      <input id="fullName" maxlength="120" placeholder="Например, Иван Иванов">
+      <div class="hero-visual">
+        <div class="visual-tag tag-one">PUBLIC WEB</div>
+        <div class="visual-tag tag-two">SEARCH RESULTS</div>
+        <div class="visual-tag tag-three">TRACE SYSTEM</div>
 
-      <label for="city">Город — необязательно</label>
-      <input id="city" maxlength="100" placeholder="Например, Берлин">
-
-      <label for="searchPhoto">Фото для карточки — необязательно</label>
-      <input id="searchPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-      <img id="searchPhotoPreview" class="preview hidden" alt="Фото для карточки">
-      <div class="small">
-        Фото отображается в отчёте, не отправляется на распознавание лица
-        и не используется для поиска похожих людей.
+        <div class="scan-circle">
+          <div class="scan-icon">⌕</div>
+        </div>
       </div>
 
-      <button class="primary" id="searchButton">Найти информацию</button>
-      <div id="searchMessage" class="message"></div>
+      <button class="primary-btn" id="startBtn" onclick="startTrial()">
+        3 ДНЯ БЕСПЛАТНО →
+      </button>
+
+      <div class="free-note">
+        72 часа бесплатного доступа · Без отдельной регистрации
+      </div>
     </section>
 
-    <section id="report" class="report hidden"></section>
-  </main>
+    <section class="section">
+      <h2 class="section-title">Возможности TRACE</h2>
 
-  <main id="profileView" class="hidden">
-    <section id="profileCard" class="profile-card hidden"></section>
-
-    <section id="profileEditor" class="panel hidden">
-      <h2>Мой профиль</h2>
-      <p class="description">Редактируй информацию, которую хочешь добавить в свой профиль.</p>
-
-      <label for="profilePhoto">Фото профиля</label>
-      <input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp">
-      <img id="profilePhotoPreview" class="preview hidden" alt="Фото профиля">
-
-      <label for="displayName">Отображаемое имя *</label>
-      <input id="displayName" maxlength="100" placeholder="Твоё имя">
-
-      <label for="profileCity">Город</label>
-      <input id="profileCity" maxlength="100" placeholder="Твой город">
-
-      <label for="bio">О себе и интересах</label>
-      <textarea id="bio" maxlength="1000" placeholder="Расскажи о себе..."></textarea>
-
-      <label for="socials">Социальные ссылки</label>
-      <textarea id="socials" placeholder="Instagram | https://instagram.com/username
-YouTube | https://youtube.com/@username
-Telegram | https://t.me/username"></textarea>
-      <div class="small">
-        Каждая ссылка с новой строки: название | HTTPS-ссылка.
-        Доступны Instagram, YouTube, TikTok, X, Website и Telegram.
+      <div class="feature">
+        <div class="feature-icon">⌕</div>
+        <h3>Поиск по имени</h3>
+        <p>
+          Ищите публичные страницы по ФИО и городу
+          через открытые интернет-источники.
+        </p>
       </div>
 
-      <label class="check-row">
-        <input id="published" type="checkbox">
-        <span>Отметить мой профиль как опубликованный.</span>
-      </label>
-
-      <label class="check-row">
-        <input id="consent" type="checkbox">
-        <span>Я добровольно добавляю эти данные в свой профиль и согласен на их сохранение.</span>
-      </label>
-
-      <div class="button-row">
-        <button class="secondary" id="cancelEdit">Отмена</button>
-        <button class="primary" id="saveProfile">Сохранить</button>
+      <div class="feature">
+        <div class="feature-icon">◈</div>
+        <h3>Единая карточка</h3>
+        <p>
+          Просматривайте найденные упоминания,
+          описания и ссылки в одном отчёте.
+        </p>
       </div>
 
-      <div id="profileMessage" class="message"></div>
+      <div class="feature">
+        <div class="feature-icon">↗</div>
+        <h3>Ссылки на источники</h3>
+        <p>
+          Переходите к исходным публичным страницам
+          и самостоятельно проверяйте совпадения.
+        </p>
+      </div>
     </section>
+
+    <section class="section">
+      <h2 class="section-title">Как это работает</h2>
+
+      <div class="steps">
+        <div class="step">
+          <h3>01. Запустите TRACE</h3>
+          <p>Нажмите кнопку бесплатного доступа внутри Telegram.</p>
+        </div>
+
+        <div class="step">
+          <h3>02. Введите данные поиска</h3>
+          <p>Укажите ФИО, город и при желании добавьте фотографию для отображения в отчёте.</p>
+        </div>
+
+        <div class="step">
+          <h3>03. Изучите результаты</h3>
+          <p>Получите публичные страницы и ссылки на найденные источники.</p>
+        </div>
+      </div>
+    </section>
+
+    <button class="primary-btn" onclick="startTrial()">
+      ПОПРОБОВАТЬ БЕСПЛАТНО →
+    </button>
+
+    <div class="footer">
+      TRACE · Public information search<br>
+      Результаты поиска не подтверждают личность человека.
+    </div>
   </main>
+
+  <!-- SEARCH PAGE -->
+  <main id="searchPage" class="hidden">
+
+    <button class="back-btn" onclick="showLanding()">← На главную</button>
+
+    <h1 class="page-title">Найти человека</h1>
+
+    <p class="page-subtitle">
+      Укажите имя и город. TRACE найдёт публичные
+      страницы, соответствующие вашему запросу.
+    </p>
+
+    <div class="trial-box">
+      <div>
+        <span>● Пробный доступ активен</span><br>
+        <small>Ваш бесплатный период</small>
+      </div>
+      <span id="trialTime">72 часа</span>
+    </div>
+
+    <form id="searchForm">
+
+      <div class="field">
+        <label for="fullName">ФАМИЛИЯ И ИМЯ *</label>
+        <input
+          id="fullName"
+          type="text"
+          placeholder="Например, Иван Иванов"
+          autocomplete="off"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="city">ГОРОД</label>
+        <input
+          id="city"
+          type="text"
+          placeholder="Например, Москва"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="field">
+        <label>ФОТОГРАФИЯ ДЛЯ КАРТОЧКИ (НЕОБЯЗАТЕЛЬНО)</label>
+
+        <label class="upload" for="personPhoto" id="uploadBox">
+          <span class="upload-icon">＋</span>
+          <span>Добавить фотографию</span>
+          <small>JPG, PNG или WEBP · Только предпросмотр</small>
+        </label>
+
+        <input
+          id="personPhoto"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          class="hidden"
+        >
+      </div>
+
+      <button type="submit" class="primary-btn search-btn" id="searchBtn">
+        НАЙТИ В ИНТЕРНЕТЕ →
+      </button>
+
+    </form>
+
+    <div id="searchStatus" class="status"></div>
+
+    <div id="resultArea"></div>
+
+    <div class="footer">
+      TRACE · Открытые интернет-источники
+    </div>
+  </main>
+
 </div>
 
 <script>
-"use strict";
+  const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
+  const API_URL = SUPABASE_URL + "/functions/v1/quick-service";
 
-const tg = window.Telegram?.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-  tg.setHeaderColor("#0b0a12");
-  tg.setBackgroundColor("#0b0a12");
-}
+  const tg = window.Telegram?.WebApp;
 
-const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
-const SUPABASE_KEY = "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
-const API_URL = `${SUPABASE_URL}/functions/v1/quick-service`;
-
-const $ = (id) => document.getElementById(id);
-
-let currentProfile = null;
-let profilePhotoData = "";
-let searchPhotoData = "";
-
-function showMessage(element, text, error = false) {
-  element.textContent = text || "";
-  element.classList.toggle("error", error);
-}
-
-function setLoading(button, loading, loadingText = "Загрузка...") {
-  if (loading) {
-    button.dataset.originalText = button.textContent;
-    button.textContent = loadingText;
-    button.disabled = true;
-  } else {
-    button.textContent = button.dataset.originalText || button.textContent;
-    button.disabled = false;
-  }
-}
-
-async function api(payload) {
-  const initData = window.Telegram?.WebApp?.initData || "";
-
-  if (!initData) {
-    throw new Error(
-      "Telegram не передал данные авторизации. Открой TRACE через кнопку Web App в своём боте, а не через обычный браузер."
-    );
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor("#090812");
+    tg.setBackgroundColor("#090812");
   }
 
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_KEY
-    },
-    body: JSON.stringify({
+  let selectedPhoto = "";
+
+  function initData() {
+    return tg?.initData || "";
+  }
+
+  async function api(payload) {
+    const data = {
       ...payload,
-      initData
-    })
-  });
-
-  let data;
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error("Сервер вернул некорректный ответ. Проверь Deploy функции Supabase.");
-  }
-
-  if (!response.ok) {
-    throw new Error(data.error || `Ошибка сервера (${response.status}).`);
-  }
-
-  return data;
-}
-
-function readImage(file, callback) {
-  if (!file) return;
-
-  const allowed = ["image/jpeg", "image/png", "image/webp"];
-
-  if (!allowed.includes(file.type)) {
-    throw new Error("Выбери фото JPG, PNG или WebP.");
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Размер фото не должен превышать 5 МБ.");
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => callback(String(reader.result));
-  reader.onerror = () => {
-    throw new Error("Не удалось прочитать изображение.");
-  };
-
-  reader.readAsDataURL(file);
-}
-
-function switchTab(name) {
-  const search = name === "search";
-
-  $("searchView").classList.toggle("hidden", !search);
-  $("profileView").classList.toggle("hidden", search);
-  $("searchTab").classList.toggle("active", search);
-  $("profileTab").classList.toggle("active", !search);
-}
-
-$("searchTab").addEventListener("click", () => switchTab("search"));
-$("profileTab").addEventListener("click", () => switchTab("profile"));
-
-$("searchPhoto").addEventListener("change", (event) => {
-  const file = event.target.files?.[0];
-  if (!file) return;
-
-  try {
-    readImage(file, (data) => {
-      searchPhotoData = data;
-      $("searchPhotoPreview").src = data;
-      $("searchPhotoPreview").classList.remove("hidden");
-    });
-  } catch (error) {
-    showMessage($("searchMessage"), error.message, true);
-    event.target.value = "";
-  }
-});
-
-$("profilePhoto").addEventListener("change", (event) => {
-  const file = event.target.files?.[0];
-  if (!file) return;
-
-  try {
-    readImage(file, (data) => {
-      profilePhotoData = data;
-      $("profilePhotoPreview").src = data;
-      $("profilePhotoPreview").classList.remove("hidden");
-    });
-  } catch (error) {
-    showMessage($("profileMessage"), error.message, true);
-    event.target.value = "";
-  }
-});
-
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function renderReport(data) {
-  const report = $("report");
-  report.replaceChildren();
-  report.classList.remove("hidden");
-
-  const header = element("div", "report-header");
-
-  if (searchPhotoData) {
-    const photo = document.createElement("img");
-    photo.className = "report-photo";
-    photo.src = searchPhotoData;
-    photo.alt = "Фото, приложенное к запросу";
-    header.append(photo);
-  }
-
-  const identity = element("div", "");
-  identity.append(
-    element("div", "report-name", data.full_name),
-    element("div", "report-city", data.city ? `Город: ${data.city}` : "Город не указан"),
-    element("div", "pill", `${data.count} публичных страниц`)
-  );
-
-  header.append(identity);
-  report.append(header);
-
-  const info = element("div", "section");
-  info.append(
-    element("div", "section-title", "Найденная информация"),
-    element(
-      "div",
-      "small",
-      data.count
-        ? "Ниже собраны наиболее релевантные публичные упоминания по введённым имени и городу."
-        : "По этому запросу подходящих публичных страниц не найдено."
-    )
-  );
-  report.append(info);
-
-  if (data.results?.length) {
-    const section = element("div", "section");
-    section.append(element("div", "section-title", "Публичные источники"));
-
-    data.results.forEach((item) => {
-      const card = element("div", "result-item");
-      card.append(
-        element("div", "result-title", item.title || "Публичная страница"),
-        element("div", "result-text", item.content || "Описание отсутствует.")
-      );
-
-      const link = document.createElement("a");
-      link.className = "source-link";
-      link.href = item.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Проверить источник ↗";
-
-      card.append(link);
-      section.append(card);
-    });
-
-    report.append(section);
-  }
-
-  report.append(
-    element("div", "notice", data.notice || "Результаты требуют самостоятельной проверки по источникам.")
-  );
-
-  report.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-$("searchButton").addEventListener("click", async () => {
-  const fullName = $("fullName").value.trim();
-  const city = $("city").value.trim();
-  const button = $("searchButton");
-
-  if (fullName.split(/\s+/).filter(Boolean).length < 2) {
-    showMessage($("searchMessage"), "Введи имя и фамилию.", true);
-    return;
-  }
-
-  setLoading(button, true, "Ищем...");
-  showMessage($("searchMessage"), "Выполняется поиск публичных страниц...");
-  $("report").classList.add("hidden");
-
-  try {
-    const result = await api({
-      action: "internet_search",
-      full_name: fullName,
-      city
-    });
-
-    renderReport(result);
-    showMessage($("searchMessage"), "Поиск завершён.");
-  } catch (error) {
-    showMessage($("searchMessage"), error.message || "Не удалось выполнить поиск.", true);
-  } finally {
-    setLoading(button, false);
-  }
-});
-
-function parseSocials(text) {
-  const allowed = ["Instagram", "YouTube", "TikTok", "X", "Website", "Telegram"];
-
-  return text.split("\n").map((line) => {
-    const parts = line.split("|");
-    return {
-      label: (parts[0] || "").trim(),
-      url: parts.slice(1).join("|").trim()
+      initData: initData()
     };
-  }).filter((item) => {
-    if (!allowed.includes(item.label)) return false;
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success === false) {
+      throw new Error(result.message || result.error || "Ошибка сервера");
+    }
+
+    return result;
+  }
+
+  function showLanding() {
+    document.getElementById("landing").classList.remove("hidden");
+    document.getElementById("searchPage").classList.add("hidden");
+  }
+
+  function showSearch() {
+    document.getElementById("landing").classList.add("hidden");
+    document.getElementById("searchPage").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showTrialStatus(trial) {
+    const hours = trial.remaining_hours ?? 72;
+
+    document.getElementById("trialTime").textContent =
+      hours >= 24
+        ? Math.ceil(hours / 24) + " дн."
+        : hours + " ч.";
+  }
+
+  async function startTrial() {
+    const btns = [
+      document.getElementById("startBtn"),
+      ...document.querySelectorAll(".primary-btn")
+    ];
+
+    btns.forEach(btn => btn.disabled = true);
 
     try {
-      return new URL(item.url).protocol === "https:";
-    } catch {
-      return false;
+      if (!initData()) {
+        throw new Error(
+          "Открой TRACE через кнопку Telegram-бота, а не через браузер."
+        );
+      }
+
+      const result = await api({ action: "start_trial" });
+
+      showTrialStatus(result.trial);
+      showSearch();
+
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      btns.forEach(btn => btn.disabled = false);
+    }
+  }
+
+  // Local-only image preview.
+  document.getElementById("personPhoto").addEventListener("change", function(e) {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      alert("Выберите JPG, PNG или WEBP.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Файл должен быть меньше 5 МБ.");
+      e.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      selectedPhoto = String(reader.result || "");
+
+      document.getElementById("uploadBox").innerHTML = `
+        <img src="${selectedPhoto}" alt="Предпросмотр фотографии">
+        <span>Фотография выбрана</span>
+        <small>Она будет показана в карточке, но не отправится на поиск</small>
+      `;
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("searchForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const city = document.getElementById("city").value.trim();
+
+    const btn = document.getElementById("searchBtn");
+    const status = document.getElementById("searchStatus");
+    const resultArea = document.getElementById("resultArea");
+
+    if (!fullName) {
+      alert("Введите имя и фамилию.");
+      return;
+    }
+
+    btn.disabled = true;
+    status.textContent = "Ищем публичные страницы в интернете…";
+    resultArea.innerHTML = "";
+
+    try {
+      const result = await api({
+        action: "internet_search",
+        full_name: fullName,
+        city
+      });
+
+      renderResults(result);
+
+      status.textContent = result.count
+        ? `Найдено публичных страниц: ${result.count}`
+        : "Подходящих публичных страниц не найдено.";
+
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      btn.disabled = false;
     }
   });
-}
 
-function renderProfile(profile) {
-  currentProfile = profile || {};
-
-  const card = $("profileCard");
-  card.replaceChildren();
-  card.classList.remove("hidden");
-  $("profileEditor").classList.add("hidden");
-
-  if (profile.photo_url) {
-    const photo = document.createElement("img");
-    photo.className = "profile-photo";
-    photo.src = profile.photo_url;
-    photo.alt = "Фото профиля";
-    card.append(photo);
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
   }
 
-  card.append(
-    element("div", "profile-name", profile.display_name || "Имя не указано"),
-    element("div", "profile-city", profile.city || "Город не указан")
-  );
+  function safeUrl(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol === "https:" || url.protocol === "http:") {
+        return url.href;
+      }
+    } catch (_) {}
 
-  if (profile.bio) {
-    card.append(element("div", "profile-bio", profile.bio));
+    return "";
   }
 
-  if (Array.isArray(profile.socials) && profile.socials.length) {
-    const section = element("div", "section");
-    section.append(element("div", "section-title", "Мои ссылки"));
+  function renderResults(data) {
+    const area = document.getElementById("resultArea");
 
-    profile.socials.forEach((social) => {
-      const link = document.createElement("a");
-      link.className = "social";
-      link.href = social.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = social.label;
-      section.append(link);
-    });
+    const photo = selectedPhoto
+      ? `<img class="person-photo" src="${selectedPhoto}" alt="Фотография для карточки">`
+      : "";
 
-    card.append(section);
+    const sources = Array.isArray(data.results)
+      ? data.results
+      : [];
+
+    const sourceHtml = sources.map(item => {
+      const url = safeUrl(item.url);
+
+      if (!url) return "";
+
+      return `
+        <div class="source">
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+            ${escapeHtml(item.title || "Открыть источник")} ↗
+          </a>
+          <p>${escapeHtml(item.content || "")}</p>
+        </div>
+      `;
+    }).join("");
+
+    area.innerHTML = `
+      <article class="result-card">
+        <div class="result-heading">TRACE · REPORT</div>
+
+        ${photo}
+
+        <h2 class="person-name">${escapeHtml(data.full_name)}</h2>
+
+        <div class="person-city">
+          ${data.city ? "📍 " + escapeHtml(data.city) : "Город не указан"}
+        </div>
+
+        <div class="result-count">
+          Найдено публичных страниц: ${Number(data.count) || 0}
+        </div>
+
+        ${
+          sources.length
+            ? sourceHtml
+            : `<div class="empty">По этому запросу ничего не найдено. Попробуйте уточнить написание имени или город.</div>`
+        }
+
+        <p class="notice">
+          ${escapeHtml(data.notice || "Результаты основаны на совпадениях имени и города. Они не подтверждают, что страницы относятся к одному человеку.")}
+        </p>
+      </article>
+    `;
   }
 
-  card.append(
-    element(
-      "div",
-      "small",
-      profile.is_published
-        ? "Профиль отмечен как опубликованный."
-        : "Профиль не отмечен как опубликованный."
-    )
-  );
-
-  const edit = document.createElement("button");
-  edit.className = "primary";
-  edit.textContent = "Редактировать профиль";
-  edit.addEventListener("click", openEditor);
-  card.append(edit);
-}
-
-function openEditor() {
-  const profile = currentProfile || {};
-
-  $("profileCard").classList.add("hidden");
-  $("profileEditor").classList.remove("hidden");
-
-  $("displayName").value = profile.display_name || "";
-  $("profileCity").value = profile.city || "";
-  $("bio").value = profile.bio || "";
-  $("published").checked = profile.is_published === true;
-  $("consent").checked = false;
-
-  $("socials").value = Array.isArray(profile.socials)
-    ? profile.socials.map((item) => `${item.label} | ${item.url}`).join("\n")
-    : "";
-
-  profilePhotoData = "";
-
-  if (profile.photo_url) {
-    $("profilePhotoPreview").src = profile.photo_url;
-    $("profilePhotoPreview").classList.remove("hidden");
-  } else {
-    $("profilePhotoPreview").classList.add("hidden");
+  // Check whether Telegram initData is available.
+  if (!initData()) {
+    console.warn("TRACE: Telegram initData is unavailable.");
   }
-
-  showMessage($("profileMessage"), "");
-}
-
-$("cancelEdit").addEventListener("click", () => {
-  renderProfile(currentProfile);
-});
-
-$("saveProfile").addEventListener("click", async () => {
-  const button = $("saveProfile");
-
-  if (!$("displayName").value.trim()) {
-    showMessage($("profileMessage"), "Укажи отображаемое имя.", true);
-    return;
-  }
-
-  if (!$("consent").checked) {
-    showMessage($("profileMessage"), "Подтверди согласие перед сохранением.", true);
-    return;
-  }
-
-  const payload = {
-    action: "save_profile",
-    display_name: $("displayName").value.trim(),
-    city: $("profileCity").value.trim(),
-    bio: $("bio").value.trim(),
-    socials: parseSocials($("socials").value),
-    is_published: $("published").checked,
-    consent: true
-  };
-
-  if (profilePhotoData) {
-    payload.photo_data = profilePhotoData;
-  }
-
-  setLoading(button, true, "Сохраняем...");
-  showMessage($("profileMessage"), "Сохраняем профиль...");
-
-  try {
-    const result = await api(payload);
-    currentProfile = result.profile;
-    profilePhotoData = "";
-    $("profilePhoto").value = "";
-    renderProfile(currentProfile);
-  } catch (error) {
-    showMessage($("profileMessage"), error.message || "Не удалось сохранить профиль.", true);
-  } finally {
-    setLoading(button, false);
-  }
-});
-
-async function initialize() {
-  if (!window.Telegram?.WebApp?.initData) {
-    showMessage(
-      $("searchMessage"),
-      "TRACE нужно открыть внутри Telegram через кнопку Web App у бота. В обычном браузере авторизация не работает.",
-      true
-    );
-    return;
-  }
-
-  try {
-    const result = await api({ action: "init" });
-    currentProfile = result.profile;
-    renderProfile(currentProfile);
-  } catch (error) {
-    showMessage($("searchMessage"), error.message || "Не удалось загрузить профиль.", true);
-  }
-}
-
-initialize();
 </script>
+
 </body>
 </html>
