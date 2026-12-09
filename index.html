@@ -3,209 +3,1182 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TRACE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>TRACE — Public Search</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --surface: #111827;
+      --surface-2: #172238;
+      --surface-3: #1d2b45;
+      --border: rgba(160,180,220,.13);
+      --text: #f3f6ff;
+      --muted: #91a0bd;
+      --accent: #7189ff;
+      --accent-2: #536df0;
+      --green: #63d6a0;
+      --red: #ff858e;
+      --radius: 18px;
+      --shadow: 0 16px 45px rgba(0,0,0,.2);
+    }
+
     * { box-sizing: border-box; }
+
+    html { min-height: 100%; }
+
     body {
       margin: 0;
-      padding: 24px 18px;
-      background: var(--tg-theme-bg-color, #10131b);
-      color: var(--tg-theme-text-color, #fff);
-      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(80,105,210,.17), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .app { max-width: 520px; margin: auto; }
-    h1 { font-size: 32px; margin-bottom: 6px; }
-    .muted { color: var(--tg-theme-hint-color, #999); }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #8095ff, #4d61d8);
+      color: white;
+      font-size: 23px;
+      font-weight: 900;
+      box-shadow: 0 7px 22px rgba(90,115,255,.25);
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 850;
+      letter-spacing: 3px;
+    }
+
+    .brand-caption {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .connection {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e4ad55;
+      flex: 0 0 auto;
+    }
+
+    .dot.online { background: var(--green); }
+    .dot.offline { background: var(--red); }
+
+    .hero { margin: 28px 0 22px; }
+
+    .eyebrow {
+      color: #91a5ff;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 9px;
+      font-size: clamp(29px, 7vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
     .panel {
-      margin-top: 22px;
       padding: 18px;
-      border-radius: 16px;
-      background: var(--tg-theme-secondary-bg-color, #202532);
+      margin-bottom: 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(24,36,59,.96), rgba(15,24,41,.96));
+      box-shadow: var(--shadow);
     }
-    input {
-      width: 100%;
-      padding: 14px;
-      margin: 12px 0;
-      border: 1px solid #555;
+
+    .panel-title {
+      margin: 0 0 15px;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .username-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 54px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(5,10,20,.42);
+    }
+
+    .user-symbol {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
       border-radius: 10px;
-      background: var(--tg-theme-bg-color, #10131b);
-      color: var(--tg-theme-text-color, white);
-      font-size: 16px;
+      background: rgba(113,137,255,.15);
+      color: #a7b5ff;
+      font-weight: 800;
     }
-    button {
+
+    .username-value {
+      overflow: hidden;
+      color: white;
+      font-size: 15px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+    }
+
+    .account-note {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 17px 0;
+      color: #bac5dc;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .consent input {
+      width: 17px;
+      height: 17px;
+      margin: 1px 0 0;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .primary-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       width: 100%;
-      padding: 15px;
+      min-height: 53px;
+      padding: 13px 17px;
       border: 0;
-      border-radius: 10px;
-      background: var(--tg-theme-button-color, #477bdf);
-      color: var(--tg-theme-button-text-color, white);
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
+      border-radius: 13px;
+      background: linear-gradient(105deg, var(--accent), var(--accent-2));
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 9px 22px rgba(82,106,240,.2);
+      transition: opacity .2s, transform .2s;
     }
-    button:disabled { opacity: .5; }
-    label { display: block; margin: 14px 0; line-height: 1.5; }
-    label input { width: auto; }
-    .result {
-      padding: 14px 0;
-      border-bottom: 1px solid #444;
+
+    .primary-btn:active { transform: scale(.99); }
+    .primary-btn:disabled { opacity: .48; cursor: not-allowed; }
+
+    .secondary-btn {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: #c5d0e7;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .status {
+      display: none;
+      padding: 13px 14px;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: #c1cce2;
+      font-size: 13px;
+      line-height: 1.5;
       overflow-wrap: anywhere;
     }
-    a { color: var(--tg-theme-link-color, #70aaff); }
-    #status { margin-top: 16px; white-space: pre-wrap; }
+
+    .status.show { display: block; }
+    .status.error { border-color: rgba(255,133,142,.3); color: #ffadb3; }
+    .status.success { border-color: rgba(99,214,160,.25); color: #9ce8c3; }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 5px;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: rgba(15,23,39,.8);
+    }
+
+    .tab {
+      min-height: 40px;
+      padding: 8px 5px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tab.active {
+      background: var(--surface-3);
+      color: white;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 13px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -.3px;
+    }
+
+    .count {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface-2);
+      color: #b7c5e5;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .tools {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    .tools input, .tools select {
+      min-width: 0;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .tools input:focus, .tools select:focus {
+      border-color: var(--accent);
+    }
+
+    .result-card {
+      padding: 16px;
+      margin-bottom: 11px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: linear-gradient(145deg, #151f34, #111a2b);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .result-number {
+      color: #8195ff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .match-tag {
+      padding: 4px 7px;
+      border: 1px solid rgba(113,137,255,.25);
+      border-radius: 20px;
+      background: rgba(113,137,255,.1);
+      color: #aebaff;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .result-title {
+      margin: 0 0 9px;
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .result-snippet {
+      margin: 0 0 13px;
+      color: #aab7d0;
+      font-size: 12px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .result-source {
+      margin-bottom: 11px;
+      color: #8292b2;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #9eafff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .result-link:active { opacity: .7; }
+
+    .empty {
+      padding: 28px 17px;
+      border: 1px dashed rgba(160,180,220,.2);
+      border-radius: 15px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .empty-icon {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .stat {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 850;
+      letter-spacing: -.7px;
+    }
+
+    .stat-label {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px;
+      margin-bottom: 9px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+
+    .history-main { min-width: 0; }
+
+    .history-name {
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .history-date {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .history-count {
+      color: #aebaff;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .info-block {
+      padding: 15px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .info-block h3 {
+      margin: 0 0 7px;
+      font-size: 13px;
+    }
+
+    .info-block p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .disclaimer {
+      padding: 14px;
+      margin-top: 18px;
+      border: 1px solid rgba(230,178,91,.18);
+      border-radius: 13px;
+      background: rgba(230,178,91,.055);
+      color: #c9b894;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      padding: 20px 5px 4px;
+      color: #65728d;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 600px) {
+      .app { padding-right: 24px; padding-left: 24px; }
+      .panel { padding: 22px; }
+      .result-card { padding: 19px; }
+    }
   </style>
 </head>
+
 <body>
   <main class="app">
-    <h1>TRACE</h1>
-    <div class="muted">Поиск по открытым источникам интернета</div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+          <div class="brand-name">TRACE</div>
+          <div class="brand-caption">Public information search</div>
+        </div>
+      </div>
+      <div class="connection">
+        <span class="dot" id="connectionDot"></span>
+        <span id="connectionText">Подключение</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">PUBLIC WEB SEARCH</div>
+      <h1>Найди свои<br>публичные страницы.</h1>
+      <p>
+        Поиск открытых интернет-страниц по твоему Telegram username.
+        Результаты поступают из поискового сервиса.
+      </p>
+    </section>
 
     <section class="panel">
-      <h3>Твой Telegram username</h3>
-      <input id="username" placeholder="Загрузка..." readonly>
+      <h2 class="panel-title">Твой профиль</h2>
+      <label class="field-label">Telegram username</label>
+      <div class="username-box">
+        <div class="user-symbol">@</div>
+        <div class="username-value" id="usernameValue">Загрузка профиля...</div>
+      </div>
+      <div class="account-note" id="accountNote">
+        Профиль загружается из Telegram.
+      </div>
 
-      <label>
+      <label class="consent">
         <input type="checkbox" id="consent">
-        Я согласен искать публичные страницы по собственному username.
+        <span>
+          Я подтверждаю, что хочу искать публичные страницы по собственному
+          Telegram username. Я понимаю, что совпадение ника не доказывает,
+          что страницы принадлежат одному человеку.
+        </span>
       </label>
 
-      <button id="searchBtn" disabled>Найти публичные страницы</button>
-      <div id="status" class="muted">Подключение к Telegram...</div>
+      <button class="primary-btn" id="searchButton" disabled>
+        <span>⌕</span>
+        <span>Начать поиск</span>
+      </button>
+
+      <div class="status" id="statusBox" role="status" aria-live="polite"></div>
     </section>
 
-    <section class="panel">
-      <h3>Результаты</h3>
-      <div id="results" class="muted">Пока результатов нет.</div>
+    <nav class="tabs" aria-label="Навигация">
+      <button class="tab active" data-tab="search">Поиск</button>
+      <button class="tab" data-tab="history">История</button>
+      <button class="tab" data-tab="about">О TRACE</button>
+    </nav>
+
+    <section class="section active" id="section-search">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="resultStat">0</div>
+          <div class="stat-label">Результатов последнего поиска</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="searchStat">0</div>
+          <div class="stat-label">Поисков на этом устройстве</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Результаты</h2>
+        <span class="count" id="resultCount">0 найдено</span>
+      </div>
+
+      <div class="tools" id="resultTools">
+        <input id="filterInput" type="search" placeholder="Фильтр по результатам..." aria-label="Фильтр результатов">
+        <select id="sortSelect" aria-label="Сортировка">
+          <option value="relevance">По релевантности</option>
+          <option value="title">По названию</option>
+          <option value="source">По источнику</option>
+        </select>
+      </div>
+
+      <div id="resultsList">
+        <div class="empty">
+          <div class="empty-icon">⌕</div>
+          <strong>Пока нет результатов</strong><br>
+          Подтверди согласие и нажми «Начать поиск».
+        </div>
+      </div>
     </section>
+
+    <section class="section" id="section-history">
+      <div class="section-heading">
+        <h2>История поиска</h2>
+        <button class="secondary-btn" id="clearHistoryButton">Очистить</button>
+      </div>
+      <div class="account-note" style="margin-bottom:14px">
+        История ниже хранится локально в браузере этого устройства.
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <section class="section" id="section-about">
+      <div class="section-heading">
+        <h2>О проекте</h2>
+      </div>
+
+      <div class="info-block">
+        <h3>Что делает TRACE?</h3>
+        <p>
+          Ищет публично доступные интернет-страницы по твоему Telegram username
+          и показывает найденные поисковым сервисом ссылки и фрагменты текста.
+        </p>
+      </div>
+
+      <div class="info-block">
+        <h3>Откуда берутся результаты?</h3>
+        <p>
+          Запрос отправляется серверной функции Supabase, которая обращается
+          к поисковому сервису Tavily. TRACE не сканирует весь интернет и
+          не гарантирует обнаружение всех страниц.
+        </p>
+      </div>
+
+      <div class="info-block">
+        <h3>Что TRACE не может получить?</h3>
+        <p>
+          Приватные переписки, закрытые профили, скрытые данные аккаунтов,
+          список контактов и полную историю участия в группах.
+        </p>
+      </div>
+
+      <div class="info-block">
+        <h3>Как понимать совпадения?</h3>
+        <p>
+          Одинаковый username может использоваться разными людьми.
+          Результат поиска не является подтверждением личности или
+          принадлежности страницы конкретному человеку.
+        </p>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Важно:</strong> TRACE показывает публичные результаты поиска.
+      Совпадение имени пользователя, текста или ссылки не подтверждает
+      личность владельца страницы. Проверяй информацию непосредственно
+      на исходном сайте.
+    </div>
+
+    <footer class="footer">TRACE · PUBLIC INFORMATION SEARCH</footer>
   </main>
 
-<script>
-const API_URL =
-  "https://lsvljraammjrgsewuver.supabase.co/functions/v1/quick-service";
+  <script>
+    "use strict";
 
-const SUPABASE_PUBLIC_KEY =
-  "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
+    // Публичные настройки Supabase. Секретные ключи сюда не добавлять.
+    const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
 
-const tg = window.Telegram?.WebApp;
-const statusEl = document.getElementById("status");
-const usernameEl = document.getElementById("username");
-const searchBtn = document.getElementById("searchBtn");
-const resultsEl = document.getElementById("results");
+    const FUNCTION_URL =
+      SUPABASE_URL + "/functions/v1/quick-service";
 
-let currentUsername = "";
+    const HISTORY_KEY = "trace_local_history_v1";
+    const MAX_HISTORY = 20;
 
-if (tg) {
-  tg.ready();
-  tg.expand();
-}
+    const tg = window.Telegram?.WebApp || null;
 
-async function api(action, extra = {}) {
-  const initData = tg?.initData || "";
+    const elements = {
+      username: document.getElementById("usernameValue"),
+      accountNote: document.getElementById("accountNote"),
+      consent: document.getElementById("consent"),
+      searchButton: document.getElementById("searchButton"),
+      status: document.getElementById("statusBox"),
+      connectionDot: document.getElementById("connectionDot"),
+      connectionText: document.getElementById("connectionText"),
+      results: document.getElementById("resultsList"),
+      resultCount: document.getElementById("resultCount"),
+      resultStat: document.getElementById("resultStat"),
+      searchStat: document.getElementById("searchStat"),
+      filter: document.getElementById("filterInput"),
+      sort: document.getElementById("sortSelect"),
+      history: document.getElementById("historyList"),
+      clearHistory: document.getElementById("clearHistoryButton")
+    };
 
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_PUBLIC_KEY
-    },
-    body: JSON.stringify({
-      action,
-      initData,
-      ...extra
-    })
-  });
+    let myUsername = "";
+    let currentResults = [];
+    let isSearching = false;
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || "Ошибка сервера");
-  }
-
-  return data;
-}
-
-async function initialize() {
-  try {
-    if (!tg?.initData) {
-      throw new Error("Открой TRACE через Telegram-бота.");
+    function setConnection(state, text) {
+      elements.connectionDot.className = "dot " + state;
+      elements.connectionText.textContent = text;
     }
 
-    const data = await api("init");
+    function showStatus(message, type = "normal") {
+      elements.status.textContent = message;
+      elements.status.className = "status show";
 
-    currentUsername = data.profile.username || "";
-
-    if (!currentUsername) {
-      throw new Error(
-        "У тебя не установлен Telegram username. Добавь его в настройках Telegram."
-      );
+      if (type === "error") elements.status.classList.add("error");
+      if (type === "success") elements.status.classList.add("success");
     }
 
-    usernameEl.value = "@" + currentUsername;
-    searchBtn.disabled = false;
-    statusEl.textContent = "Ты успешно авторизован.";
-  } catch (error) {
-    statusEl.textContent = error.message;
-  }
-}
+    function hideStatus() {
+      elements.status.className = "status";
+      elements.status.textContent = "";
+    }
 
-function showResults(results) {
-  resultsEl.replaceChildren();
+    function setButtonLoading(loading) {
+      isSearching = loading;
+      elements.searchButton.disabled =
+        loading || !myUsername || !elements.consent.checked;
 
-  if (!results || results.length === 0) {
-    resultsEl.textContent = "Публичные результаты не найдены.";
-    return;
-  }
+      elements.searchButton.innerHTML = loading
+        ? '<span class="spinner"></span><span>Выполняется поиск...</span>'
+        : '<span>⌕</span><span>Начать поиск</span>';
+    }
 
-  for (const item of results) {
-    const card = document.createElement("div");
-    card.className = "result";
+    function readHistory() {
+      try {
+        const value = localStorage.getItem(HISTORY_KEY);
+        const parsed = value ? JSON.parse(value) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
 
-    const title = document.createElement("strong");
-    title.textContent = item.title || "Без названия";
+    function saveHistory(item) {
+      try {
+        const history = readHistory();
+        history.unshift(item);
+        localStorage.setItem(
+          HISTORY_KEY,
+          JSON.stringify(history.slice(0, MAX_HISTORY))
+        );
+        updateHistoryUI();
+      } catch (error) {
+        console.warn("TRACE: не удалось сохранить локальную историю", error);
+      }
+    }
 
-    const snippet = document.createElement("p");
-    snippet.textContent = item.snippet || "";
+    function updateStats() {
+      const history = readHistory();
+      elements.searchStat.textContent = String(history.length);
+      elements.resultStat.textContent = String(currentResults.length);
+    }
 
-    const link = document.createElement("a");
-    link.href = item.url;
-    link.textContent = "Открыть источник";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    function updateHistoryUI() {
+      const history = readHistory();
+      elements.history.replaceChildren();
 
-    card.append(title, snippet, link);
-    resultsEl.append(card);
-  }
-}
+      if (!history.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "История пока пуста. Выполни первый поиск.";
+        elements.history.appendChild(empty);
+      } else {
+        history.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-item";
 
-searchBtn.addEventListener("click", async () => {
-  if (!document.getElementById("consent").checked) {
-    statusEl.textContent = "Сначала подтверди согласие.";
-    return;
-  }
+          const main = document.createElement("div");
+          main.className = "history-main";
 
-  searchBtn.disabled = true;
-  statusEl.textContent = "Ищем публичные страницы...";
-  resultsEl.textContent = "";
+          const name = document.createElement("div");
+          name.className = "history-name";
+          name.textContent = "@" + String(item.username || "");
 
-  try {
-    const data = await api("search_public_profiles", {
-      username: currentUsername,
-      consent: true
+          const date = document.createElement("div");
+          date.className = "history-date";
+          date.textContent = formatDate(item.date);
+
+          const count = document.createElement("div");
+          count.className = "history-count";
+          count.textContent = String(item.count || 0) + " результатов";
+
+          main.append(name, date);
+          row.append(main, count);
+          elements.history.appendChild(row);
+        });
+      }
+
+      updateStats();
+    }
+
+    function formatDate(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "Дата неизвестна";
+
+      return date.toLocaleString("ru-RU", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function makeSafeHttpUrl(value) {
+      try {
+        const url = new URL(String(value));
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          return null;
+        }
+        return url.href;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function createResultCard(item, index) {
+      const card = document.createElement("article");
+      card.className = "result-card";
+
+      const top = document.createElement("div");
+      top.className = "result-top";
+
+      const number = document.createElement("span");
+      number.className = "result-number";
+      number.textContent = "РЕЗУЛЬТАТ " + String(index + 1);
+
+      const tag = document.createElement("span");
+      tag.className = "match-tag";
+      tag.textContent = "Совпадение поиска";
+
+      top.append(number, tag);
+
+      const title = document.createElement("h3");
+      title.className = "result-title";
+      title.textContent = item.title || "Страница без названия";
+
+      const snippet = document.createElement("p");
+      snippet.className = "result-snippet";
+      snippet.textContent = item.snippet || "Описание не предоставлено поисковым сервисом.";
+
+      const source = document.createElement("div");
+      source.className = "result-source";
+      source.textContent = "Источник: " + (item.source || "не определён");
+
+      card.append(top, title, snippet, source);
+
+      const safeUrl = makeSafeHttpUrl(item.url);
+
+      if (safeUrl) {
+        const link = document.createElement("a");
+        link.className = "result-link";
+        link.href = safeUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Открыть исходную страницу ↗";
+        card.appendChild(link);
+      } else {
+        const unavailable = document.createElement("div");
+        unavailable.className = "result-source";
+        unavailable.textContent = "Ссылка отсутствует или некорректна.";
+        card.appendChild(unavailable);
+      }
+
+      return card;
+    }
+
+    function renderResults() {
+      const query = elements.filter.value.trim().toLowerCase();
+      const sortMode = elements.sort.value;
+
+      let visible = currentResults.filter((item) => {
+        const text = [
+          item.title,
+          item.snippet,
+          item.source,
+          item.url
+        ].join(" ").toLowerCase();
+
+        return text.includes(query);
+      });
+
+      if (sortMode === "title") {
+        visible.sort((a, b) =>
+          String(a.title || "").localeCompare(String(b.title || ""), "ru")
+        );
+      } else if (sortMode === "source") {
+        visible.sort((a, b) =>
+          String(a.source || "").localeCompare(String(b.source || ""), "ru")
+        );
+      }
+
+      elements.results.replaceChildren();
+      elements.resultCount.textContent = visible.length + " найдено";
+
+      if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = currentResults.length
+          ? "По этому фильтру ничего не найдено."
+          : "Поисковый сервис не вернул публичных результатов.";
+        elements.results.appendChild(empty);
+      } else {
+        visible.forEach((item, index) => {
+          elements.results.appendChild(createResultCard(item, index));
+        });
+      }
+
+      updateStats();
+    }
+
+    async function callQuickService(payload) {
+      if (!tg || !tg.initData) {
+        throw new Error(
+          "Нет данных авторизации Telegram. Закрой приложение и открой его через Telegram."
+        );
+      }
+
+      const response = await fetch(FUNCTION_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({
+          ...payload,
+          initData: tg.initData
+        })
+      });
+
+      let data;
+
+      try {
+        data = await response.json();
+      } catch (error) {
+        throw new Error(
+          "Сервер вернул непонятный ответ. Проверь настройки Edge Function."
+        );
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          data && data.error
+            ? data.error
+            : "Ошибка сервера: " + response.status
+        );
+      }
+
+      if (data && data.error) {
+        throw new Error(data.error);
+      }
+
+      return data;
+    }
+
+    async function initialize() {
+      try {
+        if (tg) {
+          tg.ready();
+          tg.expand();
+
+          try {
+            tg.setHeaderColor("#090d18");
+            tg.setBackgroundColor("#090d18");
+          } catch (error) {}
+        }
+
+        if (!tg || !tg.initData) {
+          setConnection("offline", "Открой через Telegram");
+          elements.username.textContent = "Нет авторизации";
+          elements.accountNote.textContent =
+            "Приложение нужно открыть из Telegram Mini App.";
+          showStatus(
+            "Открой Mini App через Telegram. Обычный браузер не передаёт Telegram initData.",
+            "error"
+          );
+          return;
+        }
+
+        setConnection("", "Подключение к серверу");
+        showStatus("Проверяем Telegram-профиль...");
+
+        const data = await callQuickService({ action: "init" });
+
+        const profile = data.profile || {};
+        myUsername = String(profile.username || "").replace(/^@/, "");
+
+        if (!myUsername) {
+          elements.username.textContent = "Username не установлен";
+          elements.accountNote.textContent =
+            "Установи username в настройках Telegram, затем перезапусти Mini App.";
+          setConnection("offline", "Нужен username");
+          showStatus(
+            "Telegram не передал username. Установи публичный username в настройках Telegram.",
+            "error"
+          );
+          return;
+        }
+
+        elements.username.textContent = "@" + myUsername;
+        elements.accountNote.textContent =
+          "Профиль подключён. Поиск выполняется только по этому username.";
+
+        setConnection("online", "Сервер подключён");
+        elements.searchButton.disabled = !elements.consent.checked;
+
+        hideStatus();
+        updateHistoryUI();
+      } catch (error) {
+        setConnection("offline", "Ошибка подключения");
+        showStatus(error.message || "Не удалось подключиться к серверу.", "error");
+      }
+    }
+
+    async function startSearch() {
+      if (isSearching) return;
+
+      if (!myUsername) {
+        showStatus("Сначала дождись подключения Telegram-профиля.", "error");
+        return;
+      }
+
+      if (!elements.consent.checked) {
+        showStatus("Подтверди согласие перед началом поиска.", "error");
+        return;
+      }
+
+      setButtonLoading(true);
+      showStatus("Отправляем запрос поисковому сервису. Это может занять несколько секунд.");
+
+      currentResults = [];
+      renderResults();
+
+      try {
+        const data = await callQuickService({
+          action: "search_public_profiles",
+          username: myUsername,
+          consent: true
+        });
+
+        const results = Array.isArray(data.results) ? data.results : [];
+
+        currentResults = results.map((item) => ({
+          title: String(item.title || ""),
+          url: String(item.url || ""),
+          source: String(item.source || ""),
+          snippet: String(item.snippet || "")
+        }));
+
+        renderResults();
+
+        saveHistory({
+          username: myUsername,
+          date: new Date().toISOString(),
+          count: currentResults.length
+        });
+
+        showStatus(
+          "Поиск завершён. Получено результатов: " + currentResults.length + ".",
+          "success"
+        );
+
+        if (data.notice) {
+          const notice = document.createElement("div");
+          notice.className = "disclaimer";
+          notice.textContent = data.notice;
+          elements.results.appendChild(notice);
+        }
+
+        document.getElementById("section-search").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      } catch (error) {
+        showStatus(
+          error.message || "Не удалось выполнить поиск. Попробуй ещё раз.",
+          "error"
+        );
+      } finally {
+        setButtonLoading(false);
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab").forEach((button) => {
+        button.classList.toggle(
+          "active",
+          button.dataset.tab === tabName
+        );
+      });
+
+      document.querySelectorAll(".section").forEach((section) => {
+        section.classList.toggle(
+          "active",
+          section.id === "section-" + tabName
+        );
+      });
+
+      if (tabName === "history") updateHistoryUI();
+    }
+
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        switchTab(button.dataset.tab);
+      });
     });
 
-    showResults(data.results);
-    statusEl.textContent =
-      data.notice || "Поиск завершён.";
-  } catch (error) {
-    statusEl.textContent = error.message;
-  } finally {
-    searchBtn.disabled = false;
-  }
-});
+    elements.consent.addEventListener("change", () => {
+      elements.searchButton.disabled =
+        !myUsername || !elements.consent.checked || isSearching;
 
-initialize();
-</script>
+      if (elements.consent.checked) hideStatus();
+    });
+
+    elements.searchButton.addEventListener("click", startSearch);
+    elements.filter.addEventListener("input", renderResults);
+    elements.sort.addEventListener("change", renderResults);
+
+    elements.clearHistory.addEventListener("click", () => {
+      const history = readHistory();
+
+      if (!history.length) {
+        updateHistoryUI();
+        return;
+      }
+
+      const confirmed = window.confirm(
+        "Очистить локальную историю поиска на этом устройстве?"
+      );
+
+      if (!confirmed) return;
+
+      try {
+        localStorage.removeItem(HISTORY_KEY);
+      } catch (error) {}
+
+      updateHistoryUI();
+    });
+
+    updateHistoryUI();
+    initialize();
+  </script>
 </body>
 </html>
