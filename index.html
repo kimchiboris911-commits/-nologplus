@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#e9eee7">
-  <title>TRACE — поиск в открытых источниках</title>
+  <title>TRACE</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -17,23 +17,18 @@
     :root {
       --bg: #e9eee7;
       --paper: #f8faf6;
-      --surface: #ffffff;
+      --white: #ffffff;
       --ink: #26342b;
       --muted: #78847b;
       --green: #526e59;
-      --green-dark: #3e5745;
+      --dark-green: #3e5745;
       --line: #dce4da;
       --danger: #a64e4e;
-      --shadow: 0 12px 35px rgba(48, 69, 53, .08);
-      --radius: 22px;
+      --shadow: 0 12px 35px rgba(48,69,53,.08);
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
@@ -66,16 +61,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
     .brand {
+      color: var(--dark-green);
       font-family: "Cormorant Garamond", serif;
       font-size: 35px;
-      line-height: 1;
       font-weight: 700;
       letter-spacing: 2px;
-      color: var(--green-dark);
+      line-height: 1;
     }
 
     .brand-note {
@@ -92,43 +87,37 @@
       align-items: center;
       justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .small-button,
+    .subscribe-button {
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 9px 12px;
+      font-size: 10px;
+      font-weight: 800;
     }
 
     .small-button {
-      border: 1px solid var(--line);
-      border-radius: 100px;
-      padding: 9px 13px;
       background: rgba(255,255,255,.55);
-      color: var(--green-dark);
-      font-size: 11px;
-      font-weight: 800;
+      color: var(--dark-green);
     }
 
     .subscribe-button {
       border: none;
-      border-radius: 100px;
-      padding: 10px 15px;
       background: var(--green);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      transition: .2s;
+      color: white;
     }
 
-    .subscribe-button:active,
-    .primary-button:active {
-      transform: scale(.98);
-    }
-
-    .subscribe-button:disabled {
-      opacity: .65;
-      cursor: default;
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
     }
 
     .page {
       display: none;
-      animation: appear .3s ease;
+      animation: appear .25s ease;
     }
 
     .page.active {
@@ -136,16 +125,12 @@
     }
 
     @keyframes appear {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero {
-      padding: 24px 2px 20px;
-    }
-
     .eyebrow {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
       color: var(--green);
       font-size: 10px;
       font-weight: 800;
@@ -155,19 +140,19 @@
 
     h1 {
       margin: 0;
+      color: var(--dark-green);
       font-family: "Cormorant Garamond", serif;
       font-size: clamp(52px, 13vw, 72px);
-      line-height: .91;
-      letter-spacing: -1px;
       font-weight: 600;
-      color: var(--green-dark);
+      letter-spacing: -1px;
+      line-height: .91;
     }
 
     .hero-description {
       max-width: 390px;
-      margin: 24px 0 28px;
+      margin: 24px 0 27px;
       color: #68766c;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.8;
     }
 
@@ -176,22 +161,22 @@
       overflow: hidden;
       padding: 24px;
       border: 1px solid rgba(255,255,255,.8);
-      border-radius: 28px;
-      background: linear-gradient(145deg, #f8faf6, #e0e9df);
+      border-radius: 27px;
+      background: linear-gradient(145deg,#f8faf6,#e0e9df);
       box-shadow: var(--shadow);
     }
 
     .hero-panel::after {
-      content: "";
       position: absolute;
+      top: -55px;
+      right: -65px;
       width: 170px;
       height: 170px;
-      right: -65px;
-      top: -55px;
       border: 1px solid rgba(82,110,89,.17);
       border-radius: 50%;
       box-shadow: 0 0 0 18px rgba(82,110,89,.035),
                   0 0 0 38px rgba(82,110,89,.025);
+      content: "";
       pointer-events: none;
     }
 
@@ -202,7 +187,6 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 2px;
-      text-transform: uppercase;
     }
 
     .panel-title {
@@ -225,46 +209,44 @@
 
     .primary-button {
       width: 100%;
-      min-height: 54px;
-      margin-top: 20px;
+      min-height: 53px;
+      margin-top: 19px;
       border: none;
-      border-radius: 16px;
+      border-radius: 15px;
       background: var(--green);
       color: white;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       box-shadow: 0 7px 17px rgba(62,87,69,.15);
-      transition: .2s;
+      transition: transform .2s;
     }
 
-    .primary-button:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-      box-shadow: none;
+    .primary-button:active {
+      transform: scale(.985);
     }
 
     .features {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 17px;
+      margin-top: 16px;
     }
 
     .feature {
-      padding: 17px;
+      padding: 16px;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: rgba(255,255,255,.48);
     }
 
     .feature-icon {
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       font-size: 19px;
     }
 
     .feature-title {
       margin-bottom: 5px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
     }
 
@@ -274,25 +256,39 @@
       line-height: 1.6;
     }
 
-    .footnote {
-      margin-top: 22px;
-      color: #89958b;
+    .subscription-info {
+      margin-top: 17px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.5);
+    }
+
+    .subscription-info h3 {
+      margin: 0 0 7px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      font-weight: 600;
+    }
+
+    .subscription-info p {
+      margin: 0;
+      color: var(--muted);
       font-size: 10px;
       line-height: 1.7;
-      text-align: center;
     }
 
     .section-heading {
-      margin-bottom: 7px;
+      margin: 0 0 7px;
+      color: var(--dark-green);
       font-family: "Cormorant Garamond", serif;
       font-size: 43px;
-      line-height: 1;
       font-weight: 600;
-      color: var(--green-dark);
+      line-height: 1;
     }
 
     .section-description {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       color: var(--muted);
       font-size: 12px;
       line-height: 1.7;
@@ -302,7 +298,7 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       padding: 15px;
       border: 1px solid var(--line);
       border-radius: 17px;
@@ -335,10 +331,35 @@
       line-height: 1.6;
     }
 
+    .gate-card {
+      display: none;
+      margin-bottom: 16px;
+      padding: 17px;
+      border: 1px solid #d5dfd3;
+      border-radius: 18px;
+      background: #eef4ec;
+    }
+
+    .gate-card.visible {
+      display: block;
+    }
+
+    .gate-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .gate-text {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
     .form-card {
       padding: 20px;
       border: 1px solid rgba(255,255,255,.8);
-      border-radius: 24px;
+      border-radius: 23px;
       background: var(--paper);
       box-shadow: var(--shadow);
     }
@@ -347,27 +368,26 @@
       margin-bottom: 17px;
     }
 
-    .field label {
+    .field label.field-label {
       display: block;
       margin-bottom: 8px;
       color: #647269;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
     }
 
-    .field input {
+    .field input[type="text"] {
       width: 100%;
       height: 50px;
       border: 1px solid var(--line);
       border-radius: 13px;
       outline: none;
       padding: 0 14px;
-      background: #fff;
+      background: white;
       color: var(--ink);
       font-size: 13px;
-      transition: border .2s;
     }
 
     .field input:focus {
@@ -382,7 +402,7 @@
       display: flex;
       align-items: center;
       gap: 13px;
-      min-height: 75px;
+      min-height: 73px;
       padding: 13px;
       border: 1px dashed #b9c9b9;
       border-radius: 15px;
@@ -447,7 +467,7 @@
     }
 
     .privacy-note {
-      margin-top: 11px;
+      margin-top: 10px;
       color: #879389;
       font-size: 9px;
       line-height: 1.65;
@@ -455,14 +475,15 @@
 
     .message {
       display: none;
-      margin-top: 14px;
+      margin-top: 13px;
       padding: 13px 15px;
       border: 1px solid var(--line);
       border-radius: 13px;
-      background: #fff;
+      background: white;
       color: var(--muted);
       font-size: 11px;
       line-height: 1.6;
+      overflow-wrap: anywhere;
     }
 
     .message.visible {
@@ -475,29 +496,34 @@
       color: var(--danger);
     }
 
-    .gate-card {
+    .loader {
       display: none;
-      margin-bottom: 16px;
+      margin-top: 15px;
       padding: 17px;
-      border: 1px solid #d5dfd3;
-      border-radius: 18px;
-      background: #eef4ec;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+      color: var(--dark-green);
+      font-size: 11px;
+      text-align: center;
     }
 
-    .gate-card.visible {
+    .loader.visible {
       display: block;
     }
 
-    .gate-title {
-      font-size: 13px;
-      font-weight: 800;
+    .spinner {
+      width: 23px;
+      height: 23px;
+      margin: 0 auto 10px;
+      border: 2px solid #dce7da;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
     }
 
-    .gate-text {
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     .result-area {
@@ -510,10 +536,10 @@
     }
 
     .result-heading {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
+      color: var(--dark-green);
       font-family: "Cormorant Garamond", serif;
       font-size: 34px;
-      color: var(--green-dark);
     }
 
     .report-card {
@@ -548,8 +574,8 @@
     .report-name {
       font-family: "Cormorant Garamond", serif;
       font-size: 26px;
-      line-height: 1.05;
       font-weight: 700;
+      line-height: 1.05;
       overflow-wrap: anywhere;
     }
 
@@ -579,7 +605,7 @@
     }
 
     .result-item a {
-      color: var(--green-dark);
+      color: var(--dark-green);
       font-size: 12px;
       font-weight: 800;
       line-height: 1.5;
@@ -616,36 +642,6 @@
       text-align: center;
     }
 
-    .loader {
-      display: none;
-      margin-top: 16px;
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: white;
-      color: var(--green-dark);
-      font-size: 11px;
-      text-align: center;
-    }
-
-    .loader.visible {
-      display: block;
-    }
-
-    .spinner {
-      width: 23px;
-      height: 23px;
-      margin: 0 auto 10px;
-      border: 2px solid #dce7da;
-      border-top-color: var(--green);
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
     .back-button {
       display: none;
     }
@@ -654,30 +650,8 @@
       display: inline-block;
     }
 
-    .subscription-info {
-      margin-top: 19px;
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255,255,255,.5);
-    }
-
-    .subscription-info h3 {
-      margin: 0 0 7px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 25px;
-      font-weight: 600;
-    }
-
-    .subscription-info p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.7;
-    }
-
-    .bottom-note {
-      margin: 30px 0 8px;
+    .footnote {
+      margin: 23px 0 8px;
       color: #97a198;
       font-size: 9px;
       line-height: 1.7;
@@ -696,8 +670,8 @@
 
       .small-button,
       .subscribe-button {
-        padding: 8px 10px;
-        font-size: 10px;
+        padding: 8px 9px;
+        font-size: 9px;
       }
     }
   </style>
@@ -705,6 +679,7 @@
 
 <body>
   <main class="app">
+
     <header class="topbar">
       <div>
         <div class="brand">TRACE</div>
@@ -713,137 +688,166 @@
 
       <div class="top-actions">
         <span id="trialTime" class="small-button">Проверка доступа…</span>
-        <button id="subscribeBtn" class="subscribe-button" type="button">
+
+        <button
+          id="subscribeBtn"
+          class="subscribe-button"
+          type="button"
+        >
           30 ⭐ / месяц
         </button>
-        <button id="backBtn" class="small-button back-button" type="button">
+
+        <button
+          id="backBtn"
+          class="small-button back-button"
+          type="button"
+        >
           Назад
         </button>
       </div>
     </header>
 
-    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <!-- ГЛАВНАЯ -->
+
     <section id="landing" class="page active">
-      <div class="hero">
-        <div class="eyebrow">Информация из открытых источников</div>
-        <h1>Найди.<br>Изучи.<br>Проверь.</h1>
+      <div class="eyebrow">Информация из открытых источников</div>
 
-        <p class="hero-description">
-          TRACE помогает искать публичные упоминания в интернете
-          по имени и городу и собирать найденные открытые страницы
-          в одном отчёте.
+      <h1>Найди.<br>Изучи.<br>Проверь.</h1>
+
+      <p class="hero-description">
+        TRACE ищет публичные упоминания в интернете по имени и городу
+        и собирает найденные веб-страницы в один отчёт.
+      </p>
+
+      <div class="hero-panel">
+        <div class="panel-label">TRACE SEARCH</div>
+        <div class="panel-title">Начни поиск</div>
+
+        <div class="panel-text">
+          Первые 3 дня бесплатно. После пробного периода —
+          30 ⭐ за 30 дней подписки.
+        </div>
+
+        <button id="startBtn" class="primary-button" type="button">
+          Начать бесплатно · 3 дня
+        </button>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">⌕</div>
+          <div class="feature-title">Веб-поиск</div>
+          <div class="feature-text">
+            Публичные страницы и упоминания в интернете.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">▤</div>
+          <div class="feature-title">Один отчёт</div>
+          <div class="feature-text">
+            Заголовки, описания и ссылки на источники.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">◷</div>
+          <div class="feature-title">3 дня бесплатно</div>
+          <div class="feature-text">
+            Пробный период начинается при первом запуске.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">✦</div>
+          <div class="feature-title">Premium</div>
+          <div class="feature-text">
+            30 Stars за 30 дней с автоматическим продлением.
+          </div>
+        </div>
+      </div>
+
+      <div class="subscription-info">
+        <h3>TRACE Premium</h3>
+        <p>
+          После бесплатных 3 дней можно оформить ежемесячную
+          подписку за 30 ⭐ через Telegram. Подписка продлевается
+          автоматически по правилам Telegram, пока автопродление
+          не отменено.
         </p>
+      </div>
 
-        <div class="hero-panel">
-          <div class="panel-label">TRACE SEARCH</div>
-          <div class="panel-title">Начни поиск</div>
-          <div class="panel-text">
-            Укажи имя и, при необходимости, город.
-            TRACE проверит доступные публичные веб-страницы.
-          </div>
-
-          <button id="startBtn" class="primary-button" type="button">
-            Начать работу
-          </button>
-        </div>
-
-        <div class="features">
-          <div class="feature">
-            <div class="feature-icon">⌕</div>
-            <div class="feature-title">Веб-поиск</div>
-            <div class="feature-text">
-              Публичные страницы и упоминания в интернете.
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-icon">▤</div>
-            <div class="feature-title">Один отчёт</div>
-            <div class="feature-text">
-              Заголовки, описания и ссылки на найденные источники.
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-icon">◷</div>
-            <div class="feature-title">Пробный доступ</div>
-            <div class="feature-text">
-              72 часа после первого запуска.
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-icon">✦</div>
-            <div class="feature-title">Подписка</div>
-            <div class="feature-text">
-              30 Stars за 30 дней доступа.
-            </div>
-          </div>
-        </div>
-
-        <div class="subscription-info">
-          <h3>TRACE Premium</h3>
-          <p>
-            После завершения пробного доступа можно оформить
-            ежемесячную подписку за 30 ⭐ через Telegram.
-            Продление выполняется по правилам подписки Telegram.
-          </p>
-        </div>
-
-        <div class="footnote">
-          TRACE показывает результаты поиска по открытым веб-источникам.
-          Совпадение имени или города не подтверждает личность человека.
-        </div>
+      <div class="footnote">
+        Результаты поиска не подтверждают личность человека
+        и не доказывают, что найденные страницы относятся к одному лицу.
       </div>
     </section>
 
-    <!-- СТРАНИЦА ПОИСКА -->
+    <!-- ПОИСК -->
+
     <section id="searchPage" class="page">
       <div class="eyebrow">TRACE / SEARCH</div>
+
       <h2 class="section-heading">Новый поиск</h2>
+
       <p class="section-description">
-        Введи имя и фамилию. Город поможет уточнить поисковый запрос.
+        Введи имя и фамилию. Город можно добавить для уточнения запроса.
       </p>
 
       <div class="status-card">
         <span id="accessDot" class="status-dot"></span>
+
         <div>
           <div id="accessTitle" class="status-title">
             Проверяем доступ
           </div>
+
           <div id="accessSubtitle" class="status-subtitle">
-            Получаем информацию о пробном периоде и подписке.
+            Получаем данные о пробном периоде и подписке.
           </div>
         </div>
       </div>
 
       <div id="gateCard" class="gate-card">
-        <div class="gate-title">Доступ закончился</div>
+        <div class="gate-title">Пробный доступ закончился</div>
+
         <div class="gate-text">
           Для продолжения поиска оформи подписку TRACE за 30 ⭐ в месяц.
         </div>
-        <button id="gateSubscribeBtn" class="primary-button" type="button">
+
+        <button
+          id="gateSubscribeBtn"
+          class="primary-button"
+          type="button"
+        >
           Оформить подписку · 30 ⭐
         </button>
       </div>
 
       <div class="form-card">
         <form id="searchForm">
+
           <div class="field">
-            <label for="fullName">Имя и фамилия</label>
+            <label class="field-label" for="fullName">
+              Имя и фамилия
+            </label>
+
             <input
               id="fullName"
               name="full_name"
               type="text"
               placeholder="Например, Иван Иванов"
               autocomplete="off"
-              required
               maxlength="120"
+              required
             >
           </div>
 
           <div class="field">
-            <label for="city">Город (необязательно)</label>
+            <label class="field-label" for="city">
+              Город — необязательно
+            </label>
+
             <input
               id="city"
               name="city"
@@ -855,15 +859,19 @@
           </div>
 
           <div class="field">
-            <label>Фотография для карточки отчёта</label>
+            <label class="field-label">
+              Фото для оформления отчёта
+            </label>
 
             <label id="uploadBox" class="upload-box" for="photoInput">
               <div class="upload-icon">＋</div>
+
               <div>
                 <div class="upload-title">Добавить фотографию</div>
+
                 <div class="upload-subtitle">
-                  Изображение останется на устройстве и будет
-                  использоваться только для визуального оформления отчёта.
+                  Фото останется на устройстве и не отправляется
+                  в поисковый сервис.
                 </div>
               </div>
             </label>
@@ -875,8 +883,17 @@
             >
 
             <div id="photoPreviewWrap" class="photo-preview-wrap">
-              <img id="photoPreview" class="photo-preview" alt="Предпросмотр">
-              <button id="removePhotoBtn" class="remove-photo" type="button">
+              <img
+                id="photoPreview"
+                class="photo-preview"
+                alt="Предпросмотр"
+              >
+
+              <button
+                id="removePhotoBtn"
+                class="remove-photo"
+                type="button"
+              >
                 Удалить фотографию
               </button>
             </div>
@@ -887,9 +904,15 @@
             </div>
           </div>
 
-          <button id="searchBtn" class="primary-button" type="submit">
+          <button
+            id="searchBtn"
+            class="primary-button"
+            type="submit"
+            disabled
+          >
             Найти публичные упоминания
           </button>
+
         </form>
 
         <div id="searchStatus" class="message"></div>
@@ -905,9 +928,17 @@
 
         <div class="report-card">
           <div class="report-header">
-            <img id="reportPhoto" class="report-photo" alt="Фото отчёта">
+            <img
+              id="reportPhoto"
+              class="report-photo"
+              alt="Фото отчёта"
+            >
+
             <div>
-              <div id="reportName" class="report-name">Результат поиска</div>
+              <div id="reportName" class="report-name">
+                Результат поиска
+              </div>
+
               <div id="reportCity" class="report-city"></div>
             </div>
           </div>
@@ -919,21 +950,23 @@
         </div>
       </div>
 
-      <div class="bottom-note">
+      <div class="footnote">
         Публичные совпадения не доказывают, что страницы относятся
         к одному и тому же человеку. Проверяй источники самостоятельно.
       </div>
     </section>
+
   </main>
 
   <script>
     "use strict";
 
-    // ==========================================
-    // НАСТРОЙКИ SUPABASE
-    // ==========================================
+    // ========================================
+    // SUPABASE НАСТРОЙКИ
+    // ========================================
 
-    const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
+    const SUPABASE_URL =
+      "https://lsvljraammjrgsewuver.supabase.co";
 
     const SUPABASE_ANON_KEY =
       "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
@@ -941,8 +974,6 @@
     const API_URL =
       SUPABASE_URL + "/functions/v1/quick-service";
 
-    // Цена отображается в интерфейсе.
-    // Реальная цена invoice задаётся также в index.ts.
     const SUBSCRIPTION_PRICE = 30;
 
     const tg = window.Telegram?.WebApp || null;
@@ -952,19 +983,25 @@
       tg.expand();
     }
 
-    // ==========================================
-    // ЭЛЕМЕНТЫ СТРАНИЦЫ
-    // ==========================================
+    // ========================================
+    // ЭЛЕМЕНТЫ
+    // ========================================
 
     const landing = document.getElementById("landing");
     const searchPage = document.getElementById("searchPage");
 
     const startBtn = document.getElementById("startBtn");
     const backBtn = document.getElementById("backBtn");
-    const trialTime = document.getElementById("trialTime");
 
+    const trialTime = document.getElementById("trialTime");
     const subscribeBtn = document.getElementById("subscribeBtn");
-    const gateSubscribeBtn = document.getElementById("gateSubscribeBtn");
+    const gateSubscribeBtn =
+      document.getElementById("gateSubscribeBtn");
+
+    const accessDot = document.getElementById("accessDot");
+    const accessTitle = document.getElementById("accessTitle");
+    const accessSubtitle = document.getElementById("accessSubtitle");
+    const gateCard = document.getElementById("gateCard");
 
     const searchForm = document.getElementById("searchForm");
     const fullNameInput = document.getElementById("fullName");
@@ -972,17 +1009,14 @@
 
     const photoInput = document.getElementById("photoInput");
     const photoPreview = document.getElementById("photoPreview");
-    const photoPreviewWrap = document.getElementById("photoPreviewWrap");
-    const removePhotoBtn = document.getElementById("removePhotoBtn");
+    const photoPreviewWrap =
+      document.getElementById("photoPreviewWrap");
+    const removePhotoBtn =
+      document.getElementById("removePhotoBtn");
 
     const searchBtn = document.getElementById("searchBtn");
     const searchStatus = document.getElementById("searchStatus");
     const searchLoader = document.getElementById("searchLoader");
-
-    const accessDot = document.getElementById("accessDot");
-    const accessTitle = document.getElementById("accessTitle");
-    const accessSubtitle = document.getElementById("accessSubtitle");
-    const gateCard = document.getElementById("gateCard");
 
     const resultArea = document.getElementById("resultArea");
     const resultList = document.getElementById("resultList");
@@ -991,26 +1025,30 @@
     const reportCity = document.getElementById("reportCity");
     const reportPhoto = document.getElementById("reportPhoto");
 
-    // ==========================================
-    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
-    // ==========================================
+    // ========================================
+    // СОСТОЯНИЕ
+    // ========================================
 
     let currentAccess = {
       active: false,
       source: "none",
-      expiresAt: null
+      expires_at: null
     };
 
     let selectedPhotoUrl = null;
     let isSearching = false;
     let isPurchasing = false;
 
-    // ==========================================
-    // API SUPABASE
-    // ==========================================
+    // ========================================
+    // API
+    // ========================================
 
     async function api(payload) {
-      const initData = tg?.initData || "";
+      if (!tg?.initData) {
+        throw new Error(
+          "Открой TRACE через Telegram-бота, а не в обычном браузере."
+        );
+      }
 
       const response = await fetch(API_URL, {
         method: "POST",
@@ -1020,7 +1058,7 @@
         },
         body: JSON.stringify({
           ...payload,
-          initData
+          initData: tg.initData
         })
       });
 
@@ -1029,43 +1067,53 @@
       try {
         result = await response.json();
       } catch {
-        throw new Error("Сервер вернул некорректный ответ.");
+        throw new Error(
+          "Сервер вернул некорректный ответ. Проверь Edge Function."
+        );
       }
 
       if (!response.ok || result.success === false) {
         throw new Error(
           result.message ||
           result.error ||
-          "Ошибка при обращении к серверу."
+          `Ошибка сервера (${response.status}).`
         );
       }
 
       return result;
     }
 
-    // ==========================================
-    // ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
-    // ==========================================
+    // ========================================
+    // СТРАНИЦЫ
+    // ========================================
 
     function showLanding() {
       landing.classList.add("active");
       searchPage.classList.remove("active");
       backBtn.classList.remove("visible");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     }
 
     function showSearch() {
       landing.classList.remove("active");
       searchPage.classList.add("active");
       backBtn.classList.add("visible");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     }
 
     backBtn.addEventListener("click", showLanding);
 
-    // ==========================================
-    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-    // ==========================================
+    // ========================================
+    // СЛУЖЕБНЫЕ ФУНКЦИИ
+    // ========================================
 
     function delay(ms) {
       return new Promise(resolve => setTimeout(resolve, ms));
@@ -1100,21 +1148,14 @@
       element.classList.remove("visible", "error");
     }
 
-    function setSearchLoading(loading) {
-      isSearching = loading;
-      searchBtn.disabled = loading || !currentAccess.active;
-      searchLoader.classList.toggle("visible", loading);
-
-      searchBtn.textContent = loading
-        ? "Выполняется поиск…"
-        : "Найти публичные упоминания";
-    }
-
     function safeHttpUrl(value) {
       try {
         const url = new URL(value);
 
-        if (url.protocol !== "https:" && url.protocol !== "http:") {
+        if (
+          url.protocol !== "https:" &&
+          url.protocol !== "http:"
+        ) {
           return null;
         }
 
@@ -1124,43 +1165,9 @@
       }
     }
 
-    // ==========================================
-    // ПРОВЕРКА ПОДПИСКИ И ПРОБНОГО ДОСТУПА
-    // ==========================================
-
-    function normalizeAccess(result) {
-      const access = result.access || result.status || {};
-      const trial = result.trial || {};
-
-      const active =
-        typeof access.active === "boolean"
-          ? access.active
-          : typeof trial.active === "boolean"
-            ? trial.active
-            : typeof result.active === "boolean"
-              ? result.active
-              : false;
-
-      const source =
-        access.source ||
-        trial.source ||
-        result.source ||
-        (active ? "trial" : "none");
-
-      const expiresAt =
-        access.expires_at ||
-        access.expiresAt ||
-        trial.expires_at ||
-        trial.trial_expires_at ||
-        result.expires_at ||
-        null;
-
-      return {
-        active,
-        source,
-        expiresAt
-      };
-    }
+    // ========================================
+    // СТАТУС ДОСТУПА
+    // ========================================
 
     function updateAccessUI() {
       const active = currentAccess.active;
@@ -1169,40 +1176,47 @@
 
       accessDot.classList.toggle("good", active);
 
-      if (active) {
-        accessTitle.textContent = isSubscription
-          ? "Подписка TRACE активна"
-          : "Пробный доступ активен";
+      if (active && isSubscription) {
+        accessTitle.textContent = "Подписка TRACE активна";
 
-        accessSubtitle.textContent = currentAccess.expiresAt
-          ? "Доступ до: " + formatDate(currentAccess.expiresAt)
-          : "Доступ к поиску открыт.";
-
-        trialTime.textContent = isSubscription
-          ? "Premium активен"
-          : "Пробный доступ активен";
-
-        gateCard.classList.remove("visible");
-      } else {
-        accessTitle.textContent = "Нет активного доступа";
         accessSubtitle.textContent =
-          "Оформи подписку, чтобы продолжить поиск.";
+          "Доступ до: " + formatDate(currentAccess.expires_at);
 
-        trialTime.textContent = "Доступ не активен";
+        trialTime.textContent = "Premium активен";
+        gateCard.classList.remove("visible");
 
-        gateCard.classList.add("visible");
-      }
-
-      searchBtn.disabled = !active || isSearching;
-
-      if (isSubscription) {
         subscribeBtn.textContent = "Подписка активна";
         subscribeBtn.disabled = true;
+
+      } else if (active) {
+        accessTitle.textContent = "Пробный доступ активен";
+
+        accessSubtitle.textContent =
+          "Бесплатный доступ до: " +
+          formatDate(currentAccess.expires_at);
+
+        trialTime.textContent = "3 дня бесплатно";
+        gateCard.classList.remove("visible");
+
+        subscribeBtn.textContent =
+          SUBSCRIPTION_PRICE + " ⭐ / месяц";
+        subscribeBtn.disabled = false;
+
       } else {
+        accessTitle.textContent = "Нет активного доступа";
+
+        accessSubtitle.textContent =
+          "Бесплатный период закончился. Оформи подписку для продолжения.";
+
+        trialTime.textContent = "Доступ не активен";
+        gateCard.classList.add("visible");
+
         subscribeBtn.textContent =
           SUBSCRIPTION_PRICE + " ⭐ / месяц";
         subscribeBtn.disabled = false;
       }
+
+      searchBtn.disabled = !active || isSearching;
     }
 
     async function refreshAccessStatus() {
@@ -1210,18 +1224,29 @@
         action: "get_status"
       });
 
-      currentAccess = normalizeAccess(result);
+      if (!result.access) {
+        throw new Error(
+          "Сервер не вернул информацию о доступе."
+        );
+      }
+
+      currentAccess = {
+        active: Boolean(result.access.active),
+        source: result.access.source || "none",
+        expires_at: result.access.expires_at || null
+      };
+
       updateAccessUI();
 
       return currentAccess;
     }
 
-    async function loadTrialStatus() {
+    async function loadAccessStatus() {
       if (!tg?.initData) {
         trialTime.textContent = "Открой в Telegram";
-        accessTitle.textContent = "Открой TRACE через Telegram";
+        accessTitle.textContent = "Нужен запуск через Telegram";
         accessSubtitle.textContent =
-          "Для проверки доступа необходимо запустить Mini App через бота.";
+          "Открой Mini App с помощью кнопки Telegram-бота.";
         return;
       }
 
@@ -1231,44 +1256,67 @@
         trialTime.textContent = "Ошибка проверки";
         accessTitle.textContent = "Не удалось проверить доступ";
         accessSubtitle.textContent = error.message;
+        console.error("TRACE status error:", error);
       }
     }
 
-    // ==========================================
-    // ЗАПУСК ПРОБНОГО ПЕРИОДА
-    // ==========================================
+    // ========================================
+    // СТАРТ ТРЁХДНЕВНОГО ПРОБНОГО ДОСТУПА
+    // ========================================
 
     async function startTrial() {
+      if (!tg?.initData) {
+        alert(
+          "Открой приложение через Telegram-бота."
+        );
+        return;
+      }
+
       startBtn.disabled = true;
       startBtn.textContent = "Подключаем TRACE…";
 
       try {
-        if (!tg?.initData) {
-          throw new Error(
-            "Открой приложение через Telegram-бота, а не в обычном браузере."
-          );
-        }
-
-        await api({
+        const result = await api({
           action: "start_trial"
         });
 
-        await refreshAccessStatus();
+        if (!result.access) {
+          throw new Error(
+            "Сервер не вернул статус пробного доступа."
+          );
+        }
+
+        currentAccess = {
+          active: Boolean(result.access.active),
+          source: result.access.source || "none",
+          expires_at: result.access.expires_at || null
+        };
+
+        updateAccessUI();
         showSearch();
+
+        if (!currentAccess.active) {
+          showMessage(
+            searchStatus,
+            "Три бесплатных дня уже использованы. Для продолжения оформи подписку за 30 ⭐ в месяц."
+          );
+        }
 
       } catch (error) {
         alert(error.message || "Не удалось запустить TRACE.");
+        console.error("TRACE start trial error:", error);
+
       } finally {
         startBtn.disabled = false;
-        startBtn.textContent = "Начать работу";
+        startBtn.textContent = "Начать бесплатно · 3 дня";
       }
     }
 
     startBtn.addEventListener("click", startTrial);
 
-    // ==========================================
-    // ФОТОГРАФИЯ: ТОЛЬКО ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР
-    // ==========================================
+    // ========================================
+    // ЛОКАЛЬНОЕ ФОТО
+    // ========================================
 
     function clearPhoto() {
       if (selectedPhotoUrl) {
@@ -1279,6 +1327,7 @@
       photoInput.value = "";
       photoPreview.removeAttribute("src");
       photoPreviewWrap.classList.remove("visible");
+
       reportPhoto.removeAttribute("src");
       reportPhoto.classList.remove("visible");
     }
@@ -1312,14 +1361,28 @@
 
     removePhotoBtn.addEventListener("click", clearPhoto);
 
-    // ==========================================
-    // ПОИСК В ОТКРЫТЫХ ИСТОЧНИКАХ
-    // ==========================================
+    // ========================================
+    // ПОИСК
+    // ========================================
+
+    function setSearchLoading(loading) {
+      isSearching = loading;
+
+      searchLoader.classList.toggle("visible", loading);
+
+      searchBtn.disabled =
+        loading || !currentAccess.active;
+
+      searchBtn.textContent = loading
+        ? "Выполняется поиск…"
+        : "Найти публичные упоминания";
+    }
 
     function renderResults(data, fullName, city) {
       resultList.replaceChildren();
 
       reportName.textContent = fullName;
+
       reportCity.textContent = city
         ? "Город: " + city
         : "Город не указан";
@@ -1334,7 +1397,7 @@
 
       resultNotice.textContent =
         data.notice ||
-        "Ниже приведены публичные веб-страницы, найденные по поисковому запросу. Совпадения не подтверждают личность.";
+        "Ниже представлены публичные веб-страницы. Совпадение имени не подтверждает личность.";
 
       const results = Array.isArray(data.results)
         ? data.results
@@ -1342,10 +1405,13 @@
 
       if (results.length === 0) {
         const empty = document.createElement("div");
+
         empty.className = "empty-result";
         empty.textContent =
-          "По этому запросу не найдено подходящих публичных страниц. Попробуй проверить написание имени или уточнить город.";
+          "Подходящих публичных страниц не найдено. Проверь написание имени или уточни город.";
+
         resultList.appendChild(empty);
+
       } else {
         results.forEach((item, index) => {
           const card = document.createElement("article");
@@ -1397,7 +1463,7 @@
       const fullName = fullNameInput.value.trim();
       const city = cityInput.value.trim();
 
-      if (!fullName || fullName.split(/\s+/).length < 2) {
+      if (fullName.split(/\s+/).filter(Boolean).length < 2) {
         showMessage(
           searchStatus,
           "Введи как минимум имя и фамилию.",
@@ -1422,14 +1488,14 @@
         const result = await api({
           action: "internet_search",
           full_name: fullName,
-          city: city
+          city
         });
 
         renderResults(result, fullName, city);
 
         showMessage(
           searchStatus,
-          "Поиск завершён. Найдено результатов: " +
+          "Поиск завершён. Найдено страниц: " +
           (result.count ?? result.results?.length ?? 0)
         );
 
@@ -1440,11 +1506,12 @@
           true
         );
 
-        // Обновляем доступ: сервер мог сообщить, что период закончился.
+        console.error("TRACE search error:", error);
+
         try {
           await refreshAccessStatus();
-        } catch {
-          // Основная ошибка поиска уже отображается пользователю.
+        } catch (statusError) {
+          console.error("TRACE refresh error:", statusError);
         }
 
       } finally {
@@ -1452,39 +1519,51 @@
       }
     });
 
-    // ==========================================
-    // TELEGRAM STARS — СОЗДАНИЕ СЧЁТА
-    // ==========================================
+    // ========================================
+    // СОЗДАНИЕ СЧЁТА TELEGRAM STARS
+    // ========================================
 
-    async function createSubscriptionInvoice() {
+    async function createInvoice() {
       const result = await api({
         action: "create_subscription_invoice"
       });
 
-      const invoiceUrl =
-        result.invoice_url ||
-        result.invoiceUrl ||
-        result.url;
+      const invoiceUrl = result.invoice_url;
 
-      if (!invoiceUrl || typeof invoiceUrl !== "string") {
+      if (
+        typeof invoiceUrl !== "string" ||
+        !invoiceUrl.startsWith("https://")
+      ) {
         throw new Error(
-          "Сервер не вернул ссылку на оплату. Проверь настройки подписки."
+          "Сервер не вернул правильную ссылку на оплату."
+        );
+      }
+
+      if (
+        Number(result.amount) !== SUBSCRIPTION_PRICE ||
+        result.currency !== "XTR"
+      ) {
+        throw new Error(
+          "Цена или валюта счёта не совпадает с настройками приложения."
         );
       }
 
       return invoiceUrl;
     }
 
-    // ==========================================
-    // ОТКРЫТИЕ ОКНА ОПЛАТЫ TELEGRAM
-    // ==========================================
+    // ========================================
+    // ОТКРЫТИЕ ОПЛАТЫ В TELEGRAM
+    // ========================================
 
     function openTelegramInvoice(invoiceUrl) {
       return new Promise((resolve, reject) => {
-        if (!tg || typeof tg.openInvoice !== "function") {
+        if (
+          !tg ||
+          typeof tg.openInvoice !== "function"
+        ) {
           reject(
             new Error(
-              "Оплата доступна при открытии TRACE внутри Telegram."
+              "Оплата доступна только внутри Telegram."
             )
           );
           return;
@@ -1497,21 +1576,20 @@
         } catch (error) {
           reject(
             new Error(
-              error.message || "Не удалось открыть окно Telegram Stars."
+              error.message ||
+              "Не удалось открыть окно Telegram Stars."
             )
           );
         }
       });
     }
 
-    // ==========================================
-    // ПРОВЕРКА ОПЛАТЫ ПОСЛЕ ЗАКРЫТИЯ INVOICE
-    // ==========================================
+    // ========================================
+    // ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ WEBHOOK
+    // ========================================
 
     async function waitForSubscription() {
-      const attempts = 12;
-
-      for (let i = 0; i < attempts; i++) {
+      for (let attempt = 0; attempt < 20; attempt++) {
         try {
           const access = await refreshAccessStatus();
 
@@ -1522,7 +1600,10 @@
             return true;
           }
         } catch (error) {
-          console.warn("Проверка подписки:", error);
+          console.warn(
+            "TRACE: статус подписки пока не обновился",
+            error
+          );
         }
 
         await delay(1500);
@@ -1531,16 +1612,16 @@
       return false;
     }
 
-    // ==========================================
+    // ========================================
     // ПОКУПКА ПОДПИСКИ
-    // ==========================================
+    // ========================================
 
     async function purchaseSubscription() {
       if (isPurchasing) return;
 
       if (!tg?.initData) {
         alert(
-          "Оплата доступна только при запуске Mini App через Telegram."
+          "Открой TRACE внутри Telegram, чтобы оплатить подписку."
         );
         return;
       }
@@ -1550,14 +1631,13 @@
       subscribeBtn.disabled = true;
       subscribeBtn.textContent = "Создаём счёт…";
 
-      if (gateSubscribeBtn) {
-        gateSubscribeBtn.disabled = true;
-        gateSubscribeBtn.textContent = "Создаём счёт…";
-      }
+      gateSubscribeBtn.disabled = true;
+      gateSubscribeBtn.textContent = "Создаём счёт…";
+
+      hideMessage(searchStatus);
 
       try {
-        const invoiceUrl =
-          await createSubscriptionInvoice();
+        const invoiceUrl = await createInvoice();
 
         subscribeBtn.textContent = "Ожидаем оплату…";
 
@@ -1584,7 +1664,7 @@
         ) {
           showMessage(
             searchStatus,
-            "Окно оплаты закрыто. Проверяем состояние подписки…"
+            "Окно оплаты закрыто. Проверяем состояние платежа…"
           );
         }
 
@@ -1597,7 +1677,7 @@
 
           showMessage(
             searchStatus,
-            "Подписка TRACE успешно активирована. Доступ открыт на оплаченный период."
+            "Подписка TRACE активирована! Доступ открыт на оплаченный период."
           );
 
           return;
@@ -1607,7 +1687,7 @@
 
         showMessage(
           searchStatus,
-          "Платёж пока не подтверждён сервером. Проверь статус чуть позже. Повторно платить не нужно, пока не проверишь историю платежей."
+          "Telegram ещё не подтвердил подписку серверу. Не оплачивай повторно, пока не проверишь статус платежа и квитанцию Telegram."
         );
 
       } catch (error) {
@@ -1616,6 +1696,8 @@
           error.message || "Не удалось оформить подписку.",
           true
         );
+
+        console.error("TRACE payment error:", error);
 
       } finally {
         isPurchasing = false;
@@ -1632,11 +1714,9 @@
           subscribeBtn.disabled = false;
         }
 
-        if (gateSubscribeBtn) {
-          gateSubscribeBtn.disabled = false;
-          gateSubscribeBtn.textContent =
-            "Оформить подписку · 30 ⭐";
-        }
+        gateSubscribeBtn.disabled = false;
+        gateSubscribeBtn.textContent =
+          "Оформить подписку · 30 ⭐";
       }
     }
 
@@ -1650,12 +1730,12 @@
       purchaseSubscription
     );
 
-    // ==========================================
-    // ЗАПУСК ПРИЛОЖЕНИЯ
-    // ==========================================
+    // ========================================
+    // ЗАПУСК
+    // ========================================
 
     async function initApp() {
-      await loadTrialStatus();
+      await loadAccessStatus();
     }
 
     initApp();
