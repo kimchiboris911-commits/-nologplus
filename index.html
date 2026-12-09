@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f1e8">
+  <meta name="theme-color" content="#263f30">
   <title>TRACE — цифровой след</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -62,9 +62,9 @@
       display: none !important;
     }
 
-    /* -------------------------
-       LANDING PAGE
-    ------------------------- */
+    /* =========================
+       ПРОДАЮЩАЯ СТРАНИЦА
+    ========================= */
 
     .landing {
       overflow: hidden;
@@ -79,9 +79,22 @@
       color: #fff;
       isolation: isolate;
       background:
-        linear-gradient(90deg, rgba(17, 33, 25, .78) 0%, rgba(17, 33, 25, .48) 52%, rgba(17, 33, 25, .18) 100%),
-        linear-gradient(0deg, rgba(17, 33, 25, .56), transparent 55%),
-        url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2200&q=88") center 48% / cover;
+        radial-gradient(
+          ellipse at 78% 24%,
+          rgba(147, 177, 139, .22),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 12% 90%,
+          rgba(112, 145, 112, .2),
+          transparent 42%
+        ),
+        linear-gradient(
+          125deg,
+          #1d382b 0%,
+          #294b37 48%,
+          #45664b 100%
+        );
     }
 
     .hero::after {
@@ -89,7 +102,13 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(180deg, rgba(12, 24, 18, .16), transparent 30%, rgba(12, 24, 18, .2));
+      background:
+        linear-gradient(
+          180deg,
+          rgba(15, 35, 25, .08),
+          transparent 55%,
+          rgba(15, 35, 25, .12)
+        );
       pointer-events: none;
     }
 
@@ -249,7 +268,7 @@
       text-transform: uppercase;
     }
 
-    /* Intro */
+    /* Вступительный блок */
 
     .intro-section {
       padding: 125px 32px 120px;
@@ -301,7 +320,7 @@
       text-transform: uppercase;
     }
 
-    /* Image strip */
+    /* Центральный зелёный блок */
 
     .visual-section {
       padding: 0 32px;
@@ -314,15 +333,45 @@
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(0deg, rgba(18,33,24,.48), rgba(18,33,24,.03)),
-        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85") center 53% / cover;
+        radial-gradient(
+          ellipse at 75% 30%,
+          rgba(210, 225, 198, .32),
+          transparent 35%
+        ),
+        radial-gradient(
+          ellipse at 20% 85%,
+          rgba(123, 156, 119, .35),
+          transparent 40%
+        ),
+        linear-gradient(
+          125deg,
+          #82977d 0%,
+          #647f67 50%,
+          #49694f 100%
+        );
       display: flex;
       align-items: end;
       padding: 45px;
       color: white;
     }
 
+    .visual-image::before {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: 12%;
+      top: -150px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 35px rgba(255,255,255,.035),
+        0 0 0 75px rgba(255,255,255,.025);
+    }
+
     .visual-image p {
+      position: relative;
+      z-index: 1;
       max-width: 500px;
       margin: 0;
       font-family: var(--serif);
@@ -330,7 +379,7 @@
       line-height: .98;
     }
 
-    /* Features */
+    /* Возможности */
 
     .features-section {
       padding: 120px 32px 130px;
@@ -386,7 +435,7 @@
       line-height: 1.9;
     }
 
-    /* CTA */
+    /* Нижний продающий экран */
 
     .final-cta {
       position: relative;
@@ -394,8 +443,17 @@
       color: white;
       text-align: center;
       background:
-        linear-gradient(rgba(24,44,31,.77), rgba(24,44,31,.83)),
-        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85") center / cover;
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(143, 174, 133, .2),
+          transparent 55%
+        ),
+        linear-gradient(
+          125deg,
+          #263f30 0%,
+          #36563d 55%,
+          #496b4b 100%
+        );
     }
 
     .final-cta h2 {
@@ -431,14 +489,18 @@
       text-transform: uppercase;
     }
 
-    /* -------------------------
-       SEARCH PAGE
-    ------------------------- */
+    /* =========================
+       ЭКРАН ПОИСКА
+    ========================= */
 
     .search-page {
       min-height: 100vh;
       background:
-        radial-gradient(ellipse at 90% 0%, rgba(164,173,151,.22), transparent 35%),
+        radial-gradient(
+          ellipse at 90% 0%,
+          rgba(164,173,151,.22),
+          transparent 35%
+        ),
         var(--paper);
       padding: 0 24px 70px;
     }
@@ -661,9 +723,9 @@
       color: #945447;
     }
 
-    /* -------------------------
-       RESULTS
-    ------------------------- */
+    /* =========================
+       РЕЗУЛЬТАТЫ ПОИСКА
+    ========================= */
 
     .result-area {
       margin-top: 37px;
@@ -857,15 +919,14 @@
       text-transform: uppercase;
     }
 
-    /* -------------------------
-       RESPONSIVE
-    ------------------------- */
+    /* =========================
+       МОБИЛЬНАЯ ВЕРСИЯ
+    ========================= */
 
     @media (max-width: 760px) {
       .hero {
         min-height: 760px;
         min-height: 92svh;
-        background-position: 58% center;
       }
 
       .nav {
@@ -924,7 +985,6 @@
       .visual-image {
         min-height: 350px;
         padding: 26px;
-        background-position: center;
       }
 
       .features-section {
@@ -1026,9 +1086,7 @@
 
 <body>
 
-  <!-- =========================
-       ПРОДАЮЩАЯ СТРАНИЦА
-  ========================== -->
+  <!-- ПРОДАЮЩАЯ СТРАНИЦА -->
 
   <main id="landing" class="page landing">
 
@@ -1168,9 +1226,7 @@
   </main>
 
 
-  <!-- =========================
-       ЭКРАН ПОИСКА
-  ========================== -->
+  <!-- ЭКРАН ПОИСКА -->
 
   <main id="searchPage" class="page search-page hidden">
 
@@ -1267,7 +1323,7 @@
         </p>
       </form>
 
-      <section id="resultArea" class="result-area hidden" aria-live="polite">
+      <section id="resultArea" class="result-area hidden">
         <!-- Результаты формируются JavaScript -->
       </section>
     </section>
@@ -1282,8 +1338,6 @@
   <script>
     /* =====================================
        TRACE — ПОДКЛЮЧЕНИЕ К SUPABASE
-       Эти параметры оставлены совместимыми
-       с текущей Edge Function.
     ====================================== */
 
     const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
@@ -1317,8 +1371,6 @@
     const photoInput = document.getElementById("photoInput");
 
     const uploadBox = document.getElementById("uploadBox");
-    const uploadTitle = document.getElementById("uploadTitle");
-    const uploadDescription = document.getElementById("uploadDescription");
 
     const searchBtn = document.getElementById("searchBtn");
     const searchStatus = document.getElementById("searchStatus");
@@ -1534,8 +1586,6 @@
         }
 
       } catch (error) {
-        // Если пробный период ещё не запускался,
-        // пользователь остаётся на продающей странице.
         console.log("Статус пробного периода:", error.message);
       }
     }
@@ -1808,7 +1858,9 @@
 
         resultArea.classList.add("hidden");
 
-        showStatus("Выполняется поиск по открытым веб-источникам. Это может занять несколько секунд.");
+        showStatus(
+          "Выполняется поиск по открытым веб-источникам. Это может занять несколько секунд."
+        );
 
         const result = await api({
           action: "internet_search",
