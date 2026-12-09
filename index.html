@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -34,18 +35,18 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
       margin-bottom: 20px;
     }
 
     .tab {
-      padding: 12px 5px;
+      padding: 13px;
       border: 1px solid #29243b;
       border-radius: 12px;
       background: #151221;
       color: #aaa3bd;
-      font-size: 12px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -55,7 +56,7 @@
       border-color: #9168ff;
     }
 
-    .panel {
+    .panel, .profile-card, .result {
       background: #151221;
       border: 1px solid #29243b;
       border-radius: 17px;
@@ -63,8 +64,13 @@
       margin-bottom: 14px;
     }
 
-    h2 { font-size: 18px; margin: 0 0 8px; }
-    p { color: #aaa3bd; font-size: 13px; line-height: 1.5; }
+    h2 { font-size: 19px; margin: 0 0 8px; }
+
+    p {
+      color: #aaa3bd;
+      font-size: 13px;
+      line-height: 1.5;
+    }
 
     input, textarea {
       width: 100%;
@@ -95,6 +101,18 @@
       cursor: pointer;
     }
 
+    button.secondary {
+      width: 100%;
+      padding: 13px;
+      background: #211a34;
+      border: 1px solid #60478b;
+      border-radius: 11px;
+      color: #d7c6ff;
+      font-size: 14px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
     button:disabled { opacity: .5; }
 
     .hidden { display: none !important; }
@@ -106,12 +124,15 @@
       line-height: 1.5;
     }
 
+    .label {
+      color: #aaa3bd;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
     .result {
       background: #0e0c18;
-      border: 1px solid #302943;
-      border-radius: 13px;
-      padding: 14px;
-      margin-top: 11px;
+      padding: 15px;
       overflow-wrap: anywhere;
     }
 
@@ -131,19 +152,40 @@
 
     .result a {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 12px;
       color: #bd9cff;
       font-size: 13px;
       text-decoration: none;
     }
 
+    .profile-card { padding: 22px; }
+
     .profile-photo {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      border-radius: 22px;
       object-fit: cover;
       background: #29213c;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .profile-city {
+      color: #b7a9d8;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .profile-bio {
+      color: #c5bfd3;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
     }
 
     .social {
@@ -152,7 +194,7 @@
       border: 1px solid #49356c;
       border-radius: 20px;
       padding: 7px 10px;
-      margin: 5px 5px 0 0;
+      margin: 7px 5px 0 0;
       font-size: 12px;
       text-decoration: none;
     }
@@ -169,12 +211,6 @@
 
     .checkline input { width: auto; margin: 2px 0 0; }
 
-    .label {
-      color: #aaa3bd;
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
     footer {
       text-align: center;
       color: #625b72;
@@ -189,66 +225,69 @@
 
   <header>
     <div class="logo">TRACE</div>
-    <div class="subtitle">Public profile search</div>
+    <div class="subtitle">Public information search</div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-tab="profiles">TRACE</button>
-    <button class="tab" data-tab="internet">Интернет</button>
+    <button class="tab active" data-tab="internet">Поиск в интернете</button>
     <button class="tab" data-tab="myprofile">Мой профиль</button>
   </nav>
 
-  <!-- TRACE PROFILE SEARCH -->
-  <section id="profiles">
-    <div class="panel">
-      <h2>Поиск профиля TRACE</h2>
-      <p>Найди профиль, который пользователь самостоятельно опубликовал в TRACE.</p>
-      <input id="profileSearch" placeholder="@username" maxlength="32">
-      <button class="primary" id="profileSearchButton">Найти профиль</button>
-      <div id="profileStatus" class="status"></div>
-      <div id="profileResults"></div>
-    </div>
-  </section>
-
-  <!-- INTERNET SEARCH -->
-  <section id="internet" class="hidden">
+  <section id="internet">
     <div class="panel">
       <h2>Поиск в интернете</h2>
       <p>
-        Поиск открытых веб-страниц, на которых встречается введённый username.
-        Результаты содержат ссылки на исходные сайты.
+        Найди публичные страницы, в которых упоминается указанное имя.
+        ФИО обязательно, город можно указать для уточнения.
       </p>
-      <input id="internetSearch" placeholder="@username" maxlength="32">
-      <button class="primary" id="internetSearchButton">Искать в интернете</button>
-      <div id="internetStatus" class="status"></div>
-      <div id="internetResults"></div>
+
+      <div class="label">Имя и фамилия *</div>
+      <input id="fullName" placeholder="Например, Иван Иванов" maxlength="120">
+
+      <div class="label">Город (необязательно)</div>
+      <input id="city" placeholder="Например, Берлин" maxlength="100">
+
+      <button class="primary" id="searchButton">Искать в интернете</button>
+
+      <div id="searchStatus" class="status"></div>
+      <div id="searchResults"></div>
     </div>
+
     <p>
-      Важно: совпадение username не доказывает, что найденные страницы
-      принадлежат одному человеку.
+      Результаты — публичные страницы, а не подтверждённые профили
+      конкретного человека.
     </p>
   </section>
 
-  <!-- MY PROFILE -->
   <section id="myprofile" class="hidden">
-    <div class="panel">
-      <h2>Мой профиль</h2>
-      <p>Заполни данные, которые хочешь добровольно опубликовать в TRACE.</p>
+    <div id="profileView">
+      <div class="profile-card">
+        <div id="viewPhotoContainer"></div>
+        <div class="profile-name" id="viewName">Твой профиль</div>
+        <div class="profile-city" id="viewCity"></div>
+        <div class="profile-bio" id="viewBio">Добавь информацию о себе.</div>
+        <div id="viewSocials"></div>
+        <button class="secondary" id="editButton">✏️ Редактировать</button>
+      </div>
+    </div>
 
-      <div class="label">Фотография профиля</div>
+    <div id="profileEditor" class="panel hidden">
+      <h2>Редактирование профиля</h2>
+
+      <div class="label">Фотография</div>
       <img id="photoPreview" class="profile-photo hidden" alt="Фото профиля">
       <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp">
 
-      <div class="label">Username TRACE (необязательно)</div>
-      <input id="myUsername" placeholder="my_username" maxlength="32">
+      <div class="label">Имя и фамилия</div>
+      <input id="displayName" placeholder="Имя и фамилия" maxlength="100">
 
-      <div class="label">Отображаемое имя</div>
-      <input id="displayName" placeholder="Как тебя показывать">
+      <div class="label">Город</div>
+      <input id="profileCity" placeholder="Город" maxlength="100">
 
-      <div class="label">Описание</div>
-      <textarea id="bio" placeholder="Немного о себе..." maxlength="500"></textarea>
+      <div class="label">Увлечения и интересы</div>
+      <textarea id="bio" placeholder="Расскажи о своих увлечениях..." maxlength="500"></textarea>
 
-      <div class="label">Социальные ссылки</div>
+      <div class="label">Социальные ссылки (необязательно)</div>
       <input id="instagram" placeholder="Instagram — https://...">
       <input id="youtube" placeholder="YouTube — https://...">
       <input id="tiktok" placeholder="TikTok — https://...">
@@ -258,18 +297,16 @@
 
       <label class="checkline">
         <input type="checkbox" id="consent">
-        <span>
-          Я подтверждаю, что добровольно предоставляю эти данные
-          для публикации в моём профиле TRACE.
-        </span>
+        <span>Я согласен на сохранение и публикацию информации, которую сам добавляю в профиль.</span>
       </label>
 
       <label class="checkline">
         <input type="checkbox" id="published">
-        <span>Опубликовать мой профиль, чтобы его могли находить в TRACE.</span>
+        <span>Разрешить публичное отображение моего профиля в TRACE.</span>
       </label>
 
       <button class="primary" id="saveButton">Сохранить профиль</button>
+      <button class="secondary" id="cancelButton">Отмена</button>
       <div id="saveStatus" class="status"></div>
     </div>
   </section>
@@ -289,6 +326,7 @@
   const API_URL = SUPABASE_URL + "/functions/v1/quick-service";
 
   let selectedPhoto = "";
+  let currentProfile = null;
 
   async function api(payload) {
     if (!tg?.initData) {
@@ -316,116 +354,39 @@
     return data;
   }
 
-  function showTab(tabName) {
-    document.querySelectorAll(".tab").forEach(button => {
-      button.classList.toggle("active", button.dataset.tab === tabName);
-    });
-
-    ["profiles", "internet", "myprofile"].forEach(name => {
-      document.getElementById(name).classList.toggle("hidden", name !== tabName);
-    });
-  }
-
   document.querySelectorAll(".tab").forEach(button => {
-    button.addEventListener("click", () => showTab(button.dataset.tab));
+    button.addEventListener("click", () => {
+      const tab = button.dataset.tab;
+
+      document.querySelectorAll(".tab").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      document.getElementById("internet").classList.toggle("hidden", tab !== "internet");
+      document.getElementById("myprofile").classList.toggle("hidden", tab !== "myprofile");
+    });
   });
 
-  function cleanInput(value) {
-    return value.trim().replace(/^@/, "");
-  }
-
-  function safeLink(url) {
+  function safeLink(value) {
     try {
-      const parsed = new URL(url);
-      return parsed.protocol === "https:" ? parsed.href : "";
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : "";
     } catch {
       return "";
     }
   }
 
-  function renderProfile(profile) {
-    const container = document.getElementById("profileResults");
-    container.innerHTML = "";
+  function renderSearchResults(results) {
+    const container = document.getElementById("searchResults");
+    container.replaceChildren();
 
-    if (!profile) {
-      container.textContent = "Опубликованный профиль не найден.";
-      return;
-    }
-
-    const card = document.createElement("div");
-    card.className = "result";
-
-    if (profile.photo_url) {
-      const img = document.createElement("img");
-      img.className = "profile-photo";
-      img.src = profile.photo_url;
-      img.alt = "Фото профиля";
-      card.appendChild(img);
-    }
-
-    const name = document.createElement("div");
-    name.className = "result-title";
-    name.textContent = profile.display_name || profile.username || "Профиль";
-    card.appendChild(name);
-
-    const username = document.createElement("div");
-    username.className = "result-description";
-    username.textContent = "@" + (profile.username || "");
-    card.appendChild(username);
-
-    if (profile.bio) {
-      const bio = document.createElement("p");
-      bio.textContent = profile.bio;
-      card.appendChild(bio);
-    }
-
-    (profile.socials || []).forEach(item => {
-      const url = safeLink(item.url);
-      if (!url) return;
-
-      const link = document.createElement("a");
-      link.className = "social";
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = item.name;
-      card.appendChild(link);
-    });
-
-    container.appendChild(card);
-  }
-
-  document.getElementById("profileSearchButton").addEventListener("click", async () => {
-    const username = cleanInput(document.getElementById("profileSearch").value);
-    const status = document.getElementById("profileStatus");
-    const button = document.getElementById("profileSearchButton");
-
-    document.getElementById("profileResults").innerHTML = "";
-    status.textContent = "Ищем профиль...";
-    button.disabled = true;
-
-    try {
-      const data = await api({ action: "search_profile", username });
-      status.textContent = data.found ? "Профиль найден." : "Ничего не найдено.";
-      renderProfile(data.profile);
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  function renderInternetResults(results) {
-    const container = document.getElementById("internetResults");
-    container.innerHTML = "";
-
-    if (!results || !results.length) {
-      container.textContent = "Открытых результатов не найдено.";
+    if (!results || results.length === 0) {
+      container.textContent = "Публичных результатов не найдено.";
       return;
     }
 
     results.forEach(item => {
-      const card = document.createElement("div");
+      const card = document.createElement("article");
       card.className = "result";
 
       const title = document.createElement("div");
@@ -453,25 +414,137 @@
     });
   }
 
-  document.getElementById("internetSearchButton").addEventListener("click", async () => {
-    const username = cleanInput(document.getElementById("internetSearch").value);
-    const status = document.getElementById("internetStatus");
-    const button = document.getElementById("internetSearchButton");
+  document.getElementById("searchButton").addEventListener("click", async () => {
+    const fullName = document.getElementById("fullName").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const status = document.getElementById("searchStatus");
+    const button = document.getElementById("searchButton");
 
-    document.getElementById("internetResults").innerHTML = "";
-    status.textContent = "Выполняем поиск по открытым веб-страницам...";
+    document.getElementById("searchResults").replaceChildren();
+
+    if (fullName.split(/\s+/).length < 2) {
+      status.textContent = "Введи как минимум имя и фамилию.";
+      return;
+    }
+
     button.disabled = true;
+    status.textContent = "Ищем открытые страницы...";
 
     try {
-      const data = await api({ action: "internet_search", username });
+      const data = await api({
+        action: "internet_search",
+        full_name: fullName,
+        city
+      });
 
-      status.textContent = `Найдено результатов: ${data.count}. ${data.notice}`;
-      renderInternetResults(data.results);
+      status.textContent =
+        `Найдено результатов: ${data.count}. ${data.notice}`;
+
+      renderSearchResults(data.results);
     } catch (error) {
       status.textContent = error.message;
     } finally {
       button.disabled = false;
     }
+  });
+
+  function renderProfile(profile) {
+    currentProfile = profile;
+
+    const photoContainer = document.getElementById("viewPhotoContainer");
+    photoContainer.replaceChildren();
+
+    if (profile?.photo_url) {
+      const image = document.createElement("img");
+      image.className = "profile-photo";
+      image.src = profile.photo_url;
+      image.alt = "Фото профиля";
+      photoContainer.appendChild(image);
+    }
+
+    document.getElementById("viewName").textContent =
+      profile?.display_name || "Твой профиль";
+
+    document.getElementById("viewCity").textContent =
+      profile?.city || "";
+
+    document.getElementById("viewBio").textContent =
+      profile?.bio || "Добавь информацию о себе.";
+
+    const socials = document.getElementById("viewSocials");
+    socials.replaceChildren();
+
+    (profile?.socials || []).forEach(item => {
+      const url = safeLink(item.url);
+      if (!url) return;
+
+      const link = document.createElement("a");
+      link.className = "social";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.name;
+      socials.appendChild(link);
+    });
+  }
+
+  function openEditor() {
+    document.getElementById("profileView").classList.add("hidden");
+    document.getElementById("profileEditor").classList.remove("hidden");
+  }
+
+  function closeEditor() {
+    document.getElementById("profileEditor").classList.add("hidden");
+    document.getElementById("profileView").classList.remove("hidden");
+  }
+
+  function fillEditor(profile) {
+    document.getElementById("displayName").value = profile?.display_name || "";
+    document.getElementById("profileCity").value = profile?.city || "";
+    document.getElementById("bio").value = profile?.bio || "";
+    document.getElementById("published").checked = !!profile?.is_published;
+
+    const ids = {
+      Instagram: "instagram",
+      YouTube: "youtube",
+      TikTok: "tiktok",
+      X: "xlink",
+      Website: "website",
+      Telegram: "telegramLink"
+    };
+
+    Object.values(ids).forEach(id => {
+      document.getElementById(id).value = "";
+    });
+
+    (profile?.socials || []).forEach(item => {
+      if (ids[item.name]) {
+        document.getElementById(ids[item.name]).value = item.url;
+      }
+    });
+
+    selectedPhoto = "";
+
+    const preview = document.getElementById("photoPreview");
+
+    if (profile?.photo_url) {
+      preview.src = profile.photo_url;
+      preview.classList.remove("hidden");
+    } else {
+      preview.classList.add("hidden");
+    }
+
+    document.getElementById("consent").checked = false;
+  }
+
+  document.getElementById("editButton").addEventListener("click", () => {
+    fillEditor(currentProfile);
+    openEditor();
+  });
+
+  document.getElementById("cancelButton").addEventListener("click", () => {
+    fillEditor(currentProfile);
+    closeEditor();
   });
 
   document.getElementById("photoInput").addEventListener("change", event => {
@@ -526,7 +599,7 @@
     const button = document.getElementById("saveButton");
 
     if (!document.getElementById("consent").checked) {
-      status.textContent = "Сначала подтверди согласие.";
+      status.textContent = "Подтверди согласие перед сохранением.";
       return;
     }
 
@@ -537,16 +610,20 @@
       const data = await api({
         action: "save_profile",
         consent: true,
-        username: cleanInput(document.getElementById("myUsername").value) || null,
         display_name: document.getElementById("displayName").value,
+        city: document.getElementById("profileCity").value,
         bio: document.getElementById("bio").value,
         socials: readSocials(),
         photo: selectedPhoto || null,
         is_published: document.getElementById("published").checked
       });
 
-      status.textContent = "Профиль успешно сохранён.";
-      fillProfile(data.profile);
+      currentProfile = data.profile;
+      renderProfile(currentProfile);
+      fillEditor(currentProfile);
+      closeEditor();
+
+      status.textContent = "";
     } catch (error) {
       status.textContent = error.message;
     } finally {
@@ -554,43 +631,14 @@
     }
   });
 
-  function fillProfile(profile) {
-    if (!profile) return;
-
-    document.getElementById("myUsername").value = profile.username || "";
-    document.getElementById("displayName").value = profile.display_name || "";
-    document.getElementById("bio").value = profile.bio || "";
-    document.getElementById("published").checked = !!profile.is_published;
-
-    const socials = profile.socials || [];
-    const ids = {
-      Instagram: "instagram",
-      YouTube: "youtube",
-      TikTok: "tiktok",
-      X: "xlink",
-      Website: "website",
-      Telegram: "telegramLink"
-    };
-
-    socials.forEach(item => {
-      if (ids[item.name]) {
-        document.getElementById(ids[item.name]).value = item.url;
-      }
-    });
-
-    if (profile.photo_url) {
-      const preview = document.getElementById("photoPreview");
-      preview.src = profile.photo_url;
-      preview.classList.remove("hidden");
-    }
-  }
-
   async function initialize() {
     try {
       const data = await api({ action: "init" });
-      fillProfile(data.profile);
+      currentProfile = data.profile;
+      renderProfile(currentProfile);
+      fillEditor(currentProfile);
     } catch (error) {
-      document.getElementById("saveStatus").textContent = error.message;
+      document.getElementById("viewBio").textContent = error.message;
     }
   }
 
