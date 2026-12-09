@@ -1,1005 +1,600 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#100d1c">
-<title>TRACE — Find your profile</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRACE</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
 
-<style>
-:root {
-  --bg:#0b0912;
-  --panel:#15111f;
-  --panel2:#1d172b;
-  --purple:#8b5cf6;
-  --purple2:#6d3be8;
-  --text:#f7f3ff;
-  --muted:#a69bb9;
-  --border:#30253f;
-  --green:#46d69a;
-  --red:#ff667d;
-}
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: #090812;
+      color: #f5f2ff;
+      font-family: Arial, sans-serif;
+    }
 
-* { box-sizing:border-box; }
+    .app { max-width: 520px; margin: auto; }
 
-body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% -20%,#39205d 0%,transparent 55%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;
-}
+    header { text-align: center; padding: 12px 0 22px; }
 
-button,input,textarea,select { font:inherit; }
+    .logo {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      background: linear-gradient(90deg, #a78bfa, #ec4899);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
 
-button { cursor:pointer; }
+    .subtitle { color: #938da8; font-size: 13px; margin-top: 7px; }
 
-.app {
-  max-width:540px;
-  margin:auto;
-  padding:22px 17px 45px;
-}
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 20px;
+    }
 
-.header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:28px;
-}
+    .tab {
+      padding: 12px 5px;
+      border: 1px solid #29243b;
+      border-radius: 12px;
+      background: #151221;
+      color: #aaa3bd;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
-.logo {
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:4px;
-  background:linear-gradient(90deg,#fff,#a78bfa);
-  -webkit-background-clip:text;
-  color:transparent;
-}
+    .tab.active {
+      background: #6d3fe8;
+      color: white;
+      border-color: #9168ff;
+    }
 
-.logo small {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:3px;
-  margin-top:3px;
-}
+    .panel {
+      background: #151221;
+      border: 1px solid #29243b;
+      border-radius: 17px;
+      padding: 17px;
+      margin-bottom: 14px;
+    }
 
-.lang-btn {
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:white;
-  border-radius:12px;
-  padding:9px 13px;
-}
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    p { color: #aaa3bd; font-size: 13px; line-height: 1.5; }
 
-.hero {
-  text-align:center;
-  padding:22px 5px 25px;
-}
+    input, textarea {
+      width: 100%;
+      background: #0d0b16;
+      color: white;
+      border: 1px solid #39314e;
+      border-radius: 11px;
+      padding: 14px;
+      margin: 8px 0;
+      outline: none;
+      font-size: 14px;
+    }
 
-.hero h1 {
-  font-size:31px;
-  line-height:1.15;
-  margin:0 0 12px;
-  font-weight:850;
-}
+    textarea { min-height: 90px; resize: vertical; }
 
-.gradient {
-  background:linear-gradient(90deg,#a78bfa,#e9d5ff);
-  -webkit-background-clip:text;
-  color:transparent;
-}
+    input:focus, textarea:focus { border-color: #956cff; }
 
-.hero p {
-  color:var(--muted);
-  line-height:1.55;
-  font-size:14px;
-  max-width:370px;
-  margin:auto;
-}
+    button.primary {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #7445ed, #a13fe0);
+      border: 0;
+      border-radius: 11px;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
 
-.card {
-  background:linear-gradient(145deg,#191323,#110e19);
-  border:1px solid var(--border);
-  border-radius:21px;
-  padding:18px;
-  margin-bottom:15px;
-  box-shadow:0 12px 40px #0003;
-}
+    button:disabled { opacity: .5; }
 
-.tabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-bottom:17px;
-}
+    .hidden { display: none !important; }
 
-.tab {
-  border:1px solid var(--border);
-  color:var(--muted);
-  background:var(--panel);
-  border-radius:13px;
-  padding:13px 8px;
-  font-weight:700;
-}
+    .status {
+      color: #b7a9d8;
+      font-size: 13px;
+      padding: 10px 2px;
+      line-height: 1.5;
+    }
 
-.tab.active {
-  background:linear-gradient(120deg,#7441d9,#9b65f5);
-  color:white;
-  border-color:transparent;
-}
+    .result {
+      background: #0e0c18;
+      border: 1px solid #302943;
+      border-radius: 13px;
+      padding: 14px;
+      margin-top: 11px;
+      overflow-wrap: anywhere;
+    }
 
-.field { margin-bottom:14px; }
+    .result-title {
+      color: #d7c6ff;
+      font-weight: bold;
+      font-size: 15px;
+      line-height: 1.4;
+    }
 
-.field label {
-  display:block;
-  color:#c9bddb;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:8px;
-}
+    .result-description {
+      color: #aaa3bd;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
 
-input,textarea,select {
-  display:block;
-  width:100%;
-  border:1px solid var(--border);
-  background:#0d0a14;
-  color:white;
-  border-radius:12px;
-  padding:13px 14px;
-  outline:none;
-}
+    .result a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #bd9cff;
+      font-size: 13px;
+      text-decoration: none;
+    }
 
-input:focus,textarea:focus {
-  border-color:var(--purple);
-  box-shadow:0 0 0 2px #8b5cf622;
-}
+    .profile-photo {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #29213c;
+      margin-bottom: 12px;
+    }
 
-textarea {
-  min-height:90px;
-  resize:vertical;
-}
+    .social {
+      display: inline-block;
+      color: #c5a9ff;
+      border: 1px solid #49356c;
+      border-radius: 20px;
+      padding: 7px 10px;
+      margin: 5px 5px 0 0;
+      font-size: 12px;
+      text-decoration: none;
+    }
 
-.primary {
-  width:100%;
-  border:0;
-  border-radius:13px;
-  padding:15px;
-  color:white;
-  font-weight:800;
-  background:linear-gradient(110deg,#7040d5,#9b62f4);
-  box-shadow:0 7px 25px #713bd544;
-}
+    .checkline {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      color: #bdb5ce;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 12px 0;
+    }
 
-.primary:disabled {
-  opacity:.55;
-  cursor:wait;
-}
+    .checkline input { width: auto; margin: 2px 0 0; }
 
-.secondary {
-  width:100%;
-  padding:13px;
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:white;
-  border-radius:12px;
-  font-weight:700;
-}
+    .label {
+      color: #aaa3bd;
+      font-size: 12px;
+      margin-top: 12px;
+    }
 
-.muted {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
-
-.status {
-  display:none;
-  padding:12px;
-  border-radius:12px;
-  margin:12px 0;
-  font-size:13px;
-  line-height:1.45;
-  overflow-wrap:anywhere;
-}
-
-.status.show { display:block; }
-.status.error { background:#441b2a;color:#ffb5c1; }
-.status.success { background:#123528;color:#9cf2c9; }
-.status.info { background:#251b3b;color:#d4c0ff; }
-
-.result {
-  margin-top:16px;
-  border:1px solid var(--border);
-  background:#15111f;
-  border-radius:19px;
-  padding:17px;
-}
-
-.result-head {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin-bottom:13px;
-}
-
-.avatar {
-  width:65px;
-  height:65px;
-  border-radius:18px;
-  object-fit:cover;
-  background:#30223f;
-  border:1px solid #6849a0;
-  flex-shrink:0;
-}
-
-.avatar-placeholder {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:25px;
-  color:#c5aaff;
-}
-
-.result-name {
-  font-size:18px;
-  font-weight:800;
-  overflow-wrap:anywhere;
-}
-
-.username {
-  font-size:13px;
-  color:#b79ae9;
-  margin-top:4px;
-}
-
-.bio {
-  font-size:13px;
-  color:#c9c0d5;
-  line-height:1.5;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.socials {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:13px;
-}
-
-.socials a {
-  text-decoration:none;
-  color:#e4d7ff;
-  background:#2b2040;
-  border:1px solid #49346c;
-  border-radius:10px;
-  padding:8px 11px;
-  font-size:12px;
-}
-
-.photo-box {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin-bottom:16px;
-}
-
-.photo-preview {
-  width:76px;
-  height:76px;
-  border-radius:18px;
-  object-fit:cover;
-  background:#30223f;
-  border:1px solid var(--border);
-}
-
-.upload-label {
-  display:inline-block;
-  background:#2b2040;
-  color:#e4d7ff;
-  padding:10px 12px;
-  border-radius:10px;
-  font-size:12px;
-  cursor:pointer;
-}
-
-.upload-label input { display:none; }
-
-.checkline {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  color:#c9c0d5;
-  font-size:12px;
-  line-height:1.5;
-  margin:14px 0;
-}
-
-.checkline input {
-  width:17px;
-  height:17px;
-  margin:0;
-  flex-shrink:0;
-  accent-color:var(--purple);
-}
-
-.switchline {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:13px;
-  background:#0d0a14;
-  border:1px solid var(--border);
-  border-radius:12px;
-  font-size:13px;
-}
-
-.switchline input {
-  width:20px;
-  height:20px;
-  accent-color:var(--purple);
-}
-
-.hidden { display:none !important; }
-
-.footer {
-  text-align:center;
-  color:#746b82;
-  font-size:11px;
-  padding:22px 0 0;
-}
-
-.language-screen {
-  position:fixed;
-  inset:0;
-  z-index:20;
-  background:#0b0912;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-}
-
-.language-box {
-  width:100%;
-  max-width:380px;
-  text-align:center;
-  background:#171221;
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:25px;
-}
-
-.language-box h2 { margin-top:0; }
-
-.language-option {
-  width:100%;
-  padding:16px;
-  margin-top:10px;
-  border:1px solid var(--border);
-  background:#211a30;
-  color:white;
-  border-radius:13px;
-  font-weight:800;
-}
-
-.spinner {
-  display:inline-block;
-  width:14px;
-  height:14px;
-  border:2px solid #ffffff55;
-  border-top-color:white;
-  border-radius:50%;
-  animation:spin .7s linear infinite;
-  vertical-align:middle;
-}
-
-@keyframes spin { to { transform:rotate(360deg); } }
-</style>
+    footer {
+      text-align: center;
+      color: #625b72;
+      font-size: 11px;
+      padding: 20px 0;
+    }
+  </style>
 </head>
 
 <body>
+<div class="app">
 
-<div id="languageScreen" class="language-screen hidden">
-  <div class="language-box">
+  <header>
     <div class="logo">TRACE</div>
-    <h2 id="languageTitle">Choose your language</h2>
-    <p class="muted" id="languageSubtitle">Select the application language</p>
-    <button class="language-option" onclick="chooseLanguage('ru')">🇷🇺 Русский</button>
-    <button class="language-option" onclick="chooseLanguage('en')">🇬🇧 English</button>
-  </div>
-</div>
-
-<main class="app">
-
-  <header class="header">
-    <div class="logo">TRACE<small>PUBLIC PROFILE DIRECTORY</small></div>
-    <button class="lang-btn" onclick="showLanguage()">🌐 <span id="langLabel">RU</span></button>
+    <div class="subtitle">Public profile search</div>
   </header>
 
-  <section class="hero">
-    <h1 id="heroTitle">Найди свой <span class="gradient">цифровой профиль</span></h1>
-    <p id="heroText">Создай публичную карточку TRACE или найди профиль человека, который сам зарегистрировался в сервисе.</p>
-  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="profiles">TRACE</button>
+    <button class="tab" data-tab="internet">Интернет</button>
+    <button class="tab" data-tab="myprofile">Мой профиль</button>
+  </nav>
 
-  <div class="tabs">
-    <button class="tab active" id="searchTab" onclick="openTab('search')">⌕ Поиск</button>
-    <button class="tab" id="profileTab" onclick="openTab('profile')">◉ Мой профиль</button>
-  </div>
-
-  <section id="searchSection">
-    <div class="card">
-      <h3 id="searchTitle">Поиск профиля</h3>
-      <p class="muted" id="searchDescription">Введи Telegram username пользователя, который опубликовал свой профиль в TRACE.</p>
-
-      <div class="field">
-        <label id="usernameLabel">TELEGRAM USERNAME</label>
-        <input id="searchInput" placeholder="@username" autocomplete="off" maxlength="33">
-      </div>
-
-      <button class="primary" id="searchButton" onclick="searchProfile()">Найти профиль</button>
-      <div id="searchStatus" class="status"></div>
-      <div id="searchResult"></div>
+  <!-- TRACE PROFILE SEARCH -->
+  <section id="profiles">
+    <div class="panel">
+      <h2>Поиск профиля TRACE</h2>
+      <p>Найди профиль, который пользователь самостоятельно опубликовал в TRACE.</p>
+      <input id="profileSearch" placeholder="@username" maxlength="32">
+      <button class="primary" id="profileSearchButton">Найти профиль</button>
+      <div id="profileStatus" class="status"></div>
+      <div id="profileResults"></div>
     </div>
   </section>
 
-  <section id="profileSection" class="hidden">
-    <div class="card">
-      <h3 id="profileTitle">Мой профиль</h3>
-      <p class="muted" id="profileDescription">Заполни данные, которые хочешь показывать другим пользователям TRACE.</p>
+  <!-- INTERNET SEARCH -->
+  <section id="internet" class="hidden">
+    <div class="panel">
+      <h2>Поиск в интернете</h2>
+      <p>
+        Поиск открытых веб-страниц, на которых встречается введённый username.
+        Результаты содержат ссылки на исходные сайты.
+      </p>
+      <input id="internetSearch" placeholder="@username" maxlength="32">
+      <button class="primary" id="internetSearchButton">Искать в интернете</button>
+      <div id="internetStatus" class="status"></div>
+      <div id="internetResults"></div>
+    </div>
+    <p>
+      Важно: совпадение username не доказывает, что найденные страницы
+      принадлежат одному человеку.
+    </p>
+  </section>
 
-      <div class="photo-box">
-        <img id="photoPreview" class="photo-preview" alt="Profile photo">
-        <div>
-          <label class="upload-label">
-            <span id="uploadText">Загрузить фото</span>
-            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp">
-          </label>
-          <div class="muted" id="photoHint">JPG, PNG или WebP · до 5 МБ</div>
-        </div>
-      </div>
+  <!-- MY PROFILE -->
+  <section id="myprofile" class="hidden">
+    <div class="panel">
+      <h2>Мой профиль</h2>
+      <p>Заполни данные, которые хочешь добровольно опубликовать в TRACE.</p>
 
-      <div class="field">
-        <label id="nameLabel">ОТОБРАЖАЕМОЕ ИМЯ</label>
-        <input id="displayName" maxlength="80" placeholder="Your name">
-      </div>
+      <div class="label">Фотография профиля</div>
+      <img id="photoPreview" class="profile-photo hidden" alt="Фото профиля">
+      <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp">
 
-      <div class="field">
-        <label id="bioLabel">О СЕБЕ</label>
-        <textarea id="bioInput" maxlength="500" placeholder="Tell something about yourself..."></textarea>
-      </div>
+      <div class="label">Username TRACE (необязательно)</div>
+      <input id="myUsername" placeholder="my_username" maxlength="32">
 
-      <h4 id="socialTitle">Социальные сети</h4>
-      <p class="muted" id="socialHint">Добавляй только ссылки, которые хочешь опубликовать.</p>
+      <div class="label">Отображаемое имя</div>
+      <input id="displayName" placeholder="Как тебя показывать">
 
-      <div class="field">
-        <label>INSTAGRAM</label>
-        <input id="instagram" placeholder="https://instagram.com/username">
-      </div>
+      <div class="label">Описание</div>
+      <textarea id="bio" placeholder="Немного о себе..." maxlength="500"></textarea>
 
-      <div class="field">
-        <label>YOUTUBE</label>
-        <input id="youtube" placeholder="https://youtube.com/@username">
-      </div>
-
-      <div class="field">
-        <label>TIKTOK</label>
-        <input id="tiktok" placeholder="https://tiktok.com/@username">
-      </div>
-
-      <div class="field">
-        <label>X</label>
-        <input id="xlink" placeholder="https://x.com/username">
-      </div>
-
-      <div class="field">
-        <label>WEBSITE</label>
-        <input id="website" placeholder="https://example.com">
-      </div>
-
-      <div class="switchline">
-        <span id="publishText">Опубликовать профиль в поиске TRACE</span>
-        <input type="checkbox" id="publishToggle">
-      </div>
+      <div class="label">Социальные ссылки</div>
+      <input id="instagram" placeholder="Instagram — https://...">
+      <input id="youtube" placeholder="YouTube — https://...">
+      <input id="tiktok" placeholder="TikTok — https://...">
+      <input id="xlink" placeholder="X — https://...">
+      <input id="website" placeholder="Website — https://...">
+      <input id="telegramLink" placeholder="Telegram — https://...">
 
       <label class="checkline">
-        <input type="checkbox" id="consentCheck">
-        <span id="consentText">Я подтверждаю, что имею право публиковать эти данные и согласен на их отображение в публичном профиле TRACE.</span>
+        <input type="checkbox" id="consent">
+        <span>
+          Я подтверждаю, что добровольно предоставляю эти данные
+          для публикации в моём профиле TRACE.
+        </span>
       </label>
 
-      <button class="primary" id="saveButton" onclick="saveProfile()">Сохранить профиль</button>
-      <div id="profileStatus" class="status"></div>
+      <label class="checkline">
+        <input type="checkbox" id="published">
+        <span>Опубликовать мой профиль, чтобы его могли находить в TRACE.</span>
+      </label>
+
+      <button class="primary" id="saveButton">Сохранить профиль</button>
+      <div id="saveStatus" class="status"></div>
     </div>
   </section>
 
-  <div class="footer">TRACE · Public profiles by consent</div>
-</main>
+  <footer>TRACE · Public information search</footer>
+</div>
 
 <script>
-const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
-const SUPABASE_KEY = "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
-const API_URL = SUPABASE_URL + "/functions/v1/quick-service";
+  const tg = window.Telegram?.WebApp;
+  tg?.ready();
+  tg?.expand();
+  tg?.setHeaderColor?.("#090812");
+  tg?.setBackgroundColor?.("#090812");
 
-const tg = window.Telegram?.WebApp;
-let currentLanguage = "ru";
-let currentProfile = null;
-let photoData = null;
+  const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
+  const SUPABASE_KEY = "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
+  const API_URL = SUPABASE_URL + "/functions/v1/quick-service";
 
-const translations = {
-  ru: {
-    heroTitle:'Найди свой <span class="gradient">цифровой профиль</span>',
-    heroText:'Создай публичную карточку TRACE или найди профиль человека, который сам зарегистрировался в сервисе.',
-    search:'⌕ Поиск', profile:'◉ Мой профиль',
-    searchTitle:'Поиск профиля',
-    searchDescription:'Введи Telegram username пользователя, который опубликовал свой профиль в TRACE.',
-    username:'TELEGRAM USERNAME',
-    find:'Найти профиль',
-    profileTitle:'Мой профиль',
-    profileDescription:'Заполни данные, которые хочешь показывать другим пользователям TRACE.',
-    upload:'Загрузить фото',
-    photoHint:'JPG, PNG или WebP · до 5 МБ',
-    name:'ОТОБРАЖАЕМОЕ ИМЯ',
-    bio:'О СЕБЕ',
-    socialTitle:'Социальные сети',
-    socialHint:'Добавляй только ссылки, которые хочешь опубликовать.',
-    publish:'Опубликовать профиль в поиске TRACE',
-    consent:'Я подтверждаю, что имею право публиковать эти данные и согласен на их отображение в публичном профиле TRACE.',
-    save:'Сохранить профиль',
-    loading:'Загрузка...',
-    saved:'Профиль успешно сохранён.',
-    notFound:'Опубликованный профиль не найден.',
-    found:'Профиль найден',
-    noTelegram:'Открой приложение через Telegram.',
-    login:'Подключение к Telegram...',
-    enterUsername:'Введи username.',
-    agree:'Необходимо подтвердить согласие.',
-    error:'Ошибка',
-    noName:'Без имени',
-    noBio:'Описание не добавлено.',
-    notPublished:'Профиль сохранён, но не опубликован в поиске.',
-    published:'Профиль опубликован в TRACE.',
-    languageTitle:'Выбери язык',
-    languageSubtitle:'Выбери язык приложения',
-    profileLoaded:'Твои данные загружены.',
-    photoError:'Не удалось прочитать фотографию.',
-    photoSize:'Фото должно быть меньше 5 МБ.',
-    invalidUrl:'Ссылка должна начинаться с https://',
-    searchHint:'Найден только профиль, опубликованный владельцем.',
-    loginError:'Не удалось войти. Открой Mini App через кнопку Telegram.'
-  },
-  en: {
-    heroTitle:'Find your <span class="gradient">digital profile</span>',
-    heroText:'Create a public TRACE card or find a profile published by its owner.',
-    search:'⌕ Search', profile:'◉ My profile',
-    searchTitle:'Profile search',
-    searchDescription:'Enter the Telegram username of someone who published their TRACE profile.',
-    username:'TELEGRAM USERNAME',
-    find:'Find profile',
-    profileTitle:'My profile',
-    profileDescription:'Add the information you want to show to other TRACE users.',
-    upload:'Upload photo',
-    photoHint:'JPG, PNG or WebP · up to 5 MB',
-    name:'DISPLAY NAME',
-    bio:'ABOUT',
-    socialTitle:'Social networks',
-    socialHint:'Only add links you want to publish.',
-    publish:'Publish profile in TRACE search',
-    consent:'I confirm that I have the right to publish this information and agree to display it in my public TRACE profile.',
-    save:'Save profile',
-    loading:'Loading...',
-    saved:'Profile successfully saved.',
-    notFound:'No public profile found.',
-    found:'Profile found',
-    noTelegram:'Open this app through Telegram.',
-    login:'Connecting to Telegram...',
-    enterUsername:'Enter a username.',
-    agree:'You must confirm consent.',
-    error:'Error',
-    noName:'No name',
-    noBio:'No description added.',
-    notPublished:'Profile saved, but not published in search.',
-    published:'Profile published in TRACE.',
-    languageTitle:'Choose your language',
-    languageSubtitle:'Select the application language',
-    profileLoaded:'Your profile has been loaded.',
-    photoError:'Could not read the photo.',
-    photoSize:'Photo must be smaller than 5 MB.',
-    invalidUrl:'Link must start with https://',
-    searchHint:'Only profiles published by their owners are shown.',
-    loginError:'Could not sign in. Open the Mini App using the Telegram button.'
-  }
-};
+  let selectedPhoto = "";
 
-function t(key) {
-  return translations[currentLanguage][key] || key;
-}
+  async function api(payload) {
+    if (!tg?.initData) {
+      throw new Error("Открой TRACE через Telegram.");
+    }
 
-function applyLanguage() {
-  const x = translations[currentLanguage];
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        ...payload,
+        initData: tg.initData
+      })
+    });
 
-  document.documentElement.lang = currentLanguage;
-  document.getElementById("langLabel").textContent = currentLanguage.toUpperCase();
-  document.getElementById("heroTitle").innerHTML = x.heroTitle;
-  document.getElementById("heroText").textContent = x.heroText;
-  document.getElementById("searchTab").textContent = x.search;
-  document.getElementById("profileTab").textContent = x.profile;
-  document.getElementById("searchTitle").textContent = x.searchTitle;
-  document.getElementById("searchDescription").textContent = x.searchDescription;
-  document.getElementById("usernameLabel").textContent = x.username;
-  document.getElementById("searchButton").textContent = x.find;
-  document.getElementById("profileTitle").textContent = x.profileTitle;
-  document.getElementById("profileDescription").textContent = x.profileDescription;
-  document.getElementById("uploadText").textContent = x.upload;
-  document.getElementById("photoHint").textContent = x.photoHint;
-  document.getElementById("nameLabel").textContent = x.name;
-  document.getElementById("bioLabel").textContent = x.bio;
-  document.getElementById("socialTitle").textContent = x.socialTitle;
-  document.getElementById("socialHint").textContent = x.socialHint;
-  document.getElementById("publishText").textContent = x.publish;
-  document.getElementById("consentText").textContent = x.consent;
-  document.getElementById("saveButton").textContent = x.save;
-  document.getElementById("languageTitle").textContent = x.languageTitle;
-  document.getElementById("languageSubtitle").textContent = x.languageSubtitle;
-}
+    const data = await res.json();
 
-function showLanguage() {
-  document.getElementById("languageScreen").classList.remove("hidden");
-}
+    if (!res.ok) {
+      throw new Error(data.error || "Ошибка сервера.");
+    }
 
-function chooseLanguage(lang) {
-  currentLanguage = lang;
-  localStorage.setItem("trace_language", lang);
-  document.getElementById("languageScreen").classList.add("hidden");
-  applyLanguage();
-}
-
-function showStatus(id, message, type="info") {
-  const el = document.getElementById(id);
-  el.textContent = message;
-  el.className = "status show " + type;
-}
-
-function clearStatus(id) {
-  const el = document.getElementById(id);
-  el.textContent = "";
-  el.className = "status";
-}
-
-function setBusy(buttonId, busy) {
-  const button = document.getElementById(buttonId);
-  button.disabled = busy;
-  if (busy) {
-    button.dataset.oldText = button.textContent;
-    button.innerHTML = '<span class="spinner"></span> ' + t("loading");
-  } else {
-    button.textContent = button.dataset.oldText || button.textContent;
-  }
-}
-
-async function api(payload) {
-  if (!tg?.initData) {
-    throw new Error(t("loginError"));
+    return data;
   }
 
-  const response = await fetch(API_URL, {
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json",
-      "apikey":SUPABASE_KEY
-    },
-    body:JSON.stringify({
-      ...payload,
-      initData:tg.initData
-    })
+  function showTab(tabName) {
+    document.querySelectorAll(".tab").forEach(button => {
+      button.classList.toggle("active", button.dataset.tab === tabName);
+    });
+
+    ["profiles", "internet", "myprofile"].forEach(name => {
+      document.getElementById(name).classList.toggle("hidden", name !== tabName);
+    });
+  }
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => showTab(button.dataset.tab));
   });
 
-  const text = await response.text();
-  let data;
-
-  try {
-    data = text ? JSON.parse(text) : {};
-  } catch {
-    throw new Error("Сервер вернул некорректный ответ: " + text.slice(0,200));
+  function cleanInput(value) {
+    return value.trim().replace(/^@/, "");
   }
 
-  if (!response.ok || data.error) {
-    throw new Error(data.error || data.message || ("HTTP " + response.status));
+  function safeLink(url) {
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === "https:" ? parsed.href : "";
+    } catch {
+      return "";
+    }
   }
 
-  return data;
-}
+  function renderProfile(profile) {
+    const container = document.getElementById("profileResults");
+    container.innerHTML = "";
 
-function openTab(tab) {
-  const isSearch = tab === "search";
+    if (!profile) {
+      container.textContent = "Опубликованный профиль не найден.";
+      return;
+    }
 
-  document.getElementById("searchSection").classList.toggle("hidden",!isSearch);
-  document.getElementById("profileSection").classList.toggle("hidden",isSearch);
+    const card = document.createElement("div");
+    card.className = "result";
 
-  document.getElementById("searchTab").classList.toggle("active",isSearch);
-  document.getElementById("profileTab").classList.toggle("active",!isSearch);
-}
+    if (profile.photo_url) {
+      const img = document.createElement("img");
+      img.className = "profile-photo";
+      img.src = profile.photo_url;
+      img.alt = "Фото профиля";
+      card.appendChild(img);
+    }
 
-function safeUrl(value) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:") return null;
-    return url.href;
-  } catch {
-    return null;
-  }
-}
+    const name = document.createElement("div");
+    name.className = "result-title";
+    name.textContent = profile.display_name || profile.username || "Профиль";
+    card.appendChild(name);
 
-function socialArray() {
-  const fields = [
-    ["Instagram","instagram"],
-    ["YouTube","youtube"],
-    ["TikTok","tiktok"],
-    ["X","xlink"],
-    ["Website","website"]
-  ];
+    const username = document.createElement("div");
+    username.className = "result-description";
+    username.textContent = "@" + (profile.username || "");
+    card.appendChild(username);
 
-  return fields
-    .map(([name,id]) => ({
-      name,
-      url:document.getElementById(id).value.trim()
-    }))
-    .filter(x => x.url);
-}
+    if (profile.bio) {
+      const bio = document.createElement("p");
+      bio.textContent = profile.bio;
+      card.appendChild(bio);
+    }
 
-function fillSocials(socials) {
-  const ids = {
-    Instagram:"instagram",
-    YouTube:"youtube",
-    TikTok:"tiktok",
-    X:"xlink",
-    Website:"website"
-  };
+    (profile.socials || []).forEach(item => {
+      const url = safeLink(item.url);
+      if (!url) return;
 
-  Object.values(ids).forEach(id => {
-    document.getElementById(id).value = "";
-  });
+      const link = document.createElement("a");
+      link.className = "social";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.name;
+      card.appendChild(link);
+    });
 
-  (socials || []).forEach(item => {
-    const id = ids[item.name];
-    if (id) document.getElementById(id).value = item.url || "";
-  });
-}
-
-function renderProfile(profile) {
-  const result = document.getElementById("searchResult");
-  result.innerHTML = "";
-
-  if (!profile) return;
-
-  const card = document.createElement("div");
-  card.className = "result";
-
-  const head = document.createElement("div");
-  head.className = "result-head";
-
-  if (profile.photo_url) {
-    const img = document.createElement("img");
-    img.className = "avatar";
-    img.src = profile.photo_url;
-    img.alt = "Profile photo";
-    head.appendChild(img);
-  } else {
-    const placeholder = document.createElement("div");
-    placeholder.className = "avatar avatar-placeholder";
-    placeholder.textContent = "T";
-    head.appendChild(placeholder);
+    container.appendChild(card);
   }
 
-  const details = document.createElement("div");
-  const name = document.createElement("div");
-  name.className = "result-name";
-  name.textContent = profile.display_name || profile.first_name || t("noName");
+  document.getElementById("profileSearchButton").addEventListener("click", async () => {
+    const username = cleanInput(document.getElementById("profileSearch").value);
+    const status = document.getElementById("profileStatus");
+    const button = document.getElementById("profileSearchButton");
 
-  const username = document.createElement("div");
-  username.className = "username";
-  username.textContent = profile.username ? "@" + profile.username : "";
-
-  details.append(name,username);
-  head.appendChild(details);
-
-  const bio = document.createElement("div");
-  bio.className = "bio";
-  bio.textContent = profile.bio || t("noBio");
-
-  const links = document.createElement("div");
-  links.className = "socials";
-
-  (profile.socials || []).forEach(item => {
-    const url = safeUrl(item.url);
-    if (!url) return;
-
-    const a = document.createElement("a");
-    a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = item.name;
-    links.appendChild(a);
-  });
-
-  card.append(head,bio,links);
-  result.appendChild(card);
-}
-
-function renderOwnProfile(profile) {
-  currentProfile = profile || null;
-
-  if (!profile) return;
-
-  document.getElementById("displayName").value = profile.display_name || "";
-  document.getElementById("bioInput").value = profile.bio || "";
-  document.getElementById("publishToggle").checked = profile.is_published === true;
-
-  fillSocials(profile.socials || []);
-
-  const preview = document.getElementById("photoPreview");
-  preview.src = profile.photo_url || "";
-}
-
-async function initialize() {
-  if (tg) {
-    tg.ready();
-    tg.expand();
+    document.getElementById("profileResults").innerHTML = "";
+    status.textContent = "Ищем профиль...";
+    button.disabled = true;
 
     try {
-      tg.setHeaderColor("#100d1c");
-      tg.setBackgroundColor("#0b0912");
-    } catch (_) {}
+      const data = await api({ action: "search_profile", username });
+      status.textContent = data.found ? "Профиль найден." : "Ничего не найдено.";
+      renderProfile(data.profile);
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
 
-    tg.onEvent?.("viewportChanged", () => tg.expand());
-  }
+  function renderInternetResults(results) {
+    const container = document.getElementById("internetResults");
+    container.innerHTML = "";
 
-  const savedLanguage = localStorage.getItem("trace_language");
-  const telegramLanguage = tg?.initDataUnsafe?.user?.language_code || "en";
-
-  currentLanguage = savedLanguage || (telegramLanguage.startsWith("ru") ? "ru" : "en");
-  applyLanguage();
-
-  if (!savedLanguage && !telegramLanguage.startsWith("ru")) {
-    showLanguage();
-  }
-
-  if (!tg?.initData) {
-    showStatus("profileStatus",t("noTelegram"),"error");
-    return;
-  }
-
-  try {
-    const data = await api({action:"init"});
-    renderOwnProfile(data.profile);
-  } catch (error) {
-    showStatus("profileStatus",error.message,"error");
-  }
-}
-
-async function searchProfile() {
-  clearStatus("searchStatus");
-  document.getElementById("searchResult").innerHTML = "";
-
-  const username = document.getElementById("searchInput").value
-    .trim()
-    .replace(/^@/,"");
-
-  if (!username) {
-    showStatus("searchStatus",t("enterUsername"),"error");
-    return;
-  }
-
-  setBusy("searchButton",true);
-
-  try {
-    const data = await api({
-      action:"search_profile",
-      username
-    });
-
-    if (!data.found || !data.profile) {
-      showStatus("searchStatus",t("notFound"),"info");
+    if (!results || !results.length) {
+      container.textContent = "Открытых результатов не найдено.";
       return;
     }
 
-    renderProfile(data.profile);
-    showStatus("searchStatus",t("found") + ". " + t("searchHint"),"success");
-  } catch (error) {
-    showStatus("searchStatus",error.message,"error");
-  } finally {
-    setBusy("searchButton",false);
+    results.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "result";
+
+      const title = document.createElement("div");
+      title.className = "result-title";
+      title.textContent = item.title || "Страница без названия";
+      card.appendChild(title);
+
+      const description = document.createElement("div");
+      description.className = "result-description";
+      description.textContent = item.content || "";
+      card.appendChild(description);
+
+      const url = safeLink(item.url);
+
+      if (url) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Открыть источник ↗";
+        card.appendChild(link);
+      }
+
+      container.appendChild(card);
+    });
   }
-}
 
-async function saveProfile() {
-  clearStatus("profileStatus");
+  document.getElementById("internetSearchButton").addEventListener("click", async () => {
+    const username = cleanInput(document.getElementById("internetSearch").value);
+    const status = document.getElementById("internetStatus");
+    const button = document.getElementById("internetSearchButton");
 
-  if (!document.getElementById("consentCheck").checked) {
-    showStatus("profileStatus",t("agree"),"error");
-    return;
-  }
+    document.getElementById("internetResults").innerHTML = "";
+    status.textContent = "Выполняем поиск по открытым веб-страницам...";
+    button.disabled = true;
 
-  const displayName = document.getElementById("displayName").value.trim();
-  const bio = document.getElementById("bioInput").value.trim();
+    try {
+      const data = await api({ action: "internet_search", username });
 
-  const socials = socialArray();
+      status.textContent = `Найдено результатов: ${data.count}. ${data.notice}`;
+      renderInternetResults(data.results);
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
 
-  for (const item of socials) {
-    if (!safeUrl(item.url)) {
-      showStatus("profileStatus",t("invalidUrl") + " (" + item.name + ")","error");
+  document.getElementById("photoInput").addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Фото должно быть меньше 5 МБ.");
+      event.target.value = "";
       return;
+    }
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      alert("Выбери JPG, PNG или WebP.");
+      event.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      selectedPhoto = reader.result;
+
+      const preview = document.getElementById("photoPreview");
+      preview.src = selectedPhoto;
+      preview.classList.remove("hidden");
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  function readSocials() {
+    const fields = [
+      ["Instagram", "instagram"],
+      ["YouTube", "youtube"],
+      ["TikTok", "tiktok"],
+      ["X", "xlink"],
+      ["Website", "website"],
+      ["Telegram", "telegramLink"]
+    ];
+
+    return fields
+      .map(([name, id]) => ({
+        name,
+        url: safeLink(document.getElementById(id).value.trim())
+      }))
+      .filter(item => item.url);
+  }
+
+  document.getElementById("saveButton").addEventListener("click", async () => {
+    const status = document.getElementById("saveStatus");
+    const button = document.getElementById("saveButton");
+
+    if (!document.getElementById("consent").checked) {
+      status.textContent = "Сначала подтверди согласие.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Сохраняем профиль...";
+
+    try {
+      const data = await api({
+        action: "save_profile",
+        consent: true,
+        username: cleanInput(document.getElementById("myUsername").value) || null,
+        display_name: document.getElementById("displayName").value,
+        bio: document.getElementById("bio").value,
+        socials: readSocials(),
+        photo: selectedPhoto || null,
+        is_published: document.getElementById("published").checked
+      });
+
+      status.textContent = "Профиль успешно сохранён.";
+      fillProfile(data.profile);
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  function fillProfile(profile) {
+    if (!profile) return;
+
+    document.getElementById("myUsername").value = profile.username || "";
+    document.getElementById("displayName").value = profile.display_name || "";
+    document.getElementById("bio").value = profile.bio || "";
+    document.getElementById("published").checked = !!profile.is_published;
+
+    const socials = profile.socials || [];
+    const ids = {
+      Instagram: "instagram",
+      YouTube: "youtube",
+      TikTok: "tiktok",
+      X: "xlink",
+      Website: "website",
+      Telegram: "telegramLink"
+    };
+
+    socials.forEach(item => {
+      if (ids[item.name]) {
+        document.getElementById(ids[item.name]).value = item.url;
+      }
+    });
+
+    if (profile.photo_url) {
+      const preview = document.getElementById("photoPreview");
+      preview.src = profile.photo_url;
+      preview.classList.remove("hidden");
     }
   }
 
-  setBusy("saveButton",true);
-
-  try {
-    const data = await api({
-      action:"save_profile",
-      display_name:displayName,
-      bio,
-      socials,
-      is_published:document.getElementById("publishToggle").checked,
-      consent:true,
-      photo_data:photoData
-    });
-
-    photoData = null;
-    renderOwnProfile(data.profile);
-
-    const message = data.profile?.is_published
-      ? t("published")
-      : t("notPublished");
-
-    showStatus("profileStatus",t("saved") + " " + message,"success");
-  } catch (error) {
-    showStatus("profileStatus",error.message,"error");
-  } finally {
-    setBusy("saveButton",false);
-  }
-}
-
-document.getElementById("photoInput").addEventListener("change",event => {
-  const file = event.target.files?.[0];
-  if (!file) return;
-
-  if (file.size > 5 * 1024 * 1024) {
-    showStatus("profileStatus",t("photoSize"),"error");
-    event.target.value = "";
-    return;
+  async function initialize() {
+    try {
+      const data = await api({ action: "init" });
+      fillProfile(data.profile);
+    } catch (error) {
+      document.getElementById("saveStatus").textContent = error.message;
+    }
   }
 
-  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
-    showStatus("profileStatus","JPG, PNG или WebP","error");
-    event.target.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    photoData = reader.result;
-    document.getElementById("photoPreview").src = photoData;
-  };
-
-  reader.onerror = () => {
-    showStatus("profileStatus",t("photoError"),"error");
-  };
-
-  reader.readAsDataURL(file);
-});
-
-document.getElementById("searchInput").addEventListener("keydown",event => {
-  if (event.key === "Enter") searchProfile();
-});
-
-initialize();
+  initialize();
 </script>
 </body>
 </html>
