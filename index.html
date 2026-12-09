@@ -1,32 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#263f30">
-  <title>TRACE — цифровой след</title>
+  <meta name="theme-color" content="#e9eee7">
+  <title>TRACE — поиск в открытых источниках</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --paper: #f3f1e8;
-      --paper-deep: #e9e7dc;
-      --ink: #26372d;
-      --ink-soft: #526055;
-      --green: #526b50;
-      --green-dark: #304b38;
-      --sage: #a4ad97;
-      --line: rgba(38, 55, 45, .15);
-      --white: #fffefa;
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Manrope", sans-serif;
+      --bg: #e9eee7;
+      --paper: #f8faf6;
+      --surface: #ffffff;
+      --ink: #26342b;
+      --muted: #78847b;
+      --green: #526e59;
+      --green-dark: #3e5745;
+      --line: #dce4da;
+      --danger: #a64e4e;
+      --shadow: 0 12px 35px rgba(48, 69, 53, .08);
       --radius: 22px;
-      --shadow: 0 18px 55px rgba(37, 51, 40, .09);
     }
 
     * {
@@ -40,9 +39,9 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--paper);
+      background: var(--bg);
       color: var(--ink);
-      font-family: var(--sans);
+      font-family: "Manrope", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -51,618 +50,366 @@
     }
 
     button {
-      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
     }
 
-    .page {
+    .app {
+      width: 100%;
+      max-width: 520px;
       min-height: 100vh;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* =========================
-       ПРОДАЮЩАЯ СТРАНИЦА
-    ========================= */
-
-    .landing {
-      overflow: hidden;
-    }
-
-    .hero {
-      position: relative;
-      min-height: 720px;
-      min-height: min(850px, 100svh);
-      display: flex;
-      flex-direction: column;
-      color: #fff;
-      isolation: isolate;
-      background:
-        radial-gradient(
-          ellipse at 78% 24%,
-          rgba(147, 177, 139, .22),
-          transparent 38%
-        ),
-        radial-gradient(
-          ellipse at 12% 90%,
-          rgba(112, 145, 112, .2),
-          transparent 42%
-        ),
-        linear-gradient(
-          125deg,
-          #1d382b 0%,
-          #294b37 48%,
-          #45664b 100%
-        );
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(
-          180deg,
-          rgba(15, 35, 25, .08),
-          transparent 55%,
-          rgba(15, 35, 25, .12)
-        );
-      pointer-events: none;
-    }
-
-    .nav {
-      width: min(1320px, calc(100% - 64px));
       margin: 0 auto;
-      height: 94px;
+      padding: 22px 18px 38px;
+    }
+
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,.23);
+      gap: 12px;
+      margin-bottom: 34px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      letter-spacing: .19em;
-      font-size: 15px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 35px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--green-dark);
+    }
+
+    .brand-note {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 9px;
       font-weight: 800;
-    }
-
-    .brand-mark {
-      width: 31px;
-      height: 31px;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-family: var(--serif);
-      font-size: 21px;
-      letter-spacing: 0;
-    }
-
-    .nav-note {
-      color: rgba(255,255,255,.78);
-      font-size: 10px;
-      letter-spacing: .2em;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    .hero-content {
-      width: min(1320px, calc(100% - 64px));
-      margin: auto;
-      padding: 90px 0 112px;
-      display: grid;
-      grid-template-columns: minmax(0, 750px) 1fr;
+    .top-actions {
+      display: flex;
       align-items: center;
-      gap: 50px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .small-button {
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 9px 13px;
+      background: rgba(255,255,255,.55);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .subscribe-button {
+      border: none;
+      border-radius: 100px;
+      padding: 10px 15px;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .subscribe-button:active,
+    .primary-button:active {
+      transform: scale(.98);
+    }
+
+    .subscribe-button:disabled {
+      opacity: .65;
+      cursor: default;
+    }
+
+    .page {
+      display: none;
+      animation: appear .3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      padding: 24px 2px 20px;
     }
 
     .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      margin-bottom: 15px;
+      color: var(--green);
       font-size: 10px;
-      letter-spacing: .24em;
+      font-weight: 800;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      font-weight: 700;
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 30px;
-      height: 1px;
-      background: currentColor;
-      opacity: .7;
-    }
-
-    .hero h1 {
-      max-width: 760px;
-      margin: 25px 0 23px;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(62px, 8.5vw, 112px);
-      letter-spacing: -.045em;
-      line-height: .88;
-    }
-
-    .hero h1 em {
-      color: #d4dfca;
-      font-weight: 400;
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(52px, 13vw, 72px);
+      line-height: .91;
+      letter-spacing: -1px;
+      font-weight: 600;
+      color: var(--green-dark);
     }
 
     .hero-description {
-      max-width: 460px;
-      color: rgba(255,255,255,.78);
+      max-width: 390px;
+      margin: 24px 0 28px;
+      color: #68766c;
       font-size: 14px;
-      line-height: 1.9;
+      line-height: 1.8;
     }
 
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin-top: 37px;
-    }
-
-    .primary-button {
-      border: 0;
-      border-radius: 3px;
-      background: #e9e9d9;
-      color: #2b4031;
-      min-height: 58px;
-      padding: 0 30px;
-      font-size: 11px;
-      letter-spacing: .12em;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform .2s, background .2s;
-    }
-
-    .primary-button:hover {
-      transform: translateY(-2px);
-      background: #fff;
-    }
-
-    .hero-small {
-      color: rgba(255,255,255,.75);
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
-    .hero-index {
-      justify-self: end;
-      align-self: end;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: rgba(255,255,255,.7);
-      font-size: 10px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-    }
-
-    .hero-index::after {
-      content: "";
-      display: block;
-      width: 1px;
-      height: 65px;
-      background: rgba(255,255,255,.55);
-    }
-
-    .hero-bottom {
-      width: min(1320px, calc(100% - 64px));
-      margin: 0 auto;
-      padding: 0 0 28px;
-      display: flex;
-      justify-content: space-between;
-      color: rgba(255,255,255,.68);
-      font-size: 9px;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-
-    /* Вступительный блок */
-
-    .intro-section {
-      padding: 125px 32px 120px;
-    }
-
-    .section-inner {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-    }
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 100px;
-      align-items: start;
-    }
-
-    .section-label {
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    .intro-title {
-      margin: 20px 0;
-      font-family: var(--serif);
-      font-size: clamp(46px, 5vw, 70px);
-      line-height: .98;
-      font-weight: 400;
-      letter-spacing: -.035em;
-    }
-
-    .intro-copy {
-      max-width: 570px;
-      color: #667067;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    .intro-note {
-      margin-top: 35px;
-      padding-top: 19px;
-      border-top: 1px solid var(--line);
-      color: #788076;
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    /* Центральный зелёный блок */
-
-    .visual-section {
-      padding: 0 32px;
-    }
-
-    .visual-image {
-      width: min(1320px, 100%);
-      min-height: 420px;
-      margin: 0 auto;
+    .hero-panel {
       position: relative;
       overflow: hidden;
-      background:
-        radial-gradient(
-          ellipse at 75% 30%,
-          rgba(210, 225, 198, .32),
-          transparent 35%
-        ),
-        radial-gradient(
-          ellipse at 20% 85%,
-          rgba(123, 156, 119, .35),
-          transparent 40%
-        ),
-        linear-gradient(
-          125deg,
-          #82977d 0%,
-          #647f67 50%,
-          #49694f 100%
-        );
-      display: flex;
-      align-items: end;
-      padding: 45px;
-      color: white;
-    }
-
-    .visual-image::before {
-      content: "";
-      position: absolute;
-      width: 380px;
-      height: 380px;
-      right: 12%;
-      top: -150px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 50%;
-      box-shadow:
-        0 0 0 35px rgba(255,255,255,.035),
-        0 0 0 75px rgba(255,255,255,.025);
-    }
-
-    .visual-image p {
-      position: relative;
-      z-index: 1;
-      max-width: 500px;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(36px, 5vw, 61px);
-      line-height: .98;
-    }
-
-    /* Возможности */
-
-    .features-section {
-      padding: 120px 32px 130px;
-    }
-
-    .features-heading {
-      text-align: center;
-      margin-bottom: 62px;
-    }
-
-    .features-heading h2 {
-      margin: 18px 0 0;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(44px, 5vw, 67px);
-      letter-spacing: -.035em;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .feature {
-      padding: 37px 33px 40px;
-      min-height: 205px;
-    }
-
-    .feature + .feature {
-      border-left: 1px solid var(--line);
-    }
-
-    .feature-number {
-      color: #8e9b88;
-      font-family: var(--serif);
-      font-size: 28px;
-    }
-
-    .feature h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 28px;
-      margin: 19px 0 11px;
-    }
-
-    .feature p {
-      margin: 0;
-      max-width: 300px;
-      color: #72796f;
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    /* Нижний продающий экран */
-
-    .final-cta {
-      position: relative;
-      padding: 110px 32px 105px;
-      color: white;
-      text-align: center;
-      background:
-        radial-gradient(
-          ellipse at 50% 0%,
-          rgba(143, 174, 133, .2),
-          transparent 55%
-        ),
-        linear-gradient(
-          125deg,
-          #263f30 0%,
-          #36563d 55%,
-          #496b4b 100%
-        );
-    }
-
-    .final-cta h2 {
-      max-width: 750px;
-      margin: 20px auto 18px;
-      font-family: var(--serif);
-      font-size: clamp(48px, 6vw, 79px);
-      font-weight: 400;
-      letter-spacing: -.035em;
-      line-height: .96;
-    }
-
-    .final-cta p {
-      color: rgba(255,255,255,.76);
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .final-cta .primary-button {
-      margin-top: 25px;
-    }
-
-    footer {
-      min-height: 90px;
-      padding: 25px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      color: #788076;
-      font-size: 9px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    /* =========================
-       ЭКРАН ПОИСКА
-    ========================= */
-
-    .search-page {
-      min-height: 100vh;
-      background:
-        radial-gradient(
-          ellipse at 90% 0%,
-          rgba(164,173,151,.22),
-          transparent 35%
-        ),
-        var(--paper);
-      padding: 0 24px 70px;
-    }
-
-    .search-nav {
-      width: min(1120px, 100%);
-      min-height: 82px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .search-nav .brand {
-      color: var(--ink);
-    }
-
-    .search-nav .brand-mark {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .back-button {
-      border: 0;
-      background: none;
-      color: var(--ink-soft);
-      font-size: 10px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding: 12px 0;
-    }
-
-    .trial-pill {
-      border: 1px solid var(--line);
-      border-radius: 100px;
-      padding: 9px 14px;
-      color: var(--green-dark);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .08em;
-    }
-
-    .search-main {
-      width: min(920px, 100%);
-      margin: 0 auto;
-      padding-top: 76px;
-    }
-
-    .search-heading {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .search-heading h1 {
-      margin: 15px 0 12px;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(48px, 7vw, 76px);
-      letter-spacing: -.04em;
-      line-height: .95;
-    }
-
-    .search-heading p {
-      margin: 0 auto;
-      max-width: 480px;
-      color: #798075;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .search-card {
-      background: rgba(255,254,250,.82);
-      border: 1px solid rgba(57,76,59,.11);
-      border-radius: 5px;
-      padding: clamp(23px, 5vw, 48px);
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #f8faf6, #e0e9df);
       box-shadow: var(--shadow);
     }
 
-    .form-label {
-      display: block;
-      margin: 0 0 11px;
-      color: #536052;
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -65px;
+      top: -55px;
+      border: 1px solid rgba(82,110,89,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 18px rgba(82,110,89,.035),
+                  0 0 0 38px rgba(82,110,89,.025);
+      pointer-events: none;
+    }
+
+    .panel-label {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: .13em;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    .field {
+    .panel-title {
+      position: relative;
+      z-index: 1;
+      margin: 10px 0 8px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 31px;
+      font-weight: 600;
+    }
+
+    .panel-text {
+      position: relative;
+      z-index: 1;
+      max-width: 310px;
+      color: #69766c;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .primary-button {
       width: 100%;
-      height: 58px;
-      padding: 0 17px;
-      border: 1px solid #dfe1d7;
-      border-radius: 2px;
-      outline: none;
-      background: #fbfaf5;
-      color: var(--ink);
+      min-height: 54px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--green);
+      color: white;
       font-size: 13px;
-      transition: border .2s, box-shadow .2s;
+      font-weight: 800;
+      box-shadow: 0 7px 17px rgba(62,87,69,.15);
+      transition: .2s;
     }
 
-    .field:focus {
-      border-color: #83947b;
-      box-shadow: 0 0 0 3px rgba(131,148,123,.12);
+    .primary-button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
-    .field::placeholder {
-      color: #a4a99e;
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 17px;
     }
 
-    .form-group {
-      margin-bottom: 25px;
+    .feature {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.48);
     }
 
-    .form-hint {
-      margin: 9px 0 0;
-      color: #92978d;
+    .feature-icon {
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .feature-title {
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .feature-text {
+      color: var(--muted);
       font-size: 10px;
       line-height: 1.6;
     }
 
-    .upload-box {
-      min-height: 110px;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      gap: 17px;
-      border: 1px dashed #b6c0af;
-      background: #f8f8f1;
-      cursor: pointer;
-      transition: background .2s, border .2s;
+    .footnote {
+      margin-top: 22px;
+      color: #89958b;
+      font-size: 10px;
+      line-height: 1.7;
+      text-align: center;
     }
 
-    .upload-box:hover {
-      background: #f0f2e8;
+    .section-heading {
+      margin-bottom: 7px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 43px;
+      line-height: 1;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .section-description {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .status-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(255,255,255,.6);
+    }
+
+    .status-dot {
+      flex: 0 0 9px;
+      width: 9px;
+      height: 9px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: #9aa79d;
+    }
+
+    .status-dot.good {
+      background: #5f966a;
+      box-shadow: 0 0 0 4px rgba(95,150,106,.12);
+    }
+
+    .status-title {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .form-card {
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #647269;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .field input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      padding: 0 14px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      transition: border .2s;
+    }
+
+    .field input:focus {
       border-color: var(--green);
     }
 
+    .field input::placeholder {
+      color: #a4ada5;
+    }
+
+    .upload-box {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 75px;
+      padding: 13px;
+      border: 1px dashed #b9c9b9;
+      border-radius: 15px;
+      background: #f2f6f0;
+      cursor: pointer;
+    }
+
     .upload-icon {
-      flex: 0 0 48px;
-      width: 48px;
-      height: 48px;
       display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
       place-items: center;
-      border-radius: 50%;
-      background: #e7ebdf;
-      color: var(--green-dark);
-      font-size: 21px;
+      border-radius: 12px;
+      background: #e1eade;
+      font-size: 20px;
     }
 
-    .upload-copy strong {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--ink);
-      font-size: 12px;
+    .upload-title {
+      font-size: 11px;
+      font-weight: 800;
     }
 
-    .upload-copy span {
-      color: #858d81;
-      font-size: 10px;
+    .upload-subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 9px;
       line-height: 1.5;
     }
 
@@ -670,732 +417,600 @@
       display: none;
     }
 
+    .photo-preview-wrap {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .photo-preview-wrap.visible {
+      display: block;
+    }
+
     .photo-preview {
-      width: 58px;
-      height: 58px;
-      flex: 0 0 58px;
+      width: 100px;
+      height: 100px;
+      border: 3px solid white;
+      border-radius: 17px;
       object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid #dce3d6;
+      box-shadow: var(--shadow);
     }
 
-    .search-submit {
-      width: 100%;
-      margin-top: 8px;
-      min-height: 59px;
-      background: var(--green-dark);
-      color: white;
-    }
-
-    .search-submit:hover {
-      background: #405d45;
-    }
-
-    .search-submit:disabled {
-      cursor: wait;
-      opacity: .6;
-      transform: none;
+    .remove-photo {
+      display: block;
+      margin: 8px auto 0;
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-size: 10px;
+      font-weight: 700;
     }
 
     .privacy-note {
-      margin: 19px auto 0;
-      max-width: 580px;
-      color: #8a9085;
-      text-align: center;
-      font-size: 10px;
-      line-height: 1.7;
+      margin-top: 11px;
+      color: #879389;
+      font-size: 9px;
+      line-height: 1.65;
     }
 
-    .status-message {
-      margin-top: 18px;
+    .message {
+      display: none;
+      margin-top: 14px;
       padding: 13px 15px;
-      border: 1px solid #d8dfd3;
-      background: #edf1e9;
-      color: #405b43;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--muted);
       font-size: 11px;
       line-height: 1.6;
+    }
+
+    .message.visible {
+      display: block;
+    }
+
+    .message.error {
+      border-color: #e5c7c7;
+      background: #fff8f8;
+      color: var(--danger);
+    }
+
+    .gate-card {
       display: none;
+      margin-bottom: 16px;
+      padding: 17px;
+      border: 1px solid #d5dfd3;
+      border-radius: 18px;
+      background: #eef4ec;
     }
 
-    .status-message.error {
-      border-color: #e5cfca;
-      background: #f7eeeb;
-      color: #945447;
+    .gate-card.visible {
+      display: block;
     }
 
-    /* =========================
-       РЕЗУЛЬТАТЫ ПОИСКА
-    ========================= */
+    .gate-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .gate-text {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
 
     .result-area {
-      margin-top: 37px;
+      display: none;
+      margin-top: 25px;
     }
 
-    .result-topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 18px;
-      margin-bottom: 23px;
+    .result-area.visible {
+      display: block;
     }
 
-    .result-topline span {
-      color: #7d8579;
-      font-size: 10px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .result-topline strong {
+    .result-heading {
+      margin-bottom: 14px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
       color: var(--green-dark);
-      font-size: 11px;
     }
 
     .report-card {
-      background: var(--white);
-      border: 1px solid rgba(57,76,59,.12);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
       box-shadow: var(--shadow);
-      padding: clamp(22px, 4vw, 37px);
     }
 
     .report-header {
       display: flex;
-      gap: 22px;
       align-items: center;
-      padding-bottom: 25px;
-      border-bottom: 1px solid var(--line);
+      gap: 13px;
+      padding: 17px;
+      background: #e5ede3;
     }
 
-    .report-avatar {
-      flex: 0 0 76px;
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
+    .report-photo {
+      display: none;
+      width: 58px;
+      height: 58px;
+      border: 2px solid white;
+      border-radius: 15px;
       object-fit: cover;
-      display: grid;
-      place-items: center;
-      background: #e8ecdf;
-      color: var(--green-dark);
-      font-family: var(--serif);
-      font-size: 32px;
     }
 
-    .report-eyebrow {
-      color: #829078;
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: .17em;
+    .report-photo.visible {
+      display: block;
     }
 
     .report-name {
-      margin: 6px 0 4px;
-      font-family: var(--serif);
-      font-size: 34px;
-      font-weight: 500;
-      line-height: 1;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      line-height: 1.05;
+      font-weight: 700;
+      overflow-wrap: anywhere;
     }
 
     .report-city {
-      color: #899087;
-      font-size: 11px;
-    }
-
-    .report-summary {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .summary-count {
-      font-family: var(--serif);
-      color: var(--green-dark);
-      font-size: 47px;
-      line-height: 1;
-    }
-
-    .summary-label {
-      color: #778073;
+      margin-top: 5px;
+      color: var(--muted);
       font-size: 10px;
-      line-height: 1.6;
     }
 
-    .sources-heading {
-      margin: 28px 0 15px;
-      color: #657160;
+    .report-body {
+      padding: 16px;
+    }
+
+    .result-notice {
+      margin-bottom: 13px;
+      color: var(--muted);
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    .source-item {
-      display: block;
-      padding: 17px 0;
-      border-bottom: 1px solid #eceee7;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .source-item:last-child {
-      border-bottom: 0;
-    }
-
-    .source-item:hover .source-title {
-      color: var(--green);
-    }
-
-    .source-title {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: color .2s;
-    }
-
-    .source-description {
-      display: block;
-      color: #81887d;
-      font-size: 11px;
       line-height: 1.7;
     }
 
-    .source-url {
-      display: block;
+    .result-item {
+      margin-top: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .result-item a {
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .result-item a:hover {
+      text-decoration: underline;
+    }
+
+    .result-content {
       margin-top: 8px;
-      color: #8a9a82;
+      color: #748076;
+      font-size: 10px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .result-source {
+      margin-top: 8px;
+      color: #99a49b;
       font-size: 9px;
       overflow-wrap: anywhere;
     }
 
-    .no-results {
-      padding: 24px;
-      background: #f5f6ef;
-      color: #737d70;
-      font-size: 12px;
-      line-height: 1.8;
+    .empty-result {
+      padding: 20px;
+      border: 1px dashed var(--line);
+      border-radius: 15px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
     }
 
-    .report-disclaimer {
-      margin-top: 22px;
-      padding: 15px 17px;
-      background: #f1f3eb;
-      color: #737d70;
+    .loader {
+      display: none;
+      margin-top: 16px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+      color: var(--green-dark);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .loader.visible {
+      display: block;
+    }
+
+    .spinner {
+      width: 23px;
+      height: 23px;
+      margin: 0 auto 10px;
+      border: 2px solid #dce7da;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .back-button {
+      display: none;
+    }
+
+    .back-button.visible {
+      display: inline-block;
+    }
+
+    .subscription-info {
+      margin-top: 19px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.5);
+    }
+
+    .subscription-info h3 {
+      margin: 0 0 7px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      font-weight: 600;
+    }
+
+    .subscription-info p {
+      margin: 0;
+      color: var(--muted);
       font-size: 10px;
       line-height: 1.7;
     }
 
-    .retry-button {
-      display: block;
-      margin: 25px auto 0;
-      background: transparent;
-      border: 1px solid #b7c1b0;
-      color: var(--green-dark);
-      min-height: 46px;
-      padding: 0 22px;
-      font-size: 10px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .retry-button:hover {
-      background: #e9eee4;
-    }
-
-    .search-footer {
-      width: min(920px, 100%);
-      margin: 55px auto 0;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      color: #92978d;
+    .bottom-note {
+      margin: 30px 0 8px;
+      color: #97a198;
       font-size: 9px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      line-height: 1.7;
+      text-align: center;
     }
 
-    /* =========================
-       МОБИЛЬНАЯ ВЕРСИЯ
-    ========================= */
-
-    @media (max-width: 760px) {
-      .hero {
-        min-height: 760px;
-        min-height: 92svh;
+    @media (max-width: 360px) {
+      .app {
+        padding-left: 13px;
+        padding-right: 13px;
       }
 
-      .nav {
-        width: calc(100% - 40px);
-        height: 74px;
+      .brand {
+        font-size: 30px;
       }
 
-      .nav-note {
-        font-size: 8px;
-        letter-spacing: .12em;
-      }
-
-      .hero-content {
-        width: calc(100% - 40px);
-        display: block;
-        padding: 95px 0 65px;
-      }
-
-      .hero h1 {
-        font-size: clamp(65px, 17vw, 93px);
-        margin-top: 25px;
-      }
-
-      .hero-description {
-        max-width: 350px;
-        font-size: 12px;
-      }
-
-      .hero-index {
-        display: none;
-      }
-
-      .hero-bottom {
-        width: calc(100% - 40px);
-        font-size: 8px;
-        letter-spacing: .1em;
-      }
-
-      .intro-section {
-        padding: 85px 23px;
-      }
-
-      .intro-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .intro-title {
-        font-size: 57px;
-      }
-
-      .visual-section {
-        padding: 0 15px;
-      }
-
-      .visual-image {
-        min-height: 350px;
-        padding: 26px;
-      }
-
-      .features-section {
-        padding: 85px 23px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature {
-        min-height: 0;
-        padding: 27px 8px;
-      }
-
-      .feature + .feature {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .final-cta {
-        padding: 85px 23px;
-      }
-
-      footer {
-        padding: 25px 20px;
-        font-size: 8px;
-      }
-
-      .search-page {
-        padding: 0 16px 45px;
-      }
-
-      .search-nav {
-        min-height: 72px;
-      }
-
-      .search-main {
-        padding-top: 52px;
-      }
-
-      .search-heading {
-        margin-bottom: 29px;
-      }
-
-      .search-heading h1 {
-        font-size: 57px;
-      }
-
-      .search-card {
-        padding: 23px 18px;
-      }
-
-      .report-header {
-        gap: 15px;
-      }
-
-      .report-avatar {
-        width: 62px;
-        height: 62px;
-        flex-basis: 62px;
-      }
-
-      .report-name {
-        font-size: 27px;
-      }
-
-      .search-footer {
-        font-size: 8px;
-        gap: 12px;
-      }
-    }
-
-    @media (max-width: 390px) {
-      .hero-actions {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 13px;
-      }
-
-      .trial-pill {
-        font-size: 9px;
+      .small-button,
+      .subscribe-button {
         padding: 8px 10px;
-      }
-
-      .back-button {
-        font-size: 9px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+        font-size: 10px;
       }
     }
   </style>
 </head>
 
 <body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">TRACE</div>
+        <div class="brand-note">Open source search</div>
+      </div>
 
-  <!-- ПРОДАЮЩАЯ СТРАНИЦА -->
+      <div class="top-actions">
+        <span id="trialTime" class="small-button">Проверка доступа…</span>
+        <button id="subscribeBtn" class="subscribe-button" type="button">
+          30 ⭐ / месяц
+        </button>
+        <button id="backBtn" class="small-button back-button" type="button">
+          Назад
+        </button>
+      </div>
+    </header>
 
-  <main id="landing" class="page landing">
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <section id="landing" class="page active">
+      <div class="hero">
+        <div class="eyebrow">Информация из открытых источников</div>
+        <h1>Найди.<br>Изучи.<br>Проверь.</h1>
 
-    <section class="hero">
-      <nav class="nav">
-        <div class="brand">
-          <span class="brand-mark">T</span>
-          <span>TRACE</span>
+        <p class="hero-description">
+          TRACE помогает искать публичные упоминания в интернете
+          по имени и городу и собирать найденные открытые страницы
+          в одном отчёте.
+        </p>
+
+        <div class="hero-panel">
+          <div class="panel-label">TRACE SEARCH</div>
+          <div class="panel-title">Начни поиск</div>
+          <div class="panel-text">
+            Укажи имя и, при необходимости, город.
+            TRACE проверит доступные публичные веб-страницы.
+          </div>
+
+          <button id="startBtn" class="primary-button" type="button">
+            Начать работу
+          </button>
         </div>
-        <div class="nav-note">Digital presence research</div>
-      </nav>
 
-      <div class="hero-content">
-        <div>
-          <div class="eyebrow">Ваш цифровой след</div>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">⌕</div>
+            <div class="feature-title">Веб-поиск</div>
+            <div class="feature-text">
+              Публичные страницы и упоминания в интернете.
+            </div>
+          </div>
 
-          <h1>
-            Увидеть<br>
-            больше.<br>
-            <em>Понять глубже.</em>
-          </h1>
+          <div class="feature">
+            <div class="feature-icon">▤</div>
+            <div class="feature-title">Один отчёт</div>
+            <div class="feature-text">
+              Заголовки, описания и ссылки на найденные источники.
+            </div>
+          </div>
 
-          <p class="hero-description">
-            Исследуйте открытую информацию, которая уже опубликована в интернете.
-            Соберите публичные упоминания в одном удобном отчёте.
-          </p>
+          <div class="feature">
+            <div class="feature-icon">◷</div>
+            <div class="feature-title">Пробный доступ</div>
+            <div class="feature-text">
+              72 часа после первого запуска.
+            </div>
+          </div>
 
-          <div class="hero-actions">
-            <button id="startBtn" class="primary-button" type="button">
-              Начать — 3 дня бесплатно
-            </button>
-            <div class="hero-small">
-              Первые 72 часа бесплатно<br>
-              Без повторного запуска пробного периода
+          <div class="feature">
+            <div class="feature-icon">✦</div>
+            <div class="feature-title">Подписка</div>
+            <div class="feature-text">
+              30 Stars за 30 дней доступа.
             </div>
           </div>
         </div>
 
-        <div class="hero-index">Explore your digital presence</div>
-      </div>
+        <div class="subscription-info">
+          <h3>TRACE Premium</h3>
+          <p>
+            После завершения пробного доступа можно оформить
+            ежемесячную подписку за 30 ⭐ через Telegram.
+            Продление выполняется по правилам подписки Telegram.
+          </p>
+        </div>
 
-      <div class="hero-bottom">
-        <span>TRACE / 2026</span>
-        <span>Открытые источники · Один отчёт</span>
+        <div class="footnote">
+          TRACE показывает результаты поиска по открытым веб-источникам.
+          Совпадение имени или города не подтверждает личность человека.
+        </div>
       </div>
     </section>
 
-    <section class="intro-section">
-      <div class="section-inner intro-grid">
+    <!-- СТРАНИЦА ПОИСКА -->
+    <section id="searchPage" class="page">
+      <div class="eyebrow">TRACE / SEARCH</div>
+      <h2 class="section-heading">Новый поиск</h2>
+      <p class="section-description">
+        Введи имя и фамилию. Город поможет уточнить поисковый запрос.
+      </p>
+
+      <div class="status-card">
+        <span id="accessDot" class="status-dot"></span>
         <div>
-          <div class="section-label">01 / Идея</div>
-          <h2 class="intro-title">
-            Интернет<br>
-            оставляет<br>
-            следы.
-          </h2>
-        </div>
-
-        <div>
-          <p class="intro-copy">
-            Публичные страницы, публикации и упоминания могут находиться
-            на разных сайтах. TRACE помогает искать такие материалы
-            по введённому имени и дополнительному контексту.
-          </p>
-
-          <p class="intro-copy">
-            Результаты представлены со ссылками на исходные страницы,
-            чтобы вы могли самостоятельно открыть источник и оценить
-            найденную информацию.
-          </p>
-
-          <div class="intro-note">
-            Только общедоступные веб-источники
+          <div id="accessTitle" class="status-title">
+            Проверяем доступ
+          </div>
+          <div id="accessSubtitle" class="status-subtitle">
+            Получаем информацию о пробном периоде и подписке.
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="visual-section">
-      <div class="visual-image">
-        <p>Внимание к деталям меняет перспективу.</p>
-      </div>
-    </section>
-
-    <section class="features-section">
-      <div class="section-inner">
-        <div class="features-heading">
-          <div class="section-label">02 / Возможности</div>
-          <h2>Простота исследования</h2>
+      <div id="gateCard" class="gate-card">
+        <div class="gate-title">Доступ закончился</div>
+        <div class="gate-text">
+          Для продолжения поиска оформи подписку TRACE за 30 ⭐ в месяц.
         </div>
-
-        <div class="features-grid">
-          <article class="feature">
-            <div class="feature-number">01</div>
-            <h3>Открытый поиск</h3>
-            <p>
-              Поиск публичных страниц и упоминаний в доступной части интернета.
-            </p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-number">02</div>
-            <h3>Источники рядом</h3>
-            <p>
-              Результаты сопровождаются ссылками, чтобы можно было проверить
-              информацию самостоятельно.
-            </p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-number">03</div>
-            <h3>Единый отчёт</h3>
-            <p>
-              Найденные материалы собраны в одной аккуратной карточке
-              с удобной структурой.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="final-cta">
-      <div class="section-label" style="color:#d5dfcc;">03 / Начать</div>
-      <h2>Посмотрите на цифровой след по-новому.</h2>
-      <p>
-        Начните с открытого поиска по имени и дополнительному контексту.
-      </p>
-      <button id="startBtnBottom" class="primary-button" type="button">
-        Попробовать бесплатно
-      </button>
-    </section>
-
-    <footer>
-      <span>© TRACE</span>
-      <span>Public web research</span>
-    </footer>
-  </main>
-
-
-  <!-- ЭКРАН ПОИСКА -->
-
-  <main id="searchPage" class="page search-page hidden">
-
-    <nav class="search-nav">
-      <div class="brand">
-        <span class="brand-mark">T</span>
-        <span>TRACE</span>
-      </div>
-
-      <div style="display:flex; align-items:center; gap:17px;">
-        <div id="trialTime" class="trial-pill">Пробный период: 72 часа</div>
-        <button id="backBtn" class="back-button" type="button">
-          На главную
+        <button id="gateSubscribeBtn" class="primary-button" type="button">
+          Оформить подписку · 30 ⭐
         </button>
       </div>
-    </nav>
 
-    <section class="search-main">
-      <header class="search-heading">
-        <div class="section-label">TRACE / Research</div>
-        <h1>Начнём поиск.</h1>
-        <p>
-          Введите имя и, при необходимости, город.
-          TRACE найдёт доступные публичные страницы и упоминания.
-        </p>
-      </header>
+      <div class="form-card">
+        <form id="searchForm">
+          <div class="field">
+            <label for="fullName">Имя и фамилия</label>
+            <input
+              id="fullName"
+              name="full_name"
+              type="text"
+              placeholder="Например, Иван Иванов"
+              autocomplete="off"
+              required
+              maxlength="120"
+            >
+          </div>
 
-      <form id="searchForm" class="search-card">
+          <div class="field">
+            <label for="city">Город (необязательно)</label>
+            <input
+              id="city"
+              name="city"
+              type="text"
+              placeholder="Например, Москва"
+              autocomplete="off"
+              maxlength="100"
+            >
+          </div>
 
-        <div class="form-group">
-          <label class="form-label" for="fullName">Имя и фамилия</label>
-          <input
-            id="fullName"
-            class="field"
-            type="text"
-            placeholder="Например, Иван Иванов"
-            autocomplete="name"
-            required
-          >
-          <p class="form-hint">
-            Укажите имя и фамилию для более точного поиска.
-          </p>
+          <div class="field">
+            <label>Фотография для карточки отчёта</label>
+
+            <label id="uploadBox" class="upload-box" for="photoInput">
+              <div class="upload-icon">＋</div>
+              <div>
+                <div class="upload-title">Добавить фотографию</div>
+                <div class="upload-subtitle">
+                  Изображение останется на устройстве и будет
+                  использоваться только для визуального оформления отчёта.
+                </div>
+              </div>
+            </label>
+
+            <input
+              id="photoInput"
+              type="file"
+              accept="image/*"
+            >
+
+            <div id="photoPreviewWrap" class="photo-preview-wrap">
+              <img id="photoPreview" class="photo-preview" alt="Предпросмотр">
+              <button id="removePhotoBtn" class="remove-photo" type="button">
+                Удалить фотографию
+              </button>
+            </div>
+
+            <div class="privacy-note">
+              TRACE не использует фотографию для распознавания лиц,
+              поиска похожих лиц или установления личности.
+            </div>
+          </div>
+
+          <button id="searchBtn" class="primary-button" type="submit">
+            Найти публичные упоминания
+          </button>
+        </form>
+
+        <div id="searchStatus" class="message"></div>
+
+        <div id="searchLoader" class="loader">
+          <div class="spinner"></div>
+          Ищем публичные страницы…
         </div>
+      </div>
 
-        <div class="form-group">
-          <label class="form-label" for="city">Город</label>
-          <input
-            id="city"
-            class="field"
-            type="text"
-            placeholder="Например, Москва"
-            autocomplete="address-level2"
-          >
-          <p class="form-hint">
-            Необязательное поле. Может помочь сузить результаты.
-          </p>
+      <div id="resultArea" class="result-area">
+        <div class="result-heading">Результат поиска</div>
+
+        <div class="report-card">
+          <div class="report-header">
+            <img id="reportPhoto" class="report-photo" alt="Фото отчёта">
+            <div>
+              <div id="reportName" class="report-name">Результат поиска</div>
+              <div id="reportCity" class="report-city"></div>
+            </div>
+          </div>
+
+          <div class="report-body">
+            <div id="resultNotice" class="result-notice"></div>
+            <div id="resultList"></div>
+          </div>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label class="form-label">Фотография для оформления отчёта</label>
-
-          <label id="uploadBox" class="upload-box" for="photoInput">
-            <span class="upload-icon">＋</span>
-            <span class="upload-copy">
-              <strong id="uploadTitle">Добавить фотографию</strong>
-              <span id="uploadDescription">
-                Нажмите, чтобы выбрать изображение с устройства
-              </span>
-            </span>
-          </label>
-
-          <input
-            id="photoInput"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-          >
-
-          <p class="form-hint">
-            Фото остаётся на устройстве: оно не отправляется на сервер
-            и не используется для распознавания лиц или установления личности.
-          </p>
-        </div>
-
-        <button id="searchBtn" class="primary-button search-submit" type="submit">
-          Найти публичные упоминания
-        </button>
-
-        <div id="searchStatus" class="status-message" role="status"></div>
-
-        <p class="privacy-note">
-          Поиск выполняется по открытым веб-страницам. Совпадение имени
-          или города само по себе не подтверждает, что найденная страница
-          принадлежит конкретному человеку.
-        </p>
-      </form>
-
-      <section id="resultArea" class="result-area hidden">
-        <!-- Результаты формируются JavaScript -->
-      </section>
+      <div class="bottom-note">
+        Публичные совпадения не доказывают, что страницы относятся
+        к одному и тому же человеку. Проверяй источники самостоятельно.
+      </div>
     </section>
-
-    <footer class="search-footer">
-      <span>TRACE / Research</span>
-      <span>Открытые веб-источники</span>
-    </footer>
   </main>
-
 
   <script>
-    /* =====================================
-       TRACE — ПОДКЛЮЧЕНИЕ К SUPABASE
-    ====================================== */
+    "use strict";
+
+    // ==========================================
+    // НАСТРОЙКИ SUPABASE
+    // ==========================================
 
     const SUPABASE_URL = "https://lsvljraammjrgsewuver.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
-    const API_URL = SUPABASE_URL + "/functions/v1/quick-service";
 
-    const tg = window.Telegram?.WebApp;
+    const SUPABASE_ANON_KEY =
+      "sb_publishable__kjSwsu1ye00NlsbV711sg_yQxxWheA";
+
+    const API_URL =
+      SUPABASE_URL + "/functions/v1/quick-service";
+
+    // Цена отображается в интерфейсе.
+    // Реальная цена invoice задаётся также в index.ts.
+    const SUBSCRIPTION_PRICE = 30;
+
+    const tg = window.Telegram?.WebApp || null;
 
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-
-    /* =====================================
-       DOM
-    ====================================== */
+    // ==========================================
+    // ЭЛЕМЕНТЫ СТРАНИЦЫ
+    // ==========================================
 
     const landing = document.getElementById("landing");
     const searchPage = document.getElementById("searchPage");
 
     const startBtn = document.getElementById("startBtn");
-    const startBtnBottom = document.getElementById("startBtnBottom");
     const backBtn = document.getElementById("backBtn");
-
     const trialTime = document.getElementById("trialTime");
+
+    const subscribeBtn = document.getElementById("subscribeBtn");
+    const gateSubscribeBtn = document.getElementById("gateSubscribeBtn");
 
     const searchForm = document.getElementById("searchForm");
     const fullNameInput = document.getElementById("fullName");
     const cityInput = document.getElementById("city");
-    const photoInput = document.getElementById("photoInput");
 
-    const uploadBox = document.getElementById("uploadBox");
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const photoPreviewWrap = document.getElementById("photoPreviewWrap");
+    const removePhotoBtn = document.getElementById("removePhotoBtn");
 
     const searchBtn = document.getElementById("searchBtn");
     const searchStatus = document.getElementById("searchStatus");
+    const searchLoader = document.getElementById("searchLoader");
+
+    const accessDot = document.getElementById("accessDot");
+    const accessTitle = document.getElementById("accessTitle");
+    const accessSubtitle = document.getElementById("accessSubtitle");
+    const gateCard = document.getElementById("gateCard");
+
     const resultArea = document.getElementById("resultArea");
+    const resultList = document.getElementById("resultList");
+    const resultNotice = document.getElementById("resultNotice");
+    const reportName = document.getElementById("reportName");
+    const reportCity = document.getElementById("reportCity");
+    const reportPhoto = document.getElementById("reportPhoto");
 
+    // ==========================================
+    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // ==========================================
 
-    /* =====================================
-       СОСТОЯНИЕ
-    ====================================== */
+    let currentAccess = {
+      active: false,
+      source: "none",
+      expiresAt: null
+    };
 
     let selectedPhotoUrl = null;
-    let trialExpiresAt = null;
-    let countdownInterval = null;
-    let searchInProgress = false;
+    let isSearching = false;
+    let isPurchasing = false;
 
-
-    /* =====================================
-       API
-    ====================================== */
+    // ==========================================
+    // API SUPABASE
+    // ==========================================
 
     async function api(payload) {
-      const data = {
-        ...payload,
-        initData: tg?.initData || ""
-      };
+      const initData = tg?.initData || "";
 
       const response = await fetch(API_URL, {
         method: "POST",
@@ -1403,7 +1018,10 @@
           "Content-Type": "application/json",
           "apikey": SUPABASE_ANON_KEY
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify({
+          ...payload,
+          initData
+        })
       });
 
       let result;
@@ -1418,207 +1036,269 @@
         throw new Error(
           result.message ||
           result.error ||
-          "Ошибка сервера. Попробуйте ещё раз."
+          "Ошибка при обращении к серверу."
         );
       }
 
       return result;
     }
 
-
-    /* =====================================
-       ПОМОЩНИКИ
-    ====================================== */
+    // ==========================================
+    // ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+    // ==========================================
 
     function showLanding() {
-      landing.classList.remove("hidden");
-      searchPage.classList.add("hidden");
+      landing.classList.add("active");
+      searchPage.classList.remove("active");
+      backBtn.classList.remove("visible");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showSearchPage() {
-      landing.classList.add("hidden");
-      searchPage.classList.remove("hidden");
+    function showSearch() {
+      landing.classList.remove("active");
+      searchPage.classList.add("active");
+      backBtn.classList.add("visible");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showStatus(message, isError = false) {
-      searchStatus.textContent = message;
-      searchStatus.classList.toggle("error", isError);
-      searchStatus.style.display = "block";
+    backBtn.addEventListener("click", showLanding);
+
+    // ==========================================
+    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+    // ==========================================
+
+    function delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    function hideStatus() {
-      searchStatus.textContent = "";
-      searchStatus.style.display = "none";
-      searchStatus.classList.remove("error");
+    function formatDate(value) {
+      if (!value) return "";
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return "";
+      }
+
+      return date.toLocaleString("ru-RU", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
     }
 
-    function formatRemaining(ms) {
-      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
-      const hours = Math.floor(totalSeconds / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      return `${hours} ч ${String(minutes).padStart(2, "0")} мин`;
+    function showMessage(element, message, isError = false) {
+      element.textContent = message;
+      element.classList.add("visible");
+      element.classList.toggle("error", isError);
     }
 
+    function hideMessage(element) {
+      element.textContent = "";
+      element.classList.remove("visible", "error");
+    }
 
-    /* =====================================
-       ТАЙМЕР ПРОБНОГО ПЕРИОДА
-    ====================================== */
+    function setSearchLoading(loading) {
+      isSearching = loading;
+      searchBtn.disabled = loading || !currentAccess.active;
+      searchLoader.classList.toggle("visible", loading);
 
-    function updateTrialDisplay() {
-      if (!trialExpiresAt) return;
+      searchBtn.textContent = loading
+        ? "Выполняется поиск…"
+        : "Найти публичные упоминания";
+    }
 
-      const remaining = trialExpiresAt - Date.now();
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(value);
 
-      if (remaining <= 0) {
-        trialTime.textContent = "Пробный период завершён";
-        clearInterval(countdownInterval);
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          return null;
+        }
+
+        return url.href;
+      } catch {
+        return null;
+      }
+    }
+
+    // ==========================================
+    // ПРОВЕРКА ПОДПИСКИ И ПРОБНОГО ДОСТУПА
+    // ==========================================
+
+    function normalizeAccess(result) {
+      const access = result.access || result.status || {};
+      const trial = result.trial || {};
+
+      const active =
+        typeof access.active === "boolean"
+          ? access.active
+          : typeof trial.active === "boolean"
+            ? trial.active
+            : typeof result.active === "boolean"
+              ? result.active
+              : false;
+
+      const source =
+        access.source ||
+        trial.source ||
+        result.source ||
+        (active ? "trial" : "none");
+
+      const expiresAt =
+        access.expires_at ||
+        access.expiresAt ||
+        trial.expires_at ||
+        trial.trial_expires_at ||
+        result.expires_at ||
+        null;
+
+      return {
+        active,
+        source,
+        expiresAt
+      };
+    }
+
+    function updateAccessUI() {
+      const active = currentAccess.active;
+      const isSubscription =
+        active && currentAccess.source === "subscription";
+
+      accessDot.classList.toggle("good", active);
+
+      if (active) {
+        accessTitle.textContent = isSubscription
+          ? "Подписка TRACE активна"
+          : "Пробный доступ активен";
+
+        accessSubtitle.textContent = currentAccess.expiresAt
+          ? "Доступ до: " + formatDate(currentAccess.expiresAt)
+          : "Доступ к поиску открыт.";
+
+        trialTime.textContent = isSubscription
+          ? "Premium активен"
+          : "Пробный доступ активен";
+
+        gateCard.classList.remove("visible");
+      } else {
+        accessTitle.textContent = "Нет активного доступа";
+        accessSubtitle.textContent =
+          "Оформи подписку, чтобы продолжить поиск.";
+
+        trialTime.textContent = "Доступ не активен";
+
+        gateCard.classList.add("visible");
+      }
+
+      searchBtn.disabled = !active || isSearching;
+
+      if (isSubscription) {
+        subscribeBtn.textContent = "Подписка активна";
+        subscribeBtn.disabled = true;
+      } else {
+        subscribeBtn.textContent =
+          SUBSCRIPTION_PRICE + " ⭐ / месяц";
+        subscribeBtn.disabled = false;
+      }
+    }
+
+    async function refreshAccessStatus() {
+      const result = await api({
+        action: "get_status"
+      });
+
+      currentAccess = normalizeAccess(result);
+      updateAccessUI();
+
+      return currentAccess;
+    }
+
+    async function loadTrialStatus() {
+      if (!tg?.initData) {
+        trialTime.textContent = "Открой в Telegram";
+        accessTitle.textContent = "Открой TRACE через Telegram";
+        accessSubtitle.textContent =
+          "Для проверки доступа необходимо запустить Mini App через бота.";
         return;
       }
 
-      trialTime.textContent = "Осталось: " + formatRemaining(remaining);
-    }
-
-    function setTrialData(trial) {
-      if (!trial || typeof trial !== "object") return;
-
-      if (trial.expires_at) {
-        const timestamp = new Date(trial.expires_at).getTime();
-
-        if (Number.isFinite(timestamp)) {
-          trialExpiresAt = timestamp;
-          updateTrialDisplay();
-
-          if (countdownInterval) {
-            clearInterval(countdownInterval);
-          }
-
-          countdownInterval = setInterval(updateTrialDisplay, 1000);
-        }
-      } else if (typeof trial.remaining_ms === "number") {
-        trialExpiresAt = Date.now() + trial.remaining_ms;
-        updateTrialDisplay();
-
-        if (countdownInterval) {
-          clearInterval(countdownInterval);
-        }
-
-        countdownInterval = setInterval(updateTrialDisplay, 1000);
+      try {
+        await refreshAccessStatus();
+      } catch (error) {
+        trialTime.textContent = "Ошибка проверки";
+        accessTitle.textContent = "Не удалось проверить доступ";
+        accessSubtitle.textContent = error.message;
       }
     }
 
-
-    /* =====================================
-       ПРОВЕРКА TELEGRAM
-    ====================================== */
-
-    function checkTelegram() {
-      if (!tg || !tg.initData) {
-        throw new Error(
-          "Откройте TRACE через Telegram-бота. Авторизация Telegram не найдена."
-        );
-      }
-    }
-
-
-    /* =====================================
-       ЗАПУСК ПРОБНОГО ПЕРИОДА
-    ====================================== */
+    // ==========================================
+    // ЗАПУСК ПРОБНОГО ПЕРИОДА
+    // ==========================================
 
     async function startTrial() {
+      startBtn.disabled = true;
+      startBtn.textContent = "Подключаем TRACE…";
+
       try {
-        checkTelegram();
+        if (!tg?.initData) {
+          throw new Error(
+            "Открой приложение через Telegram-бота, а не в обычном браузере."
+          );
+        }
 
-        startBtn.disabled = true;
-        startBtnBottom.disabled = true;
-
-        startBtn.textContent = "Подключение...";
-        startBtnBottom.textContent = "Подключение...";
-
-        const result = await api({
+        await api({
           action: "start_trial"
         });
 
-        const trial = result.trial || result.status || null;
-
-        if (trial) {
-          setTrialData(trial);
-        }
-
-        showSearchPage();
+        await refreshAccessStatus();
+        showSearch();
 
       } catch (error) {
-        alert(error.message || "Не удалось запустить пробный период.");
+        alert(error.message || "Не удалось запустить TRACE.");
       } finally {
         startBtn.disabled = false;
-        startBtnBottom.disabled = false;
-
-        startBtn.textContent = "Начать — 3 дня бесплатно";
-        startBtnBottom.textContent = "Попробовать бесплатно";
+        startBtn.textContent = "Начать работу";
       }
     }
 
     startBtn.addEventListener("click", startTrial);
-    startBtnBottom.addEventListener("click", startTrial);
 
-    backBtn.addEventListener("click", showLanding);
+    // ==========================================
+    // ФОТОГРАФИЯ: ТОЛЬКО ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР
+    // ==========================================
 
-
-    /* =====================================
-       ПРОВЕРКА СТАТУСА ПРИ ОТКРЫТИИ
-    ====================================== */
-
-    async function loadTrialStatus() {
-      if (!tg?.initData) return;
-
-      try {
-        const result = await api({
-          action: "get_status"
-        });
-
-        const trial = result.trial || result.status || null;
-
-        if (trial) {
-          setTrialData(trial);
-        }
-
-      } catch (error) {
-        console.log("Статус пробного периода:", error.message);
+    function clearPhoto() {
+      if (selectedPhotoUrl) {
+        URL.revokeObjectURL(selectedPhotoUrl);
+        selectedPhotoUrl = null;
       }
+
+      photoInput.value = "";
+      photoPreview.removeAttribute("src");
+      photoPreviewWrap.classList.remove("visible");
+      reportPhoto.removeAttribute("src");
+      reportPhoto.classList.remove("visible");
     }
-
-
-    /* =====================================
-       ЗАГРУЗКА ФОТО — ТОЛЬКО ЛОКАЛЬНО
-    ====================================== */
 
     photoInput.addEventListener("change", () => {
       const file = photoInput.files?.[0];
 
       if (!file) return;
 
-      const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-      ];
-
-      if (!allowedTypes.includes(file.type)) {
-        showStatus("Выберите изображение JPG, PNG или WebP.", true);
-        photoInput.value = "";
+      if (!file.type.startsWith("image/")) {
+        alert("Выбери файл изображения.");
+        clearPhoto();
         return;
       }
 
       if (file.size > 8 * 1024 * 1024) {
-        showStatus("Размер изображения не должен превышать 8 МБ.", true);
-        photoInput.value = "";
+        alert("Размер изображения не должен превышать 8 МБ.");
+        clearPhoto();
         return;
       }
-
-      hideStatus();
 
       if (selectedPhotoUrl) {
         URL.revokeObjectURL(selectedPhotoUrl);
@@ -1626,279 +1306,359 @@
 
       selectedPhotoUrl = URL.createObjectURL(file);
 
-      uploadBox.innerHTML = "";
-
-      const image = document.createElement("img");
-      image.className = "photo-preview";
-      image.src = selectedPhotoUrl;
-      image.alt = "Выбранное изображение";
-
-      const copy = document.createElement("span");
-      copy.className = "upload-copy";
-
-      const title = document.createElement("strong");
-      title.textContent = file.name;
-
-      const description = document.createElement("span");
-      description.textContent = "Изображение выбрано. Нажмите, чтобы заменить.";
-
-      copy.append(title, description);
-      uploadBox.append(image, copy);
+      photoPreview.src = selectedPhotoUrl;
+      photoPreviewWrap.classList.add("visible");
     });
 
+    removePhotoBtn.addEventListener("click", clearPhoto);
 
-    /* =====================================
-       БЕЗОПАСНОЕ СОЗДАНИЕ ЭЛЕМЕНТОВ
-    ====================================== */
+    // ==========================================
+    // ПОИСК В ОТКРЫТЫХ ИСТОЧНИКАХ
+    // ==========================================
 
-    function createElement(tag, className, text) {
-      const element = document.createElement(tag);
+    function renderResults(data, fullName, city) {
+      resultList.replaceChildren();
 
-      if (className) {
-        element.className = className;
+      reportName.textContent = fullName;
+      reportCity.textContent = city
+        ? "Город: " + city
+        : "Город не указан";
+
+      if (selectedPhotoUrl) {
+        reportPhoto.src = selectedPhotoUrl;
+        reportPhoto.classList.add("visible");
+      } else {
+        reportPhoto.removeAttribute("src");
+        reportPhoto.classList.remove("visible");
       }
 
-      if (text !== undefined && text !== null) {
-        element.textContent = String(text);
-      }
-
-      return element;
-    }
-
-    function validHttpUrl(value) {
-      try {
-        const url = new URL(value);
-
-        if (url.protocol === "https:" || url.protocol === "http:") {
-          return url.href;
-        }
-
-        return null;
-      } catch {
-        return null;
-      }
-    }
-
-
-    /* =====================================
-       ОТОБРАЖЕНИЕ РЕЗУЛЬТАТОВ
-    ====================================== */
-
-    function renderResults(data, searchedName, searchedCity) {
-      resultArea.innerHTML = "";
-      resultArea.classList.remove("hidden");
+      resultNotice.textContent =
+        data.notice ||
+        "Ниже приведены публичные веб-страницы, найденные по поисковому запросу. Совпадения не подтверждают личность.";
 
       const results = Array.isArray(data.results)
         ? data.results
         : [];
 
-      const topline = createElement("div", "result-topline");
-
-      topline.append(
-        createElement("span", "", "TRACE / Report"),
-        createElement(
-          "strong",
-          "",
-          `${results.length} ${results.length === 1 ? "источник" : "результатов"}`
-        )
-      );
-
-      const report = createElement("div", "report-card");
-
-      const header = createElement("div", "report-header");
-
-      let avatar;
-
-      if (selectedPhotoUrl) {
-        avatar = document.createElement("img");
-        avatar.className = "report-avatar";
-        avatar.src = selectedPhotoUrl;
-        avatar.alt = "Выбранное пользователем фото";
-      } else {
-        avatar = createElement(
-          "div",
-          "report-avatar",
-          searchedName.trim().charAt(0).toUpperCase()
-        );
-      }
-
-      const identity = createElement("div", "");
-
-      identity.append(
-        createElement("div", "report-eyebrow", "Поисковый запрос"),
-        createElement("h2", "report-name", searchedName),
-        createElement(
-          "div",
-          "report-city",
-          searchedCity ? searchedCity : "Город не указан"
-        )
-      );
-
-      header.append(avatar, identity);
-
-      const summary = createElement("div", "report-summary");
-
-      summary.append(
-        createElement("div", "summary-count", results.length),
-        createElement(
-          "div",
-          "summary-label",
-          "публичных результатов найдено в открытых веб-источниках"
-        )
-      );
-
-      report.append(header, summary);
-
-      report.append(
-        createElement("h3", "sources-heading", "Найденные публичные страницы")
-      );
-
       if (results.length === 0) {
-        report.append(
-          createElement(
-            "div",
-            "no-results",
-            "По этому запросу не найдено подходящих публичных страниц. Попробуйте проверить написание имени или добавить город."
-          )
-        );
+        const empty = document.createElement("div");
+        empty.className = "empty-result";
+        empty.textContent =
+          "По этому запросу не найдено подходящих публичных страниц. Попробуй проверить написание имени или уточнить город.";
+        resultList.appendChild(empty);
       } else {
-        results.forEach((item) => {
-          const safeUrl = validHttpUrl(item.url);
-
-          if (!safeUrl) return;
+        results.forEach((item, index) => {
+          const card = document.createElement("article");
+          card.className = "result-item";
 
           const link = document.createElement("a");
-          link.className = "source-item";
-          link.href = safeUrl;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
+          const safeUrl = safeHttpUrl(item.url);
 
-          link.append(
-            createElement(
-              "span",
-              "source-title",
-              item.title || "Открыть найденную страницу"
-            ),
-            createElement(
-              "span",
-              "source-description",
-              item.content || "Описание страницы отсутствует."
-            ),
-            createElement("span", "source-url", safeUrl)
-          );
+          link.textContent =
+            item.title || "Открыть источник";
 
-          report.append(link);
+          if (safeUrl) {
+            link.href = safeUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          } else {
+            link.removeAttribute("href");
+          }
+
+          const content = document.createElement("div");
+          content.className = "result-content";
+          content.textContent = item.content || "";
+
+          const source = document.createElement("div");
+          source.className = "result-source";
+          source.textContent = safeUrl
+            ? "Источник " + (index + 1) + ": " + safeUrl
+            : "Источник " + (index + 1);
+
+          card.appendChild(link);
+          card.appendChild(content);
+          card.appendChild(source);
+
+          resultList.appendChild(card);
         });
       }
 
-      const disclaimerText = data.notice ||
-        "Результаты показывают совпадения в открытых источниках. Совпадение имени или города не доказывает, что найденная страница относится к искомому человеку. Проверяйте информацию на исходных сайтах.";
-
-      report.append(
-        createElement("div", "report-disclaimer", disclaimerText)
-      );
-
-      const retryButton = createElement(
-        "button",
-        "retry-button",
-        "Выполнить новый поиск"
-      );
-
-      retryButton.type = "button";
-      retryButton.addEventListener("click", () => {
-        resultArea.classList.add("hidden");
-        fullNameInput.focus();
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      });
-
-      resultArea.append(topline, report, retryButton);
-
-      resultArea.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      resultArea.classList.add("visible");
     }
 
-
-    /* =====================================
-       ПОИСК ЧЕРЕЗ TAVILY
-    ====================================== */
-
-    searchForm.addEventListener("submit", async (event) => {
+    searchForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      if (searchInProgress) return;
+      hideMessage(searchStatus);
+      resultArea.classList.remove("visible");
 
-      hideStatus();
+      if (isSearching) return;
 
       const fullName = fullNameInput.value.trim();
       const city = cityInput.value.trim();
 
-      if (!fullName) {
-        showStatus("Введите имя и фамилию.", true);
-        fullNameInput.focus();
+      if (!fullName || fullName.split(/\s+/).length < 2) {
+        showMessage(
+          searchStatus,
+          "Введи как минимум имя и фамилию.",
+          true
+        );
         return;
       }
 
-      if (fullName.split(/\s+/).length < 2) {
-        showStatus("Укажите имя и фамилию, чтобы выполнить поиск.", true);
-        fullNameInput.focus();
+      if (!currentAccess.active) {
+        showMessage(
+          searchStatus,
+          "Доступ закончился. Оформи подписку за 30 ⭐ в месяц.",
+          true
+        );
+        gateCard.classList.add("visible");
         return;
       }
+
+      setSearchLoading(true);
 
       try {
-        checkTelegram();
-
-        searchInProgress = true;
-        searchBtn.disabled = true;
-        searchBtn.textContent = "Ищем публичные источники...";
-
-        resultArea.classList.add("hidden");
-
-        showStatus(
-          "Выполняется поиск по открытым веб-источникам. Это может занять несколько секунд."
-        );
-
         const result = await api({
           action: "internet_search",
           full_name: fullName,
           city: city
         });
 
-        hideStatus();
-
         renderResults(result, fullName, city);
 
+        showMessage(
+          searchStatus,
+          "Поиск завершён. Найдено результатов: " +
+          (result.count ?? result.results?.length ?? 0)
+        );
+
       } catch (error) {
-        const message = error.message || "Не удалось выполнить поиск.";
+        showMessage(
+          searchStatus,
+          error.message || "Не удалось выполнить поиск.",
+          true
+        );
 
-        showStatus(message, true);
-
-        if (
-          message.includes("TRIAL_EXPIRED") ||
-          message.toLowerCase().includes("trial expired")
-        ) {
-          trialTime.textContent = "Пробный период завершён";
+        // Обновляем доступ: сервер мог сообщить, что период закончился.
+        try {
+          await refreshAccessStatus();
+        } catch {
+          // Основная ошибка поиска уже отображается пользователю.
         }
 
       } finally {
-        searchInProgress = false;
-        searchBtn.disabled = false;
-        searchBtn.textContent = "Найти публичные упоминания";
+        setSearchLoading(false);
       }
     });
 
+    // ==========================================
+    // TELEGRAM STARS — СОЗДАНИЕ СЧЁТА
+    // ==========================================
 
-    /* =====================================
-       ЗАПУСК
-    ====================================== */
+    async function createSubscriptionInvoice() {
+      const result = await api({
+        action: "create_subscription_invoice"
+      });
 
-    loadTrialStatus();
+      const invoiceUrl =
+        result.invoice_url ||
+        result.invoiceUrl ||
+        result.url;
 
+      if (!invoiceUrl || typeof invoiceUrl !== "string") {
+        throw new Error(
+          "Сервер не вернул ссылку на оплату. Проверь настройки подписки."
+        );
+      }
+
+      return invoiceUrl;
+    }
+
+    // ==========================================
+    // ОТКРЫТИЕ ОКНА ОПЛАТЫ TELEGRAM
+    // ==========================================
+
+    function openTelegramInvoice(invoiceUrl) {
+      return new Promise((resolve, reject) => {
+        if (!tg || typeof tg.openInvoice !== "function") {
+          reject(
+            new Error(
+              "Оплата доступна при открытии TRACE внутри Telegram."
+            )
+          );
+          return;
+        }
+
+        try {
+          tg.openInvoice(invoiceUrl, status => {
+            resolve(status);
+          });
+        } catch (error) {
+          reject(
+            new Error(
+              error.message || "Не удалось открыть окно Telegram Stars."
+            )
+          );
+        }
+      });
+    }
+
+    // ==========================================
+    // ПРОВЕРКА ОПЛАТЫ ПОСЛЕ ЗАКРЫТИЯ INVOICE
+    // ==========================================
+
+    async function waitForSubscription() {
+      const attempts = 12;
+
+      for (let i = 0; i < attempts; i++) {
+        try {
+          const access = await refreshAccessStatus();
+
+          if (
+            access.active &&
+            access.source === "subscription"
+          ) {
+            return true;
+          }
+        } catch (error) {
+          console.warn("Проверка подписки:", error);
+        }
+
+        await delay(1500);
+      }
+
+      return false;
+    }
+
+    // ==========================================
+    // ПОКУПКА ПОДПИСКИ
+    // ==========================================
+
+    async function purchaseSubscription() {
+      if (isPurchasing) return;
+
+      if (!tg?.initData) {
+        alert(
+          "Оплата доступна только при запуске Mini App через Telegram."
+        );
+        return;
+      }
+
+      isPurchasing = true;
+
+      subscribeBtn.disabled = true;
+      subscribeBtn.textContent = "Создаём счёт…";
+
+      if (gateSubscribeBtn) {
+        gateSubscribeBtn.disabled = true;
+        gateSubscribeBtn.textContent = "Создаём счёт…";
+      }
+
+      try {
+        const invoiceUrl =
+          await createSubscriptionInvoice();
+
+        subscribeBtn.textContent = "Ожидаем оплату…";
+
+        const paymentStatus =
+          await openTelegramInvoice(invoiceUrl);
+
+        if (paymentStatus === "cancelled") {
+          showMessage(
+            searchStatus,
+            "Оплата отменена. Подписка не оформлена."
+          );
+          return;
+        }
+
+        if (paymentStatus === "failed") {
+          throw new Error(
+            "Telegram не смог обработать платёж. Попробуй ещё раз."
+          );
+        }
+
+        if (
+          paymentStatus !== "paid" &&
+          paymentStatus !== "pending"
+        ) {
+          showMessage(
+            searchStatus,
+            "Окно оплаты закрыто. Проверяем состояние подписки…"
+          );
+        }
+
+        subscribeBtn.textContent = "Проверяем оплату…";
+
+        const activated = await waitForSubscription();
+
+        if (activated) {
+          updateAccessUI();
+
+          showMessage(
+            searchStatus,
+            "Подписка TRACE успешно активирована. Доступ открыт на оплаченный период."
+          );
+
+          return;
+        }
+
+        await refreshAccessStatus();
+
+        showMessage(
+          searchStatus,
+          "Платёж пока не подтверждён сервером. Проверь статус чуть позже. Повторно платить не нужно, пока не проверишь историю платежей."
+        );
+
+      } catch (error) {
+        showMessage(
+          searchStatus,
+          error.message || "Не удалось оформить подписку.",
+          true
+        );
+
+      } finally {
+        isPurchasing = false;
+
+        if (
+          currentAccess.active &&
+          currentAccess.source === "subscription"
+        ) {
+          subscribeBtn.textContent = "Подписка активна";
+          subscribeBtn.disabled = true;
+        } else {
+          subscribeBtn.textContent =
+            SUBSCRIPTION_PRICE + " ⭐ / месяц";
+          subscribeBtn.disabled = false;
+        }
+
+        if (gateSubscribeBtn) {
+          gateSubscribeBtn.disabled = false;
+          gateSubscribeBtn.textContent =
+            "Оформить подписку · 30 ⭐";
+        }
+      }
+    }
+
+    subscribeBtn.addEventListener(
+      "click",
+      purchaseSubscription
+    );
+
+    gateSubscribeBtn.addEventListener(
+      "click",
+      purchaseSubscription
+    );
+
+    // ==========================================
+    // ЗАПУСК ПРИЛОЖЕНИЯ
+    // ==========================================
+
+    async function initApp() {
+      await loadTrialStatus();
+    }
+
+    initApp();
   </script>
-
 </body>
 </html>
